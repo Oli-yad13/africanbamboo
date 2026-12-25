@@ -70,7 +70,7 @@ export const partnerLogos: { name: string; src: string; w: number; h: number }[]
     ["GIZ", "giz", 461, 120],
     ["DFCD", "dfcd", 236, 120],
     ["SNV", "snv", 108, 120],
-    ["RVO", "rvo", 305, 120],
+    /* RVO is left out: the team's file is cropped, so RVO is shown by name. */
     ["IDH", "idh", 328, 120],
     ["WRI", "wri", 350, 120],
     ["INBAR", "inbar", 245, 120],
@@ -95,7 +95,6 @@ export const partnerLogos: { name: string; src: string; w: number; h: number }[]
   ] as const
 ).map(([name, file, w, h]) => ({ name, src: `/media/partners/${file}.webp`, w, h }));
 
-/* RVO is left as its name in chips: the team's RVO file is cropped and reads as a sliver at chip size. */
 const alias: Record<string, string> = { AfDB: "African Development Bank" };
 /** The logo for a partner named in the copy, if the team supplied one. */
 export const logoFor = (name: string) => partnerLogos.find((p) => p.name === (alias[name] ?? name));

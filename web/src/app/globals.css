@@ -434,21 +434,7 @@ img {
   transition-delay: calc(var(--i, 0) * 90ms);
 }
 
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee-track {
-  animation: marquee var(--marquee-s, 70s) linear infinite;
-}
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track,
   [data-reveal="intro"] .reveal-line > span,
   .intro-fade,
   .intro-settle {

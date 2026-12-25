@@ -284,3 +284,27 @@ export const impactAtScale: Figure[] = [
   { value: null, label: "tCO₂e sequestered and removed" },
   { value: null, label: "MSMEs" },
 ];
+
+/**
+ * Everyone the team lists as a partner, grouped as on the team's original
+ * site. Shown as a logo grid on the home page; a name without a usable
+ * logo file is set as text.
+ */
+export const partnerGroups: { title: string; names: string[] }[] = [
+  {
+    title: "Development and finance",
+    names: ["DEG", "P4G", "USAID", "African Development Bank", "CFYE", "GIZ", "DFCD", "SNV", "RVO", "IDH", "WRI", "INBAR", "Solidaridad", "iDE", "Forest Finance Initiative", "Japan’s Ministry of the Environment"],
+  },
+  {
+    title: "Research and academia",
+    names: ["Fraunhofer WKI", "TU Delft", "University of Hamburg", "University of British Columbia", "Hochschule Rosenheim", "Hawassa University"],
+  },
+  {
+    title: "Industry and technology",
+    names: ["Saint-Gobain", "BigonDry", "Dynea", "Michael Weinig", "Raute", "Dieffenbacher", "SECA"],
+  },
+  {
+    title: "Registries and forestry",
+    names: ["Isometric", "Oromia Forest and Wildlife Enterprise"],
+  },
+];
