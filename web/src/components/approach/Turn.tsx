@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
-import type { Img } from "@/content/media";
+import type { Img, Plate } from "@/content/media";
 import { Pic } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
+import { Sketch } from "@/components/fx/Sketch";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import "./turn.css";
 
@@ -15,7 +15,9 @@ type Side = { title: string; text: string; extra?: string; photo: Img };
  * it. On wide screens with motion the chapter holds still while the
  * solution rises over the problem (its photograph uncovering from below,
  * the problem's words giving way). Everywhere else the two simply follow
- * one another, each with its photograph.
+ * one another, each with its photograph. The chapter's pen sketch belongs
+ * to the solution: it sits under the solution's words, and while live it
+ * draws itself in as the solution arrives.
  */
 export function Turn({
   n,
@@ -28,7 +30,7 @@ export function Turn({
   title: string;
   problem: Side;
   solution: Side;
-  sketch: { src: string; w: number; h: number };
+  sketch: Plate;
 }) {
   const ref = useRef<HTMLElement>(null);
 
@@ -72,6 +74,7 @@ export function Turn({
         <h3 className="display mt-3 text-[clamp(1.7rem,2.6vw,2.5rem)] leading-[1.08] tracking-[-0.03em]">{side.title}</h3>
         <p className="prose-line mt-5 text-mute">{side.text}</p>
         {side.extra ? <p className="prose-line mt-4 text-mute">{side.extra}</p> : null}
+        {kind === "solution" ? <Sketch plate={sketch} className="turn-sketch" /> : null}
       </div>
       <div className="turn-media">
         <div className="turn-frame">
@@ -84,15 +87,6 @@ export function Turn({
   return (
     <article ref={ref} id={`step-${n}`} aria-labelledby={`step-${n}-title`} className="turn-chapter">
       <div className="wrap turn-stage">
-        <Image
-          src={sketch.src}
-          alt=""
-          aria-hidden="true"
-          width={sketch.w}
-          height={sketch.h}
-          sizes="28rem"
-          className="turn-sketch"
-        />
         <div className="turn-head">
           <span className="node shrink-0 self-center text-sky-deep" aria-hidden="true" />
           <Reveal id={`step-${n}-title`} className="display t-h2">

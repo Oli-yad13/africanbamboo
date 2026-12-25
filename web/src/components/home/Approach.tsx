@@ -1,9 +1,9 @@
-import Image from "next/image";
 import { approach } from "@/content/site";
 import { photos, sketches, type Img } from "@/content/media";
 import { Btn, Pic } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Uncover } from "@/components/fx/Uncover";
+import { Sketch } from "@/components/fx/Sketch";
 
 /* Each step with its photograph, and how much room the photograph takes. */
 const staging: { img: Img; text: string; frame: string; sizes: string }[] = [
@@ -30,21 +30,13 @@ const staging: { img: Img; text: string; frame: string; sizes: string }[] = [
 /**
  * The three pathways as a standing culm: one stem down the left, a node
  * where each step begins. Steps read top to bottom, one hectare to one board.
- * The agroforestry sketch sits faintly in the open ground between the
- * heading and its link (wide screens only, where that ground exists).
+ * The biochar kiln, drawn in pen, rides under the second step's words in
+ * the ground its tall photograph leaves open (wide screens only; narrower, the
+ * photograph follows the words directly).
  */
 export function Approach() {
   return (
     <section aria-labelledby="approach" className="relative isolate overflow-hidden band">
-      <Image
-        src={sketches.agroforestry.src}
-        alt=""
-        width={sketches.agroforestry.w}
-        height={sketches.agroforestry.h}
-        sizes="30rem"
-        className="pointer-events-none absolute top-[clamp(1rem,3vw,3rem)] left-[38%] -z-10 hidden w-[30rem] opacity-[0.08] lg:block"
-      />
-
       <div className="wrap">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <Reveal id="approach" className="display t-h2 lg:col-span-7">
@@ -85,6 +77,9 @@ export function Approach() {
                   </p>
                   <h3 className="t-h3 mt-6 text-[clamp(1.5rem,2.2vw,2rem)]">{step.title}</h3>
                   <p className="prose-line mt-4 text-mute">{step.text}</p>
+                  {i === 1 ? (
+                    <Sketch plate={sketches.biochar} className="mt-[clamp(2.5rem,4vw,3.5rem)] hidden w-[min(100%,28rem)] lg:block" />
+                  ) : null}
                 </div>
                 <Uncover className={s.frame}>
                   <Pic img={s.img} sizes={s.sizes} />

@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/** One faint hand sketch per solution, behind the delivery mechanisms. */
+/** One pen sketch per solution, beside the delivery mechanisms. */
 const sketchFor = { 1: sketches.agroforestry, 2: sketches.biochar, 3: sketches.press } as const;
 
 export default async function SolutionPage({ params }: Props) {

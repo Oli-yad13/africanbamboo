@@ -295,6 +295,27 @@ img {
     background: var(--night);
     color: var(--paper);
   }
+
+  /* A freehand sketch (<Sketch>): the pen plate is a mask and the ink is
+     the current colour, navy on paper and pale on navy. --wipe draws the
+     line in from the left: 100% hides it all, 0% shows it all. (A clip,
+     not a second mask layer: Chrome leaks a hairline along the top edge
+     of an intersected mask inside a fading parent.) */
+  .sketch {
+    --wipe: 0%;
+    --plate-at: center;
+    display: block;
+    color: var(--night);
+    background-color: currentColor;
+    pointer-events: none;
+    user-select: none;
+    -webkit-mask: var(--plate) var(--plate-at) / contain no-repeat;
+    mask: var(--plate) var(--plate-at) / contain no-repeat;
+    clip-path: inset(-1px var(--wipe) -1px -1px);
+  }
+  .on-night .sketch {
+    color: var(--night-mute);
+  }
 }
 
 /* Outside the layers so they beat the plain utilities on navy. */
@@ -395,6 +416,13 @@ img {
   clip-path: inset(0 0 0 0 round var(--radius-photo));
 }
 
+[data-draw="armed"] {
+  --wipe: 100%;
+}
+[data-draw="shown"] {
+  transition: clip-path 2.4s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+
 [data-rise="armed"] > * {
   opacity: 0;
   transform: translateY(1.75rem);
@@ -425,6 +453,10 @@ img {
   .intro-fade,
   .intro-settle {
     animation: none;
+  }
+  [data-draw] {
+    --wipe: 0% !important;
+    transition: none !important;
   }
   [data-reveal] .reveal-line > span,
   [data-uncover],

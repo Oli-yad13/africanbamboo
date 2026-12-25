@@ -1,9 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
+import type { Plate } from "@/content/media";
 import { Kicker } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
+import { Sketch } from "@/components/fx/Sketch";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import "./culm.css";
 
@@ -13,13 +14,15 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * "Our delivery mechanisms." as a culm: one stem with a node at every
  * step. With motion, the stem grows as the page scrolls and each node
  * lights when it is reached; without, it is drawn whole and every node lit.
+ * The solution's pen sketch stands in the open column under the heading
+ * and the count, holding there while the culm grows.
  */
 export function Culm({
   mechanisms,
   sketch,
 }: {
   mechanisms: { title: string; text: string }[];
-  sketch: { src: string; w: number; h: number };
+  sketch: Plate;
 }) {
   const listRef = useRef<HTMLDivElement>(null);
   const countRef = useRef<HTMLParagraphElement>(null);
@@ -84,15 +87,7 @@ export function Culm({
               </span>
               <span className="t-lede text-mute">/ {pad(mechanisms.length)}</span>
             </p>
-            <Image
-              src={sketch.src}
-              alt=""
-              aria-hidden="true"
-              width={sketch.w}
-              height={sketch.h}
-              sizes="22rem"
-              className="pointer-events-none mt-10 h-auto w-full max-w-[15rem] opacity-[0.12] lg:mt-12 lg:max-w-[22rem]"
-            />
+            <Sketch plate={sketch} className="mt-10 w-full max-w-[20rem] lg:mt-[clamp(3rem,6vh,5rem)] lg:max-w-[26rem]" />
           </div>
         </div>
         <div ref={listRef} className={`culm-list lg:col-span-8 lg:col-start-5`}>

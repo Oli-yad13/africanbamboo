@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { photos, sketches } from "@/content/media";
 import {
@@ -14,6 +13,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { Kicker, Pic, ToConfirm } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Uncover } from "@/components/fx/Uncover";
+import { Sketch } from "@/components/fx/Sketch";
 import { ItemMeta } from "@/components/insights/ItemMeta";
 import { PressList } from "@/components/insights/PressList";
 
@@ -39,20 +39,13 @@ export default function InsightsPage() {
 
   return (
     <>
-      {/* Intro: light mist, the exchange sketch faint in the open right side. */}
+      {/* Intro: light mist; the exchange sketch, in pen, whole in the open
+          right side on wide screens and under the words on narrower ones. */}
       <section
         aria-labelledby="hub-title"
-        className="mist-still relative isolate overflow-hidden"
+        className="mist-still"
       >
-        <Image
-          src={sketches.exchange.src}
-          alt=""
-          width={sketches.exchange.w}
-          height={sketches.exchange.h}
-          sizes="(min-width: 1024px) 40vw, 0px"
-          className="pointer-events-none absolute right-[-4%] bottom-[-6%] -z-10 hidden w-[min(46vw,52rem)] opacity-[0.11] mix-blend-multiply lg:block"
-        />
-        <div className="wrap pt-[calc(var(--header-h)+clamp(3rem,8vw,7rem))] pb-[clamp(4rem,8vw,7.5rem)]">
+        <div className="wrap relative pt-[calc(var(--header-h)+clamp(3rem,8vw,7rem))] pb-[clamp(4rem,8vw,7.5rem)]">
           <Kicker className="intro-fade [--d:0.1s]">{hub.kicker}</Kicker>
           <Reveal
             as="h1"
@@ -65,6 +58,10 @@ export default function InsightsPage() {
           <p className="t-lede intro-fade mt-8 max-w-[44ch] text-mute [--d:0.9s]">
             {hub.intro}
           </p>
+          <Sketch
+            plate={sketches.exchange}
+            className="intro-fade mt-12 w-[min(100%,20rem)] [--d:1.1s] sm:w-[min(100%,26rem)] lg:absolute lg:right-[var(--gutter)] lg:bottom-[clamp(3rem,6vw,6rem)] lg:mt-0 lg:w-[min(34vw,32rem)]"
+          />
         </div>
       </section>
 

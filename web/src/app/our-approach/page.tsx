@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * Each chapter's photographs, problem then solution, and its faint sketch.
+ * Each chapter's photographs, problem then solution, and its pen sketch.
  * Never repeated on this page: the projects below show farmers-grove (the
  * same scene as photos.sidama), biochar and the factory; the closing band
  * shows the ridges. The fibre strands stand beside the closing statement.

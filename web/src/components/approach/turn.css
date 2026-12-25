@@ -25,21 +25,14 @@
   gap: 1rem;
 }
 
-/* The faint sketch sits behind the chapter's head, right of the title. */
+/* The pen sketch, under the solution's words. */
 .turn-sketch {
-  position: absolute;
-  z-index: -1;
-  top: clamp(1.5rem, 4vw, 4rem);
-  right: var(--gutter);
-  width: clamp(14rem, 24vw, 24rem);
-  height: auto;
-  opacity: 0.1;
-  pointer-events: none;
-  display: none;
+  width: min(100%, 20rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
 }
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .turn-sketch {
-    display: block;
+    width: min(100%, 26rem);
   }
 }
 
@@ -170,6 +163,20 @@
 }
 .turn-chapter[data-turn="live"] .turn-solution .turn-frame img {
   transform: scale(calc(1.12 - var(--t) * 0.12));
+}
+/* ...its sketch drawing in behind it, sized to the room the words leave. */
+.turn-chapter[data-turn="live"] .turn-sketch {
+  --wipe: calc((1 - clamp(0, (var(--t) - 0.5) * 2.6, 1)) * 100%);
+  --plate-at: left bottom;
+  width: 100%;
+  height: min(16rem, calc(100svh - 41rem));
+  aspect-ratio: auto;
+  transition: none;
+}
+@media (max-height: 799.98px) {
+  .turn-chapter[data-turn="live"] .turn-sketch {
+    display: none;
+  }
 }
 .turn-chapter[data-turn="live"][data-side="problem"] .turn-solution .turn-text,
 .turn-chapter[data-turn="live"][data-side="solution"] .turn-problem .turn-text {

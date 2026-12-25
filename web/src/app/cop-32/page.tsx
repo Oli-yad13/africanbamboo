@@ -4,9 +4,10 @@ import { CtaBand } from "@/components/CtaBand";
 import { Kicker, Pic, ToConfirm } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Uncover } from "@/components/fx/Uncover";
+import { Sketch } from "@/components/fx/Sketch";
 import { PledgeForm } from "@/components/cop/PledgeForm";
 import { cop } from "@/content/cop";
-import { pavilion, photos } from "@/content/media";
+import { pavilion, photos, sketches } from "@/content/media";
 
 export const metadata: Metadata = {
   title: cop.meta.title,
@@ -104,7 +105,8 @@ export default function CopPage() {
         </div>
       </section>
 
-      {/* Make a pledge: the case on the left, the form on the right. */}
+      {/* Make a pledge: the case on the left, with the pavilion drawn in pen
+          under it on wide screens, and the form on the right. */}
       <section aria-labelledby="pledge" className="bg-mist">
         <div className="wrap band grid gap-[clamp(2.5rem,5vw,4rem)] lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -117,6 +119,7 @@ export default function CopPage() {
               <p className="mt-4">
                 <ToConfirm>{pledge.amountsNote}</ToConfirm>
               </p>
+              <Sketch plate={sketches.pavilion} className="mt-[clamp(3rem,6vh,4.5rem)] hidden w-[min(100%,28rem)] lg:block" />
             </div>
           </div>
           <div className="lg:col-span-7">
