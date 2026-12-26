@@ -4,6 +4,8 @@ import { Btn, Pic } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Uncover } from "@/components/fx/Uncover";
 import { Sketch } from "@/components/fx/Sketch";
+import { Rise } from "@/components/fx/Rise";
+import { Stem } from "@/components/fx/Stem";
 
 /* Each step with its photograph, and how much room the photograph takes. */
 const staging: { img: Img; text: string; frame: string; sizes: string }[] = [
@@ -49,9 +51,9 @@ export function Approach() {
           </div>
         </div>
 
-        <ol className="relative mt-[clamp(3.5rem,7vw,6.5rem)]">
-          {/* The stem. */}
-          <span aria-hidden="true" className="absolute top-3 bottom-0 left-0 w-[1.5px] bg-rule" />
+        <ol className="relative mt-(--lead)">
+          {/* The stem: it grows down through the steps as you read. */}
+          <Stem className="top-3 bottom-0 left-0" />
           {approach.steps.map((step, i) => {
             const s = staging[i];
             return (
@@ -62,6 +64,7 @@ export function Approach() {
                 }`}
               >
                 <div className={`relative ${s.text} lg:sticky lg:top-[calc(var(--header-h)+2rem)]`}>
+                  <Rise>
                   <p className="flex items-center gap-4 text-sky-deep">
                     <span
                       aria-hidden="true"
@@ -77,6 +80,7 @@ export function Approach() {
                   </p>
                   <h3 className="t-h3 mt-6 text-[clamp(1.5rem,2.2vw,2rem)]">{step.title}</h3>
                   <p className="prose-line mt-4 text-mute">{step.text}</p>
+                  </Rise>
                   {i === 1 ? (
                     <Sketch plate={sketches.biochar} className="mt-[clamp(2.5rem,4vw,3.5rem)] hidden w-[min(100%,28rem)] lg:block" />
                   ) : null}

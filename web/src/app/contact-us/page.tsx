@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Kicker, ToConfirm } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
+import { Rise } from "@/components/fx/Rise";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Placeholders } from "@/components/contact/Placeholders";
 import { contact } from "@/content/contact";
@@ -25,7 +26,7 @@ export default function ContactPage() {
       <section aria-labelledby="contact-title" className="mist-still">
         <div className="wrap grid gap-y-[clamp(2.5rem,6vw,4rem)] pt-[calc(var(--header-h)+clamp(3rem,8vw,7rem))] pb-[var(--band)] lg:grid-cols-12 lg:gap-x-8">
           <header className="lg:col-span-7 lg:row-start-1">
-            <Kicker>{contact.kicker}</Kicker>
+            <Kicker className="intro-fade [--d:0.1s]">{contact.kicker}</Kicker>
             <Reveal as="h1" id="contact-title" immediate className="display t-page mt-6 max-w-[14ch]">
               {contact.title}
             </Reveal>
@@ -67,7 +68,7 @@ export default function ContactPage() {
 
           <div className="lg:col-span-7 lg:row-start-2">
             {/* What happens after a message: a real sequence, so the culm nodes. */}
-            <ol aria-label={contact.stepsLabel} className="grid sm:grid-cols-3">
+            <Rise as="ol" aria-label={contact.stepsLabel} className="grid sm:grid-cols-3">
               {contact.steps.map((s, i) => (
                 <li key={s} className="flex flex-col gap-4 border-t border-night/25 pt-5 pb-6 sm:pr-6">
                   <span className="flex items-center gap-3 text-sky-deep">
@@ -79,7 +80,7 @@ export default function ContactPage() {
                   </span>
                 </li>
               ))}
-            </ol>
+            </Rise>
 
             <div className="mt-[clamp(3rem,6vw,5rem)]">
               <ContactForm />

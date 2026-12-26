@@ -5,10 +5,16 @@ import { projects, projectsIntro, type Project } from "@/content/site";
 import { allOpen, ArrowLink, Btn, FigureValue, Kicker, OpenFigures, PartnerChips, Pic, ToConfirm } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Uncover } from "@/components/fx/Uncover";
+import { Rise } from "@/components/fx/Rise";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import "./projects.css";
 
 const total = String(projects.length).padStart(2, "0");
+
+/* Where the gallery is pinned and slides sideways (see Projects below), the
+   photographs drift sideways too; everywhere else they drift with the page. */
+const TRACK = "(min-width: 1024px) and (min-height: 760px)";
+const STACKED = "(max-width: 1023.98px), (max-height: 759.98px)";
 
 function Counter({ n }: { n: string }) {
   return (
@@ -32,14 +38,14 @@ function Place({ p }: { p: Project }) {
 function Featured({ p }: { p: Project }) {
   return (
     <article aria-labelledby={`project-${p.n}`} className="proj-panel proj-featured grid gap-8 lg:grid-cols-12 lg:gap-x-[clamp(2rem,4vw,4rem)]">
-      <Uncover className="proj-frame aspect-[3/2] lg:col-span-6 lg:row-span-2 lg:aspect-[4/5]">
+      <Uncover depthWhen={STACKED} className="proj-frame aspect-[3/2] lg:col-span-6 lg:row-span-2 lg:aspect-[4/5]">
         <Pic img={p.photo} sizes="(min-width: 1024px) 40vw, 100vw" />
       </Uncover>
       <div className="proj-info lg:col-span-6">
         <Counter n={p.n} />
-        <h3 id={`project-${p.n}`} className="display mt-4 text-[clamp(2rem,3.2vw,3rem)] leading-[1.05]">
+        <Reveal as="h3" id={`project-${p.n}`} className="display mt-4 text-[clamp(2rem,3.2vw,3rem)] leading-[1.05]">
           {p.title}
-        </h3>
+        </Reveal>
         <Place p={p} />
         <p className="prose-line mt-5 text-night-mute">{p.text}</p>
         <dl className="mt-6 grid gap-2 border-t border-night-line pt-5 t-small">
@@ -55,14 +61,15 @@ function Featured({ p }: { p: Project }) {
           See Solution {p.n}
         </Btn>
       </div>
-      <dl
+      <Rise
+        as="dl"
         aria-label={`${p.title}: targets`}
         className="proj-figs grid grid-cols-2 [&_dt]:text-night-mute gap-x-6 gap-y-8 lg:col-span-6 lg:col-start-7 [&_dd]:text-[clamp(2.2rem,3.4vw,3.4rem)] [&>div]:border-t [&>div]:border-night-line [&>div]:pt-4"
       >
         {p.figures.map((f) => (
           <FigureValue key={f.label} f={f} />
         ))}
-      </dl>
+      </Rise>
     </article>
   );
 }
@@ -71,14 +78,14 @@ function Featured({ p }: { p: Project }) {
 function Other({ p }: { p: Project }) {
   return (
     <article aria-labelledby={`project-${p.n}`} className="proj-panel proj-other grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-x-[clamp(2rem,4vw,4rem)]">
-      <Uncover className="proj-frame aspect-[3/2] lg:col-span-7">
+      <Uncover depthWhen={STACKED} className="proj-frame aspect-[3/2] lg:col-span-7">
         <Pic img={p.photo} sizes="(min-width: 1024px) 46vw, 100vw" />
       </Uncover>
       <div className="proj-info lg:col-span-5">
         <Counter n={p.n} />
-        <h3 id={`project-${p.n}`} className="display mt-4 text-[clamp(2rem,3.2vw,3rem)] leading-[1.05]">
+        <Reveal as="h3" id={`project-${p.n}`} className="display mt-4 text-[clamp(2rem,3.2vw,3rem)] leading-[1.05]">
           {p.title}
-        </h3>
+        </Reveal>
         <Place p={p} />
         <p className="prose-line mt-5 text-night-mute">{p.text}</p>
         {allOpen(p.figures) ? (
@@ -110,13 +117,13 @@ export function Projects() {
 
   useEffect(() => {
     const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)", () => {
+    mm.add(`${TRACK} and (prefers-reduced-motion: no-preference)`, () => {
       const p = pin.current;
       const t = track.current;
       if (!p || !t) return;
       p.dataset.track = "on";
       const distance = () => Math.max(0, t.scrollWidth - window.innerWidth);
-      gsap.to(t, {
+      const slide = gsap.to(t, {
         x: () => -distance(),
         ease: "none",
         scrollTrigger: {
@@ -130,6 +137,20 @@ export function Projects() {
             if (bar.current) bar.current.style.transform = `scaleX(${self.progress})`;
           },
         },
+      });
+      // Each photograph drifts against the slide, a window onto the land.
+      t.querySelectorAll<HTMLElement>(".proj-frame").forEach((frame) => {
+        const layer = frame.querySelector<HTMLElement>("[data-depth]");
+        if (!layer) return;
+        gsap.fromTo(
+          layer,
+          { xPercent: -4 },
+          {
+            xPercent: 4,
+            ease: "none",
+            scrollTrigger: { trigger: frame, containerAnimation: slide, start: "left right", end: "right left", scrub: true },
+          },
+        );
       });
       ScrollTrigger.refresh();
       return () => {
@@ -156,7 +177,7 @@ export function Projects() {
         </div>
       </div>
 
-      <div ref={pin} className="proj-pin mt-[clamp(3rem,6vw,5rem)]">
+      <div ref={pin} className="proj-pin mt-(--lead)">
         <div ref={track} className="proj-track wrap grid gap-[clamp(4rem,9vw,7rem)] will-change-transform">
           <Featured p={projects[0]} />
           {projects.slice(1).map((p) => (

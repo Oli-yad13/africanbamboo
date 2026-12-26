@@ -14,6 +14,7 @@ import { Kicker, Pic, ToConfirm } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Uncover } from "@/components/fx/Uncover";
 import { Sketch } from "@/components/fx/Sketch";
+import { Rise } from "@/components/fx/Rise";
 import { ItemMeta } from "@/components/insights/ItemMeta";
 import { PressList } from "@/components/insights/PressList";
 
@@ -87,7 +88,7 @@ export default function InsightsPage() {
             </p>
           </div>
 
-          <Uncover className="mt-[clamp(2.5rem,5vw,4.5rem)] aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
+          <Uncover className="mt-(--lead) aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
             <Pic
               img={photos.farmersGrove}
               sizes="(min-width: 1472px) 88rem, 100vw"
@@ -100,7 +101,7 @@ export default function InsightsPage() {
               {pillar.action}
               {pillar.firstStories ?? <ToConfirm />}
             </p>
-            <ul className="border-t border-night-line lg:col-span-8">
+            <Rise as="ul" className="border-t border-night-line lg:col-span-8">
               {pillar.strands.map((s) => (
                 <li
                   key={s}
@@ -109,7 +110,7 @@ export default function InsightsPage() {
                   {s}
                 </li>
               ))}
-            </ul>
+            </Rise>
           </div>
         </div>
       </section>
@@ -127,7 +128,7 @@ export default function InsightsPage() {
                 sizes="(min-width: 1024px) 55vw, 100vw"
               />
             </Uncover>
-            <div className="lg:col-span-5">
+            <Rise className="lg:col-span-5">
               <ItemMeta item={featured} />
               <h2 className="display t-h2 mt-6">
                 <ItemTitle item={featured} />
@@ -135,10 +136,10 @@ export default function InsightsPage() {
               <p className="t-lede mt-6 text-mute">
                 {featured.summary ?? <ToConfirm />}
               </p>
-            </div>
+            </Rise>
           </article>
 
-          <ul className="mt-[clamp(3.5rem,7vw,6rem)] border-t border-rule">
+          <Rise as="ul" className="mt-[clamp(3.5rem,7vw,6rem)] border-t border-rule">
             {rest.map((item) => (
               <li
                 key={item.title}
@@ -153,7 +154,7 @@ export default function InsightsPage() {
                 </p>
               </li>
             ))}
-          </ul>
+          </Rise>
         </div>
       </section>
 

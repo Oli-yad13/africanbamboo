@@ -3,6 +3,7 @@ import type { Solution } from "@/content/site";
 import { Pic } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Uncover } from "@/components/fx/Uncover";
+import { Rise } from "@/components/fx/Rise";
 
 /** The two other solutions: a wide one and a tall one, offset. */
 export function OtherSolutions({ others }: { others: Solution[] }) {
@@ -11,7 +12,7 @@ export function OtherSolutions({ others }: { others: Solution[] }) {
       <Reveal id="others-title" className="display t-h2 max-w-[14ch]">
         Explore our other solutions.
       </Reveal>
-      <ul className="mt-[clamp(2.5rem,5vw,4.5rem)] grid gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-14 lg:grid-cols-12">
+      <Rise as="ul" className="mt-(--lead) grid gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-14 lg:grid-cols-12">
         {others.map((o, i) => (
           <li key={o.id} className={i === 0 ? "lg:col-span-7" : "lg:col-span-5 lg:mt-[clamp(5rem,12vw,11rem)]"}>
             <Link href={`/solutions/${o.id}`} className="group block rounded-[var(--radius-photo)]">
@@ -31,7 +32,7 @@ export function OtherSolutions({ others }: { others: Solution[] }) {
                 </div>
                 <span
                   aria-hidden="true"
-                  className="btn-arrow mt-1 shrink-0 bg-night text-paper transition-colors duration-300 group-hover:bg-sky group-hover:text-night"
+                  className="btn-arrow mt-1 shrink-0 bg-night text-paper group-hover:bg-sky group-hover:text-night"
                 >
                   <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2" />
@@ -41,7 +42,7 @@ export function OtherSolutions({ others }: { others: Solution[] }) {
             </Link>
           </li>
         ))}
-      </ul>
+      </Rise>
     </section>
   );
 }

@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { footerGroups, site } from "@/content/site";
 import { ToConfirm } from "@/components/ui";
+import { Rise } from "@/components/fx/Rise";
+import { FooterStand } from "@/components/FooterStand";
 
 /** Navy footer: the line, the places, the four link groups, then the hand-drawn stand at its foot. */
 export function Footer() {
@@ -39,7 +41,7 @@ export function Footer() {
           </address>
         </div>
 
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:col-span-7 lg:pt-3">
+        <Rise as="nav" aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:col-span-7 lg:pt-3">
           {footerGroups.map((g) => (
             <div key={g.title}>
               <h2 className="t-small text-night-mute">{g.title}</h2>
@@ -49,12 +51,12 @@ export function Footer() {
                   return (
                     <li key={l.href}>
                       {external ? (
-                        <a href={l.href} target="_blank" rel="noopener noreferrer" className="block py-2.5 leading-snug hover:text-sky">
+                        <a href={l.href} target="_blank" rel="noopener noreferrer" className="block py-2.5 leading-snug transition-colors duration-300 hover:text-sky">
                           {l.label}
                           <span className="sr-only"> (opens in a new tab)</span>
                         </a>
                       ) : (
-                        <Link href={l.href} className="block py-2.5 leading-snug hover:text-sky">
+                        <Link href={l.href} className="block py-2.5 leading-snug transition-colors duration-300 hover:text-sky">
                           {l.label}
                         </Link>
                       )}
@@ -64,13 +66,10 @@ export function Footer() {
               </ul>
             </div>
           ))}
-        </nav>
+        </Rise>
       </div>
 
-      <div aria-hidden="true" className="relative mt-16 h-[clamp(11rem,24vw,22rem)] [mask-image:linear-gradient(180deg,transparent,#000_38%)]">
-        <Image src="/sketches/footer-stand-4-back.webp" alt="" fill sizes="100vw" className="object-cover object-bottom opacity-80" />
-        <Image src="/sketches/footer-stand-4-front.webp" alt="" fill sizes="100vw" className="object-cover object-bottom" />
-      </div>
+      <FooterStand />
       <div className="absolute inset-x-0 bottom-0">
         <div className="wrap flex flex-wrap items-center justify-between gap-3 pb-6 text-[0.8125rem] text-night-mute">
           <p>© {new Date().getFullYear()} African Bamboo</p>

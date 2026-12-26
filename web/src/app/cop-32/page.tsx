@@ -5,6 +5,8 @@ import { Kicker, Pic, ToConfirm } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Uncover } from "@/components/fx/Uncover";
 import { Sketch } from "@/components/fx/Sketch";
+import { Rise } from "@/components/fx/Rise";
+import { Depth } from "@/components/fx/Depth";
 import { PledgeForm } from "@/components/cop/PledgeForm";
 import { cop } from "@/content/cop";
 import { pavilion, photos, sketches } from "@/content/media";
@@ -22,7 +24,7 @@ export default function CopPage() {
       <section data-header-dark aria-labelledby="cop-title" className="on-night relative isolate">
         <div className="wrap grid gap-8 pt-[calc(var(--header-h)+clamp(3rem,8vw,7rem))] pb-[clamp(14rem,33vw,30rem)] lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <Kicker>{hero.kicker}</Kicker>
+            <Kicker className="intro-fade [--d:0.1s]">{hero.kicker}</Kicker>
             <Reveal as="h1" id="cop-title" immediate className="display t-page mt-6 max-w-[15ch]">
               {hero.title}
             </Reveal>
@@ -34,17 +36,19 @@ export default function CopPage() {
       </section>
       <div className="wrap relative -mt-[clamp(10rem,27vw,23.5rem)]">
         <div className="photo relative aspect-[4/3] shadow-[0_2.5rem_5rem_-2rem_rgb(6_17_43/0.45)] sm:aspect-[16/10]">
-          <div className="intro-settle absolute inset-0">
-            <Image
-              src={pavilion.hero.src}
-              alt={pavilion.hero.alt}
-              fill
-              preload
-              fetchPriority="high"
-              sizes="(min-width: 1472px) 88rem, 100vw"
-              className="object-cover object-[50%_45%]"
-            />
-          </div>
+          <Depth amount={6}>
+            <div className="intro-settle absolute inset-0">
+              <Image
+                src={pavilion.hero.src}
+                alt={pavilion.hero.alt}
+                fill
+                preload
+                fetchPriority="high"
+                sizes="(min-width: 1472px) 88rem, 100vw"
+                className="object-cover object-[50%_45%]"
+              />
+            </div>
+          </Depth>
         </div>
       </div>
 
@@ -60,19 +64,19 @@ export default function CopPage() {
           <p className="prose-line text-mute lg:col-span-5 lg:pb-1">{pav.text}</p>
         </div>
 
-        <div className="mt-[clamp(3rem,6vw,5.5rem)] grid gap-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-12">
+        <div className="mt-(--lead) grid gap-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-12">
           <Uncover className="aspect-[4/3] lg:col-span-7">
             <Pic img={photos.groveSlope} sizes="(min-width: 1024px) 56vw, 100vw" />
           </Uncover>
           <div className="flex flex-col justify-between gap-[clamp(2.5rem,5vw,4rem)] lg:col-span-5">
-            <dl className="grid">
+            <Rise as="dl" className="grid">
               {pav.facts.map((f) => (
                 <div key={f.label} className="flex flex-col border-t border-rule py-5 last:border-b">
                   <dd className="display order-1 text-[clamp(2.2rem,3.6vw,3.4rem)] leading-none tracking-[-0.04em]">{f.value}</dd>
                   <dt className="t-small order-2 mt-2 text-mute">{f.label}</dt>
                 </div>
               ))}
-            </dl>
+            </Rise>
             <Uncover className="aspect-[5/4]">
               <Pic img={photos.splitting} sizes="(min-width: 1024px) 40vw, 100vw" />
             </Uncover>
@@ -87,10 +91,10 @@ export default function CopPage() {
           <Reveal id="why-sponsor" className="display t-h2 mt-6 max-w-[16ch]">
             {sponsor.title}
           </Reveal>
-          <Uncover className="mt-[clamp(2.5rem,5vw,4.5rem)] aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
+          <Uncover className="mt-(--lead) aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
             <Pic img={photos.farmersGrove} sizes="(min-width: 1472px) 88rem, 100vw" className="object-[50%_40%]" />
           </Uncover>
-          <ul className="mt-[clamp(2.5rem,5vw,4.5rem)]">
+          <Rise as="ul" className="mt-[clamp(2.5rem,5vw,4.5rem)]">
             {sponsor.reasons.map((r) => (
               <li
                 key={r.tag}
@@ -101,7 +105,7 @@ export default function CopPage() {
                 <p className="max-w-[44ch] text-night-mute md:col-span-5 md:pt-2">{r.text}</p>
               </li>
             ))}
-          </ul>
+          </Rise>
         </div>
       </section>
 

@@ -15,7 +15,11 @@
 .turn-stage {
   position: relative;
   isolation: isolate;
-  padding-block: clamp(4rem, 8vw, 7.5rem);
+  padding-block: var(--band);
+}
+/* One section's rhythm between stacked chapters, not two. */
+.turn-chapter + .turn-chapter .turn-stage {
+  padding-top: 0;
 }
 
 .turn-head {
@@ -149,6 +153,15 @@
 .turn-chapter[data-turn="live"] .turn-problem .turn-frame img {
   transform: scale(calc(1 + var(--t) * 0.08));
   filter: brightness(calc(1 - var(--t) * 0.35));
+}
+/* The scroll drives these frames now: no easing lag behind it. (The
+   problem's frame still opens once, on arrival.) */
+.turn-chapter[data-turn="live"] .turn-solution .turn-frame,
+.turn-chapter[data-turn="live"] .turn-frame img {
+  transition: none;
+}
+.turn-chapter[data-turn="live"] .turn-frame .depth {
+  inset: 0;
 }
 /* ...and the solution rises over it. */
 .turn-chapter[data-turn="live"] .turn-solution {

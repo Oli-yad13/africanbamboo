@@ -30,7 +30,7 @@ export default function OurApproachPage() {
   return (
     <>
       <section aria-labelledby="approach-title" className="mist-still">
-        <div className="wrap pt-[calc(var(--header-h)+clamp(3rem,8vw,7rem))] pb-[clamp(2rem,4vw,3.5rem)]">
+        <div className="wrap pt-[calc(var(--header-h)+clamp(3rem,8vw,7rem))]">
           <div className="grid gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-8 lg:grid-cols-12 lg:items-end">
             <Reveal as="h1" id="approach-title" immediate className="display t-page lg:col-span-5">
               Our approach
@@ -75,9 +75,9 @@ export default function OurApproachPage() {
 
       <section data-header-dark aria-label="How the pathways fit together" className="on-night band">
         <div className="wrap grid gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-12 lg:grid-cols-12 lg:items-center">
-          <p className="display text-[clamp(1.8rem,3.4vw,3.3rem)] leading-[1.12] tracking-[-0.03em] text-balance lg:col-span-7">
+          <Reveal as="p" className="display text-[clamp(1.8rem,3.4vw,3.3rem)] leading-[1.12] tracking-[-0.03em] text-balance lg:col-span-7">
             {approach.closing}
-          </p>
+          </Reveal>
           <Uncover className="aspect-[4/3] lg:col-span-5 lg:aspect-square">
             <Pic img={photos.fibreStrands} sizes="(min-width: 1472px) 37rem, (min-width: 1024px) 40vw, 100vw" />
           </Uncover>

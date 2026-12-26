@@ -1,6 +1,7 @@
 import type { Solution } from "@/content/site";
 import { Kicker, Pic } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
+import { Depth } from "@/components/fx/Depth";
 
 /** A navy intro with the solution's photograph standing tall beside it. */
 export function SolutionHero({ solution }: { solution: Solution }) {
@@ -20,9 +21,11 @@ export function SolutionHero({ solution }: { solution: Solution }) {
           <p className="intro-fade t-lede mt-8 max-w-[44ch] text-night-mute [--d:0.7s]">{solution.lede}</p>
         </div>
         <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-photo)] bg-night-deep sm:aspect-[4/3] lg:col-span-6 lg:aspect-auto lg:min-h-[34rem]">
-          <div className="intro-settle absolute inset-0">
-            <Pic img={solution.photo} priority sizes="(min-width: 1472px) 44rem, (min-width: 1024px) 48vw, 100vw" />
-          </div>
+          <Depth amount={6}>
+            <div className="intro-settle absolute inset-0">
+              <Pic img={solution.photo} priority sizes="(min-width: 1472px) 44rem, (min-width: 1024px) 48vw, 100vw" />
+            </div>
+          </Depth>
         </div>
       </div>
     </section>

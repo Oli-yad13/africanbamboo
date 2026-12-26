@@ -2,6 +2,7 @@ import { impactAtScale, programPartners, projects, projectsIntro, type Project }
 import { allOpen, ArrowLink, FigureValue, Kicker, OpenFigures, PartnerChips, Pic } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Uncover } from "@/components/fx/Uncover";
+import { Rise } from "@/components/fx/Rise";
 import { ProjectFields, ProjectFigures, ProjectPartners, ProjectPlace } from "@/components/solutions/ProjectFacts";
 
 const Index = ({ n }: { n: string }) => (
@@ -17,7 +18,7 @@ function Featured({ project, solution }: { project: Project; solution: number })
       <Uncover className="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
         <Pic img={project.photo} sizes="(min-width: 1472px) 88rem, 100vw" className="object-[50%_40%]" />
       </Uncover>
-      <div className="mt-[clamp(2rem,4vw,3.5rem)] grid gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-8 lg:grid-cols-12">
+      <Rise className="mt-[clamp(2rem,4vw,3.5rem)] grid gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Index n={project.n} />
           <h3 id={`project-${project.n}`} className="display mt-3 text-[clamp(2rem,3.4vw,3.25rem)] leading-[1.04] tracking-[-0.035em]">
@@ -32,7 +33,7 @@ function Featured({ project, solution }: { project: Project; solution: number })
           <p className="t-lede prose-line">{project.text}</p>
           <ProjectFields project={project} className="mt-8" />
         </div>
-      </div>
+      </Rise>
       <ProjectFigures project={project} className="mt-[clamp(2.5rem,5vw,4rem)] border-t border-rule pt-[clamp(2rem,4vw,3rem)]" />
       <ProjectPartners project={project} className="mt-10" />
     </article>
@@ -48,7 +49,7 @@ function Row({ project, solution, flip }: { project: Project; solution: number; 
           <Pic img={project.photo} sizes="(min-width: 1472px) 52rem, (min-width: 1024px) 56vw, 100vw" />
         </Uncover>
       </div>
-      <div className={`lg:col-span-5 ${flip ? "lg:col-start-1 lg:row-start-1" : ""}`}>
+      <Rise className={`lg:col-span-5 ${flip ? "lg:col-start-1 lg:row-start-1" : ""}`}>
         <Index n={project.n} />
         <h3 id={`project-${project.n}`} className="display mt-3 text-[clamp(1.8rem,2.8vw,2.6rem)] leading-[1.06] tracking-[-0.032em]">
           {project.title}
@@ -58,10 +59,12 @@ function Row({ project, solution, flip }: { project: Project; solution: number; 
         <ProjectFields project={project} className="mt-7" />
         <ProjectFigures project={project} className="mt-9 [&_.t-figure]:text-[clamp(2rem,3vw,2.8rem)]" />
         <ProjectPartners project={project} className="mt-9" />
-        <ArrowLink href={`/solutions/${solution}`} className="mt-6 text-sky-deep">
-          {`See Solution ${String(solution).padStart(2, "0")}`}
-        </ArrowLink>
-      </div>
+        <div className="mt-6">
+          <ArrowLink href={`/solutions/${solution}`} className="text-sky-deep">
+            {`See Solution ${String(solution).padStart(2, "0")}`}
+          </ArrowLink>
+        </div>
+      </Rise>
     </article>
   );
 }
@@ -81,7 +84,7 @@ export function Projects() {
           <p className="prose-line text-mute lg:col-span-5">{projectsIntro.text}</p>
         </div>
 
-        <div className="mt-[clamp(3rem,6vw,5rem)] grid gap-y-[clamp(5rem,10vw,9rem)]">
+        <div className="mt-(--lead) grid gap-y-[clamp(5rem,10vw,9rem)]">
           <Featured project={first} solution={1} />
           <Row project={second} solution={2} />
           <Row project={third} solution={3} flip />

@@ -20,18 +20,33 @@ export function useOnce<T extends HTMLElement>(opts: { margin?: string; immediat
     if (onScreen && !opts.immediate) return;
     setState("armed");
     let raf = 0;
+    let done = false;
+    const play = () => {
+      if (done) return;
+      done = true;
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      // Let the armed frame paint, then play.
+      raf = requestAnimationFrame(() => requestAnimationFrame(() => setState("shown")));
+    };
     const io = new IntersectionObserver(
       ([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        // Let the armed frame paint, then play.
-        raf = requestAnimationFrame(() => requestAnimationFrame(() => setState("shown")));
+        if (e.isIntersecting) play();
       },
       { rootMargin: opts.margin ?? "0px 0px -12% 0px" },
     );
     io.observe(el);
+    // A fast fling can carry an element from below the fold to above it
+    // between two frames, so the observer never sees it intersect. Anything
+    // the page has already scrolled past plays too.
+    const onScroll = () => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.88) play();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
+      done = true;
       io.disconnect();
+      window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
     };
   }, [opts.margin, opts.immediate]);

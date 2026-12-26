@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { JourneyPerson } from "@/content/about";
 import { Pic, ToConfirm } from "@/components/ui";
+import { useOnce } from "@/components/fx/useOnce";
 
 const Chevron = ({ dir }: { dir: -1 | 1 }) => (
   <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -24,6 +25,15 @@ export function JourneyStrip({ people, label }: { people: JourneyPerson[]; label
   const [atEnd, setAtEnd] = useState(false);
   const [progress, setProgress] = useState(0);
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  // The cards rise in one after another the first time the strip is reached.
+  const [riseRef, rise] = useOnce<HTMLUListElement>();
+  const setTrack = useCallback(
+    (el: HTMLUListElement | null) => {
+      track.current = el;
+      riseRef.current = el;
+    },
+    [riseRef],
+  );
 
   const measure = useCallback(() => {
     const el = track.current;
@@ -95,7 +105,8 @@ export function JourneyStrip({ people, label }: { people: JourneyPerson[]; label
   return (
     <div>
       <ul
-        ref={track}
+        ref={setTrack}
+        data-rise={rise}
         tabIndex={0}
         aria-label={label}
         onPointerDown={onPointerDown}
@@ -106,8 +117,8 @@ export function JourneyStrip({ people, label }: { people: JourneyPerson[]; label
         style={{ paddingInline: EDGE, scrollPaddingInline: EDGE }}
         className="flex cursor-grab snap-x snap-mandatory gap-[clamp(1rem,2vw,1.75rem)] overflow-x-auto overscroll-x-contain pb-2 select-none [scrollbar-width:none] data-[dragging]:cursor-grabbing data-[dragging]:snap-none [&::-webkit-scrollbar]:hidden"
       >
-        {people.map((p) => (
-          <li key={p.name} className="w-[min(82vw,clamp(17rem,38vw,36rem))] flex-none snap-start">
+        {people.map((p, i) => (
+          <li key={p.name} style={{ "--i": Math.min(i, 4) } as React.CSSProperties} className="w-[min(82vw,clamp(17rem,38vw,36rem))] flex-none snap-start">
             <figure>
               <div className="photo relative aspect-[3/2]">
                 <Pic img={p.photo} sizes="(min-width: 1024px) 38vw, 82vw" className="pointer-events-none" />
@@ -132,8 +143,8 @@ export function JourneyStrip({ people, label }: { people: JourneyPerson[]; label
       <div className="wrap mt-10 flex items-center gap-6">
         <div aria-hidden="true" className="relative h-px flex-1 bg-night-line">
           <div
-            className="absolute inset-y-0 left-0 bg-sky transition-[width] duration-300"
-            style={{ width: `${Math.max(8, progress * 100)}%` }}
+            className="absolute inset-0 origin-left bg-sky transition-transform duration-500 ease-[var(--ease-out)]"
+            style={{ transform: `scaleX(${Math.max(0.08, progress)})` }}
           />
         </div>
         <div className="flex gap-3">

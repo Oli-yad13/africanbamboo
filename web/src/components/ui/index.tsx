@@ -53,7 +53,7 @@ export function ArrowLink({ href, children, className = "" }: { href: string; ch
   return (
     <Link href={href} className={`group inline-flex min-h-11 items-center gap-2 font-medium ${className}`}>
       <span className="link">{children}</span>
-      <span className="transition-transform duration-300 group-hover:translate-x-1">
+      <span className="nudge">
         <Arrow />
       </span>
     </Link>

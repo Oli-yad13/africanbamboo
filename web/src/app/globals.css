@@ -19,10 +19,19 @@
   --radius-photo: clamp(1rem, 1.6vw, 1.75rem);
   --radius-card: 1.25rem;
   --gutter: clamp(1.25rem, 4vw, 4rem);
-  --band: clamp(5rem, 10vw, 10rem);
+  /* The one section rhythm: the room between one section and the next
+     (5rem on a phone, about 10rem on a laptop). --lead is the step from a
+     section's heading down to what it introduces. */
+  --band: clamp(5.5rem, 2rem + 11vw, 12.5rem);
+  --lead: clamp(2.75rem, 5.5vw, 5rem);
   --header-h: 4.75rem;
+
+  /* One motion language: these eases and durations, nothing else. */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-hover: 0.45s;
+  --dur-rise: 0.9s;
+  --dur-uncover: 1.4s;
 }
 
 @theme inline {
@@ -174,7 +183,11 @@ img {
     transition:
       background-color 0.3s var(--ease-out),
       color 0.3s var(--ease-out),
-      box-shadow 0.3s var(--ease-out);
+      box-shadow 0.3s var(--ease-out),
+      scale 0.3s var(--ease-out);
+  }
+  .btn:active {
+    scale: 0.97;
   }
   .btn-arrow {
     display: grid;
@@ -182,10 +195,15 @@ img {
     width: 2.3rem;
     height: 2.3rem;
     border-radius: 999px;
-    transition: transform 0.45s var(--ease-out);
+    transition:
+      transform var(--dur-hover) var(--ease-out),
+      background-color 0.3s var(--ease-out),
+      color 0.3s var(--ease-out);
   }
   .btn:hover .btn-arrow,
-  .btn:focus-visible .btn-arrow {
+  .btn:focus-visible .btn-arrow,
+  .group:hover .btn-arrow,
+  .group:focus-visible .btn-arrow {
     transform: translateX(0.18rem) rotate(-45deg);
   }
   .btn-primary {
@@ -221,16 +239,42 @@ img {
     box-shadow: inset 0 0 0 1px currentColor;
   }
 
-  /* An inline text link: a fine rule in the text's own colour. */
+  /* An inline text link: a fine rule in the text's own colour, faint at
+     rest; on hover a full-strength rule draws over it from the left (and
+     runs line to line when the link wraps). */
   .link {
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.28em;
-    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-    transition: text-decoration-color 0.25s;
+    padding-bottom: 0.14em;
+    background-image:
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(
+        color-mix(in srgb, currentColor 38%, transparent),
+        color-mix(in srgb, currentColor 38%, transparent)
+      );
+    background-repeat: no-repeat;
+    background-position:
+      0 100%,
+      0 100%;
+    background-size:
+      0% 1px,
+      100% 1px;
+    transition: background-size var(--dur-hover) var(--ease-out);
   }
-  .link:hover {
-    text-decoration-color: currentColor;
+  .link:hover,
+  a:hover .link,
+  a:focus-visible .link,
+  .group:hover .link {
+    background-size:
+      100% 1px,
+      100% 1px;
+  }
+
+  /* A link with a trailing arrow: the arrow steps forward on hover. */
+  .nudge {
+    transition: translate var(--dur-hover) var(--ease-out);
+  }
+  .group:hover .nudge,
+  a:focus-visible .nudge {
+    translate: 0.3rem 0;
   }
 
   /* Surfaces -------------------------------------------------------- */
@@ -367,7 +411,7 @@ img {
 .reveal-line > span {
   display: inline-block;
   transition: transform 1.05s var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 80ms);
+  transition-delay: calc(var(--i, 0) * var(--step, 80ms));
 }
 [data-reveal="shown"] .reveal-line > span {
   transform: none;
@@ -379,7 +423,7 @@ img {
 }
 [data-reveal="intro"] .reveal-line > span {
   animation: rise-in 1.15s var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 70ms + 120ms);
+  animation-delay: calc(var(--i, 0) * var(--step, 70ms) + 120ms);
 }
 @keyframes fade-up {
   from {
@@ -407,10 +451,12 @@ img {
   transform: scale(1.12);
 }
 [data-uncover] {
-  transition: clip-path 1.4s var(--ease-out);
+  transition: clip-path var(--dur-uncover) var(--ease-out);
 }
 [data-uncover] img {
-  transition: transform 1.8s var(--ease-out);
+  transition:
+    transform 1.8s var(--ease-out),
+    scale 1.2s var(--ease-out);
 }
 [data-uncover="shown"] {
   clip-path: inset(0 0 0 0 round var(--radius-photo));
@@ -429,9 +475,29 @@ img {
 }
 [data-rise] > * {
   transition:
-    opacity 0.9s var(--ease-out),
-    transform 0.9s var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 90ms);
+    opacity var(--dur-rise) var(--ease-out),
+    transform var(--dur-rise) var(--ease-out);
+  /* A long list doesn't keep its last rows waiting. */
+  transition-delay: calc(min(var(--i, 0), 6) * 90ms);
+}
+
+/* A photograph's depth (<Depth>, inside every <Uncover>): taller than its
+   frame, so the picture can travel a little slower than the page. Static
+   it simply overhangs the frame, which clips it. */
+.depth {
+  position: absolute;
+  inset: calc(var(--depth, 8) * -1%) 0;
+}
+
+/* A new page arriving after a navigation (app/template.tsx): it surfaces
+   out of the paper. Opacity only, so sticky and pinned parts stay put. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+.page-in {
+  animation: page-in 0.6s var(--ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -443,6 +509,12 @@ img {
   [data-draw] {
     --wipe: 0% !important;
     transition: none !important;
+  }
+  .page-in {
+    animation: none;
+  }
+  .btn:active {
+    scale: none;
   }
   [data-reveal] .reveal-line > span,
   [data-uncover],

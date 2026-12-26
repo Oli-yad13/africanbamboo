@@ -1,5 +1,6 @@
 import type { PressItem } from "@/content/insights";
 import { ToConfirm } from "@/components/ui";
+import { Rise } from "@/components/fx/Rise";
 
 /**
  * Press, as a typographic list: outlet, title, date. An entry links out only
@@ -7,7 +8,7 @@ import { ToConfirm } from "@/components/ui";
  */
 export function PressList({ items }: { items: PressItem[] }) {
   return (
-    <ul className="border-t border-rule">
+    <Rise as="ul" className="border-t border-rule">
       {items.map((p, i) => {
         const title = p.title ?? <ToConfirm />;
         return (
@@ -30,6 +31,6 @@ export function PressList({ items }: { items: PressItem[] }) {
           </li>
         );
       })}
-    </ul>
+    </Rise>
   );
 }

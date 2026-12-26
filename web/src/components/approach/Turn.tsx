@@ -5,10 +5,17 @@ import type { Img, Plate } from "@/content/media";
 import { Pic } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Sketch } from "@/components/fx/Sketch";
+import { Rise } from "@/components/fx/Rise";
+import { Uncover } from "@/components/fx/Uncover";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import "./turn.css";
 
 type Side = { title: string; text: string; extra?: string; photo: Img };
+
+/* The chapter turns live on a wide, tall screen with motion; elsewhere the
+   two sides stack, and their photographs drift with the page instead. */
+const LIVE = "(min-width: 1024px) and (min-height: 640px)";
+const STACKED = "(max-width: 1023.98px), (max-height: 639.98px)";
 
 /**
  * One chapter of the approach: a problem, then the solution that answers
@@ -38,7 +45,7 @@ export function Turn({
     const el = ref.current;
     if (!el) return;
     const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)", () => {
+    mm.add(`${LIVE} and (prefers-reduced-motion: no-preference)`, () => {
       el.dataset.turn = "live";
       el.dataset.side = "problem";
       const apply = (progress: number) => {
@@ -70,16 +77,18 @@ export function Turn({
   const block = (kind: "problem" | "solution", side: Side) => (
     <div className={`turn-side turn-${kind}`}>
       <div className="turn-text">
-        <p className="turn-label">{kind === "problem" ? "Problem" : "Solution"}</p>
-        <h3 className="display mt-3 text-[clamp(1.7rem,2.6vw,2.5rem)] leading-[1.08] tracking-[-0.03em]">{side.title}</h3>
-        <p className="prose-line mt-5 text-mute">{side.text}</p>
-        {side.extra ? <p className="prose-line mt-4 text-mute">{side.extra}</p> : null}
+        <Rise>
+          <p className="turn-label">{kind === "problem" ? "Problem" : "Solution"}</p>
+          <h3 className="display mt-3 text-[clamp(1.7rem,2.6vw,2.5rem)] leading-[1.08] tracking-[-0.03em]">{side.title}</h3>
+          <p className="prose-line mt-5 text-mute">{side.text}</p>
+          {side.extra ? <p className="prose-line mt-4 text-mute">{side.extra}</p> : null}
+        </Rise>
         {kind === "solution" ? <Sketch plate={sketch} className="turn-sketch" /> : null}
       </div>
       <div className="turn-media">
-        <div className="turn-frame">
+        <Uncover className="turn-frame" depthWhen={STACKED}>
           <Pic img={side.photo} sizes="(min-width: 1472px) 52rem, (min-width: 1024px) 56vw, 100vw" />
-        </div>
+        </Uncover>
       </div>
     </div>
   );

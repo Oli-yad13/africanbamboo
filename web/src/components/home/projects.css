@@ -44,6 +44,11 @@
   aspect-ratio: auto;
 }
 
+/* Sideways drift needs the photograph to overhang left and right. */
+.proj-pin[data-track="on"] .proj-frame .depth {
+  inset: 0 -6%;
+}
+
 .proj-pin[data-track="on"] .proj-info {
   grid-row: 1;
   align-self: end;

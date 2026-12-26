@@ -7,6 +7,8 @@ import { CtaBand } from "@/components/CtaBand";
 import { Kicker, Pic, ToConfirm } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Uncover } from "@/components/fx/Uncover";
+import { Rise } from "@/components/fx/Rise";
+import { Depth } from "@/components/fx/Depth";
 import { JourneyStrip } from "@/components/about/JourneyStrip";
 import { ExpertCard } from "@/components/about/ExpertCard";
 import { Monogram } from "@/components/about/Monogram";
@@ -37,17 +39,19 @@ export default function AboutPage() {
         aria-labelledby="mission-title"
         className="on-night relative isolate flex min-h-[100svh] items-end overflow-hidden"
       >
-        <div className="intro-settle absolute inset-0 -z-20">
-          <Image
-            src={photos.groveSlope.src}
-            alt={photos.groveSlope.alt}
-            fill
-            preload
-            fetchPriority="high"
-            sizes="100vw"
-            className="object-cover object-[50%_40%]"
-          />
-        </div>
+        <Depth amount={7} className="-z-20">
+          <div className="intro-settle absolute inset-0">
+            <Image
+              src={photos.groveSlope.src}
+              alt={photos.groveSlope.alt}
+              fill
+              preload
+              fetchPriority="high"
+              sizes="100vw"
+              className="object-cover object-[50%_40%]"
+            />
+          </div>
+        </Depth>
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(10_26_62/0.55)_0%,rgb(10_26_62/0.45)_30%,rgb(6_17_43/0.88)_72%,rgb(6_17_43/0.96)_100%)]"
@@ -74,7 +78,7 @@ export default function AboutPage() {
           <Uncover className="aspect-[4/3] lg:col-span-7">
             <Pic img={vision.photo} sizes="(min-width: 1024px) 55vw, 100vw" />
           </Uncover>
-          <figure className="lg:col-span-5">
+          <Rise as="figure" className="lg:col-span-5">
             <LabelHeading id="vision-title">{vision.kicker}</LabelHeading>
             <blockquote className="mt-8">
               <p className="display t-statement">
@@ -91,7 +95,7 @@ export default function AboutPage() {
               <span aria-hidden="true" className="h-px w-8 bg-rule" />
               {vision.attribution}
             </figcaption>
-          </figure>
+          </Rise>
         </div>
       </section>
 
@@ -105,17 +109,19 @@ export default function AboutPage() {
             </Uncover>
           </div>
           <div className="lg:col-span-6 lg:col-start-7 lg:pt-14">
-            <p className="display t-statement text-night">{evolution.opening}</p>
+            <Reveal as="p" className="display t-statement text-night">
+              {evolution.opening}
+            </Reveal>
             <Reveal as="p" className="display t-h2 mt-[clamp(2.5rem,5vw,4.5rem)] text-sky-deep">
               {evolution.turn}
             </Reveal>
-            <div className="mt-[clamp(2.5rem,5vw,4.5rem)] space-y-6 text-[1.125rem] leading-[1.7]">
+            <Rise className="mt-[clamp(2.5rem,5vw,4.5rem)] space-y-6 text-[1.125rem] leading-[1.7]">
               {evolution.body.map((p) => (
                 <p key={p} className="prose-line">
                   {p}
                 </p>
               ))}
-            </div>
+            </Rise>
             <p className="t-lede prose-line mt-10 border-l-2 border-sky pl-6 font-medium">{evolution.close}</p>
           </div>
         </div>
@@ -129,7 +135,7 @@ export default function AboutPage() {
             {journey.title}
           </Reveal>
         </div>
-        <div className="mt-[clamp(2.5rem,5vw,4.5rem)]">
+        <div className="mt-(--lead)">
           <JourneyStrip people={journey.people} label="People who have been part of the journey" />
         </div>
       </section>
@@ -143,7 +149,7 @@ export default function AboutPage() {
             </Reveal>
           </div>
           <div className="lg:col-span-9">
-            <div className="grid gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-14 sm:grid-cols-2">
+            <Rise className="grid gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-14 sm:grid-cols-2">
               {[khalid, rania].map((p) => (
                 <article key={p.name}>
                   <Uncover className="aspect-[5/6]">
@@ -154,7 +160,7 @@ export default function AboutPage() {
                   <p className="mt-4 max-w-[54ch] text-mute">{p.bio}</p>
                 </article>
               ))}
-            </div>
+            </Rise>
             <article className="mt-14 grid gap-6 border-t border-rule pt-10 sm:grid-cols-[auto_1fr] sm:gap-10">
               <div className="flex flex-col items-start gap-3">
                 <Monogram name={mohamedamin.name} className="photo size-[clamp(7.5rem,13vw,11rem)] text-[clamp(2.4rem,4vw,3.6rem)]" />
@@ -176,7 +182,7 @@ export default function AboutPage() {
           <Reveal id="experts-title" className="display t-h2">
             {experts.title}
           </Reveal>
-          <div className="mt-[clamp(2.5rem,5vw,4.5rem)] divide-y divide-rule border-y border-rule">
+          <Rise className="mt-(--lead) divide-y divide-rule border-y border-rule">
             {experts.groups.map((g) => (
               <div key={g.title} className="grid gap-6 py-10 lg:grid-cols-12 lg:gap-10">
                 <h3 className="t-h3 lg:col-span-4">{g.title}</h3>
@@ -200,7 +206,7 @@ export default function AboutPage() {
                 ))}
               </ul>
             </div>
-          </div>
+          </Rise>
         </div>
       </section>
 
@@ -215,7 +221,7 @@ export default function AboutPage() {
           </div>
           <p className="t-lede text-mute lg:col-span-5 lg:col-start-8 lg:self-end">{advisors.text}</p>
         </div>
-        <ul className="mt-[clamp(2.5rem,5vw,4.5rem)] grid gap-x-[clamp(2rem,5vw,5rem)] sm:grid-cols-2">
+        <Rise as="ul" className="mt-(--lead) grid gap-x-[clamp(2rem,5vw,5rem)] sm:grid-cols-2">
           {advisors.people.map((a) => (
             <li key={a.name} className="grid grid-cols-[auto_1fr] gap-x-6 border-t border-rule py-8">
               <span aria-hidden="true" className="display w-[2.2em] text-[clamp(2.2rem,3.4vw,3.2rem)] leading-none text-sky-deep">
@@ -227,7 +233,7 @@ export default function AboutPage() {
               </div>
             </li>
           ))}
-        </ul>
+        </Rise>
       </section>
 
       <CtaBand />
