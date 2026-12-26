@@ -1,12 +1,25 @@
 import Image from "next/image";
 import { Reveal } from "@/components/fx/Reveal";
+import { Rise } from "@/components/fx/Rise";
 import { logoFor } from "@/content/media";
 import { partnerGroups } from "@/content/site";
+import "./partners.css";
 
 /**
- * Everyone the team has worked with, as a still grid grouped by kind.
- * Logos keep their own colours (they are recognised before they are read);
- * a partner without a usable logo is set as its name.
+ * Logos are sized by their proportions so a tall seal and a long wordmark
+ * carry about the same visual weight: height falls with the square root of
+ * the aspect ratio (equal area), within limits.
+ */
+function logoHeight(w: number, h: number) {
+  const ratio = w / h;
+  return Math.min(3.1, Math.max(1.2, 2.9 / Math.sqrt(ratio) + 0.35));
+}
+
+/**
+ * Everyone the team has worked with: a quiet wall of logos, grouped by kind,
+ * with no boxes. Logos rest in grey and take their own colours on hover or
+ * focus; each group's logos rise in as it scrolls into view. A partner
+ * without a usable logo is set as its name.
  */
 export function Partners() {
   return (
@@ -15,31 +28,44 @@ export function Partners() {
         <Reveal id="partners" className="display t-h2">
           We’ve worked with
         </Reveal>
-        <div className="mt-[clamp(2.5rem,5vw,4rem)] grid gap-[clamp(2.5rem,4.5vw,4rem)]">
+
+        <div className="mt-[clamp(3rem,6vw,5.5rem)]">
           {partnerGroups.map((g) => (
-            <div key={g.title}>
-              <h3 className="kicker">{g.title}</h3>
-              <ul className="mt-4 grid grid-cols-2 border-t border-l border-rule sm:grid-cols-3 lg:grid-cols-6">
+            <div
+              key={g.title}
+              className="grid gap-y-8 border-t border-rule py-[clamp(2.25rem,4vw,3.75rem)] lg:grid-cols-12 lg:gap-x-8"
+            >
+              <h3 className="t-small text-mute lg:col-span-3">
+                {g.title}
+                <span className="ml-2 tabular-nums text-mute/70">{g.names.length}</span>
+              </h3>
+              <Rise
+                as="ul"
+                className="flex flex-wrap items-center gap-x-[clamp(2.25rem,4.2vw,4.5rem)] gap-y-[clamp(1.75rem,3vw,2.75rem)] lg:col-span-9"
+              >
                 {g.names.map((name) => {
                   const logo = logoFor(name);
                   return (
-                    <li key={name} className="grid aspect-[3/2] place-items-center border-r border-b border-rule p-[clamp(1rem,1.8vw,1.75rem)]">
+                    <li key={name} className="partner-logo">
                       {logo ? (
                         <Image
                           src={logo.src}
                           alt={name}
                           width={logo.w}
                           height={logo.h}
-                          sizes="(min-width: 1024px) 12rem, 40vw"
-                          className="h-auto max-h-[clamp(2.25rem,3.2vw,3.25rem)] w-auto max-w-full object-contain"
+                          sizes="14rem"
+                          className="w-auto max-w-[min(13rem,40vw)] object-contain"
+                          style={{ height: `calc(${logoHeight(logo.w, logo.h).toFixed(2)}rem * var(--logo-scale))` }}
                         />
                       ) : (
-                        <span className="font-display text-center text-[clamp(1.05rem,1.4vw,1.3rem)] leading-tight tracking-[-0.01em]">{name}</span>
+                        <span className="font-display text-[calc(1.45rem*var(--logo-scale))] leading-none tracking-[-0.02em]">
+                          {name}
+                        </span>
                       )}
                     </li>
                   );
                 })}
-              </ul>
+              </Rise>
             </div>
           ))}
         </div>

@@ -1,0 +1,40 @@
+/* Partner logo wall: logos rest in a quiet grey and take their own colours
+   on hover or focus. Third-party logos are recognised by colour, so colour
+   is one gesture away, never removed. */
+.partner-logo {
+  --logo-scale: 0.78;
+  display: flex;
+  align-items: center;
+  filter: grayscale(1) contrast(1.05);
+  opacity: 0.62;
+  transition:
+    filter 0.5s var(--ease-out),
+    opacity 0.5s var(--ease-out);
+}
+@media (min-width: 640px) {
+  .partner-logo {
+    --logo-scale: 0.9;
+  }
+}
+@media (min-width: 1024px) {
+  .partner-logo {
+    --logo-scale: 1;
+  }
+}
+.partner-logo:hover,
+.partner-logo:focus-within {
+  filter: none;
+  opacity: 1;
+}
+/* Touch screens have no hover: show the logos in colour, a little softened. */
+@media (hover: none) {
+  .partner-logo {
+    filter: none;
+    opacity: 0.9;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .partner-logo {
+    transition: none;
+  }
+}
