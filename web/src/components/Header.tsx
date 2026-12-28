@@ -19,6 +19,7 @@ export function Header() {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const [menu, setMenu] = useState(false);
+  const [hi, setHi] = useState(-1);
   const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -135,28 +136,39 @@ export function Header() {
                       <path d="m3 4.5 3 3 3-3" />
                     </svg>
                   </button>
-                  {/* Under the strip's right edge: a ruled grid, one cell per solution. */}
+                  {/* A soft panel under the capsule: one rounded card per solution, and
+                      a highlight that glides to the card under the pointer. */}
                   <div
                     id={`menu-${item.label}`}
                     data-open={open === item.label}
                     inert={open !== item.label}
-                    className="nav-panel absolute top-full right-0 w-[min(46rem,calc(100vw-2*var(--gutter)))] pt-2"
+                    className="nav-panel absolute top-full right-0 w-[min(44rem,calc(100vw-2*var(--gutter)))] pt-3"
                   >
-                    <ul className="grid grid-cols-3 divide-x divide-night border border-night bg-paper text-night">
+                    <ul
+                      className="nav-sheet relative grid grid-cols-3 rounded-[1.6rem] bg-paper p-2 text-night"
+                      style={{ "--hi": hi } as React.CSSProperties}
+                      onPointerLeave={() => setHi(-1)}
+                    >
+                      <span aria-hidden="true" className="nav-glide" data-on={hi >= 0} />
                       {item.children.map((c, i) => (
-                        <li key={c.href} className="nav-card" style={{ "--i": i } as React.CSSProperties}>
+                        <li key={c.href} className="nav-card relative" style={{ "--i": i } as React.CSSProperties}>
                           <Link
                             href={c.href}
-                            className="group flex h-full min-h-[12.5rem] flex-col justify-between gap-8 p-5 transition-colors duration-200 hover:bg-night hover:text-paper focus-visible:bg-night focus-visible:text-paper"
+                            onPointerEnter={() => setHi(i)}
+                            onFocus={() => setHi(i)}
+                            onBlur={() => setHi(-1)}
+                            className="group relative flex h-full min-h-[11.5rem] flex-col justify-between gap-6 rounded-[1.15rem] p-5 outline-offset-[-3px]"
                           >
                             <span className="flex items-start justify-between">
-                              <span className="display text-[2.75rem] leading-none tabular-nums">{c.kicker?.slice(-2)}</span>
-                              <svg viewBox="0 0 16 16" aria-hidden="true" className="mt-1 size-5 transition-transform duration-300 group-hover:-rotate-45" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square">
-                                <path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" />
-                              </svg>
+                              <span className="nav-num display text-[2.4rem] leading-none tabular-nums">{c.kicker?.slice(-2)}</span>
+                              <span className="grid size-9 place-items-center rounded-full bg-night text-paper opacity-0 transition duration-300 ease-[var(--ease-out)] -translate-x-2 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
+                                <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                                  <path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2" />
+                                </svg>
+                              </span>
                             </span>
-                            <span className="min-h-[5.6rem]">
-                              <span className="block text-[0.8125rem] text-mute transition-colors group-hover:text-night-mute group-focus-visible:text-night-mute">Solution</span>
+                            <span className="min-h-[5.4rem]">
+                              <span className="block text-[0.8125rem] text-mute">Solution</span>
                               <span className="mt-1 block text-[1rem] leading-snug font-medium">{c.label}</span>
                             </span>
                           </Link>

@@ -3,16 +3,21 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { photos } from "@/content/media";
-import { site } from "@/content/site";
+import { site, projects } from "@/content/site";
 import { Btn } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Mist } from "@/components/fx/Mist";
 
 /**
- * The signature: the highlands at golden hour under live mist. The mist
- * parts around the pointer and lifts as the page scrolls, until the land
- * is clear. Reduced motion or no WebGL: the photograph under a still veil.
+ * Looking up through the bamboo canopy, with fog rolling across the right
+ * of the frame. The headline and one button sit left; project 01's
+ * figures run along a hairline at the foot. The fog parts around the
+ * pointer and lifts as the page scrolls. Reduced motion or no WebGL: the
+ * photograph under a still veil.
  */
+/** Project 01 is the one whose figures the team has confirmed. */
+const lead = projects[0];
+
 export function Hero() {
   const section = useRef<HTMLElement>(null);
   const photo = useRef<HTMLDivElement>(null);
@@ -46,41 +51,58 @@ export function Hero() {
       ref={section}
       data-header-dark
       aria-labelledby="hero-title"
-      className="on-night relative isolate flex h-[100svh] min-h-[40rem] items-end overflow-hidden"
+      className="on-night relative isolate flex min-h-[100svh] items-end overflow-hidden"
     >
       <div ref={photo} className="absolute inset-0 -z-20 will-change-transform">
         <div className="intro-settle absolute inset-0">
           <Image
-            src={photos.groveSlope.src}
-            alt={photos.groveSlope.alt}
+            src={photos.bambooCanopy.src}
+            alt={photos.bambooCanopy.alt}
             fill
             preload
             fetchPriority="high"
             sizes="100vw"
-            className="object-cover object-[50%_45%]"
+            className="object-cover object-[50%_40%] brightness-[0.62] saturate-[0.85]"
           />
         </div>
       </div>
-      {/* Still veil: the whole effect when the live mist can't run, a base when it can. */}
+      {/* Still veil: the whole effect when the live fog can't run, a base when it can. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(90%_55%_at_30%_42%,rgb(232_238_245/0.42),transparent_70%),radial-gradient(70%_40%_at_85%_30%,rgb(255_244_228/0.3),transparent_70%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(45%_60%_at_88%_45%,rgb(225_232_236/0.22),transparent_70%),radial-gradient(40%_30%_at_70%_95%,rgb(225_232_236/0.16),transparent_70%)]"
       />
       <Mist progress={progress} className="absolute inset-0 -z-10 size-full" />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(6_17_43/0.55)_0%,transparent_22%,transparent_45%,rgb(6_17_43/0.6)_65%,rgb(6_17_43/0.9)_100%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(6_20_24/0.55)_0%,rgb(6_20_24/0.2)_55%,transparent_80%),linear-gradient(180deg,rgb(6_17_43/0.5)_0%,transparent_25%,transparent_60%,rgb(6_17_43/0.75)_100%)]"
       />
 
-      <div className="wrap grid w-full gap-8 pb-[clamp(2.5rem,6vw,5rem)] lg:grid-cols-12 lg:items-end">
-        <Reveal as="h1" id="hero-title" immediate className="display max-w-[24ch] text-[clamp(1.85rem,3.3vw,3.3rem)] leading-[1.1] tracking-[-0.02em] lg:col-span-8">
-          {site.description}
-        </Reveal>
-        <div className="intro-fade lg:col-span-4 lg:col-start-9 lg:justify-self-end" style={{ "--d": "0.9s" } as React.CSSProperties}>
-          <p className="max-w-[36ch] text-[1rem] leading-[1.5] text-paper/85">{site.heroLine}</p>
-          <div className="mt-6">
+      <div className="wrap flex w-full flex-col">
+        <div className="pt-28 pb-[clamp(2.5rem,7vh,5rem)]">
+          <Reveal as="h1" id="hero-title" immediate className="max-w-[25ch] text-[clamp(2rem,3.7vw,3.75rem)] leading-[1.08] font-semibold tracking-[-0.025em]">
+            {site.description}
+          </Reveal>
+          <div className="intro-fade mt-[clamp(1.75rem,3.5vw,2.5rem)]" style={{ "--d": "0.9s" } as React.CSSProperties}>
             <Btn href="/our-approach">See our approach</Btn>
           </div>
+        </div>
+
+        <div className="border-t border-paper/30 pt-6 pb-[clamp(1.75rem,4vh,3rem)] lg:grid lg:grid-cols-12 lg:gap-8">
+          <p className="intro-fade text-[0.875rem] leading-snug text-paper/70 lg:col-span-3" style={{ "--d": "1.1s" } as React.CSSProperties}>
+            Project {lead.n}: {lead.title}
+            <span className="block">{lead.location}</span>
+          </p>
+          <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4 lg:col-span-9 lg:mt-0">
+            {lead.figures.map((f, i) => (
+              <div key={f.label} className="intro-fade" style={{ "--d": `${1.2 + i * 0.1}s` } as React.CSSProperties}>
+                <dt className="sr-only">{f.label}</dt>
+                <dd>
+                  <span className="block text-[clamp(1.9rem,3vw,2.9rem)] leading-none font-semibold tracking-[-0.02em] tabular-nums">{f.value}</span>
+                  <span aria-hidden="true" className="mt-2 block max-w-[18ch] text-[0.875rem] leading-snug text-paper/85">{f.label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

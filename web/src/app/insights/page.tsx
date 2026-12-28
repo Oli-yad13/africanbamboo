@@ -86,7 +86,7 @@ export default function InsightsPage() {
 
           <Uncover className="mt-(--lead) aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
             <Pic
-              img={photos.farmersGrove}
+              img={photos.farmerCap}
               sizes="(min-width: 1472px) 88rem, 100vw"
               className="object-[50%_45%]"
             />

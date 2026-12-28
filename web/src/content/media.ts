@@ -22,13 +22,14 @@ const drive = (name: string, w: number, h: number, alt: string, pos?: string): I
 });
 
 export const photos = {
+  /* Supplied by the client for the home hero. */
+  bambooCanopy: m("photos/bamboo-canopy", 1280, 853, "Looking up through a tall stand of bamboo to the sky"),
   highlandDusk: m("photos/highland-dusk", 2400, 1600, "Forested highland slopes in Ethiopia under an evening sky"),
   womanShawl: m("photos/woman-shawl", 2400, 1050, "A woman in a white shawl among highland bamboo", "62% 40%"),
   boardsHands: m("photos/boards-hands", 2400, 1600, "Hands holding two engineered bamboo boards"),
   groveSlope: m("photos/grove-slope", 1800, 1196, "A stand of highland bamboo on a green slope"),
   kilnFeeding: m("photos/kiln-feeding", 1200, 1600, "Bamboo residue fed into a biochar kiln"),
   fibreStrands: m("photos/fibre-strands", 1250, 800, "Bamboo fibre strands prepared for pressing"),
-  farmersGrove: m("photos/farmers-grove", 2000, 1333, "Smallholder farmers and partners gathered in a bamboo grove"),
   biochar: m("photos/biochar", 1800, 1012, "Biochar made from bamboo residue"),
   factory: m("photos/factory", 2400, 1800, "The African Bamboo factory with its sign"),
   kilnGroup: m("photos/kiln-group", 1200, 1600, "People gathered around a biochar kiln"),

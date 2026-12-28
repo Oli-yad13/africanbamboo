@@ -92,7 +92,7 @@ export default function CopPage() {
             {sponsor.title}
           </ScrollText>
           <Uncover className="mt-(--lead) aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
-            <Pic img={photos.farmersGrove} sizes="(min-width: 1472px) 88rem, 100vw" className="object-[50%_40%]" />
+            <Pic img={photos.highlandDusk} sizes="(min-width: 1472px) 88rem, 100vw" className="object-[50%_40%]" />
           </Uncover>
           <Rise as="ul" className="mt-[clamp(2.5rem,5vw,4.5rem)]">
             {sponsor.reasons.map((r) => (

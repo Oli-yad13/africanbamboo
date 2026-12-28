@@ -1,0 +1,189 @@
+/* Home: project spotlight deck (components/home/Spotlight.tsx). */
+
+.spot {
+  background: var(--paper);
+  padding: clamp(1rem, 2vw, 1.75rem) clamp(0.75rem, 1.6vw, 1.75rem);
+}
+
+/* Stacked (phones, short screens, reduced motion): one sheet after another. */
+.spot-stack {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+}
+.spot-sheet {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(44rem, 92svh);
+  border-radius: var(--radius-photo);
+  background: var(--night);
+  color: var(--paper);
+}
+.spot-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+}
+.spot-photo img {
+  object-fit: cover;
+}
+.spot-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(180deg, rgb(6 17 43 / 0.45) 0%, transparent 28%, transparent 40%, rgb(6 17 43 / 0.88) 100%),
+    linear-gradient(90deg, rgb(6 17 43 / 0.45) 0%, transparent 65%);
+}
+.spot-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: rgb(6 17 43 / 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+.spot-body {
+  display: flex;
+  min-height: inherit;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+.spot-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+}
+.spot-label {
+  color: rgb(255 255 255 / 0.8);
+}
+.spot-all {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-color: rgb(255 255 255 / 0.5);
+  transition: text-decoration-color 0.25s var(--ease-out);
+}
+.spot-all:hover,
+.spot-all:focus-visible {
+  text-decoration-color: currentColor;
+}
+.spot-copy {
+  max-width: 48rem;
+}
+.spot-place {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: rgb(255 255 255 / 0.78);
+}
+.spot-title {
+  margin-top: 0.75rem;
+  font-size: clamp(1.9rem, 3.6vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.spot-text {
+  margin-top: 1rem;
+  max-width: 42rem;
+  font-size: clamp(0.98rem, 1.15vw, 1.1rem);
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.86);
+}
+.spot-foot {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+}
+.spot-figs,
+.spot-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+}
+.spot-fig-v {
+  display: block;
+  font-size: 1.35rem;
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.spot-fig-l {
+  display: block;
+  margin-top: 0.35rem;
+  max-width: 16ch;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: rgb(255 255 255 / 0.75);
+}
+.spot-fields {
+  font-size: 0.875rem;
+}
+.spot-fields dt {
+  color: rgb(255 255 255 / 0.65);
+}
+.spot-bar {
+  display: none;
+}
+
+/* Deck (wide screens): one screen-high frame, sheets laid over each other. */
+.spot[data-deck="on"] {
+  padding: 0;
+}
+.spot[data-deck="on"] .spot-deck {
+  height: 100svh;
+  padding: calc(var(--header-h, 4.5rem) + 0.75rem) clamp(0.75rem, 1.6vw, 1.75rem) clamp(0.75rem, 1.6vw, 1.75rem);
+  background: var(--paper);
+}
+.spot[data-deck="on"] .spot-stack {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-photo);
+}
+.spot[data-deck="on"] .spot-sheet {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  box-shadow: -2rem 0 4rem rgb(6 17 43 / 0.4);
+}
+.spot[data-deck="on"] .spot-sheet:first-child {
+  box-shadow: none;
+}
+.spot[data-deck="on"] .spot-photo {
+  inset: 0 -12% 0 0;
+}
+.spot[data-deck="on"] .spot-bar {
+  display: block;
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 10;
+  height: 3px;
+  background: rgb(255 255 255 / 0.2);
+}
+.spot-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--paper);
+  transform-origin: left;
+}
+
+/* Narrow screens: the copy covers more of the photo, so the veil runs higher. */
+@media (max-width: 767.98px) {
+  .spot-veil {
+    background: linear-gradient(180deg, rgb(6 17 43 / 0.5) 0%, rgb(6 17 43 / 0.35) 25%, rgb(6 17 43 / 0.9) 70%, rgb(6 17 43 / 0.95) 100%);
+  }
+}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { Approach } from "@/components/home/Approach";
 import { Solutions } from "@/components/home/Solutions";
-import { Projects } from "@/components/home/Projects";
+import { Spotlight } from "@/components/home/Spotlight";
 import { Partners } from "@/components/home/Partners";
 import { CtaBand } from "@/components/CtaBand";
 import { site } from "@/content/site";
@@ -19,7 +19,7 @@ export default function Home() {
       <Hero />
       <Approach />
       <Solutions />
-      <Projects />
+      <Spotlight />
       <Partners />
       <CtaBand home read />
     </>

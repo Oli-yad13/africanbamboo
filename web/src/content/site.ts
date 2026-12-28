@@ -161,7 +161,7 @@ export const projects: Project[] = [
       { value: "315", label: "agroforestry service MSMEs and cooperatives" },
     ],
     partners: ["FCF India", "Sidama Bank", "OMO Bank", "DEG"],
-    photo: photos.farmersGrove,
+    photo: photos.groveSlope,
   },
   {
     n: "02",
