@@ -10,43 +10,25 @@ import "./about-journey.css";
 const STAGE = "(min-width: 1024px) and (min-height: 560px)";
 
 type Layout = "right" | "left" | "full";
-type Wipe = "slats" | "blinds" | "iris" | "curtain" | "diagonal" | "slide";
+type Wipe = "rise";
 
-/** Each person's own layout; all arrive through the same slatted wipe. */
+/** Each person's own layout; all arrive on the same rising edge. */
 const STAGING: { layout: Layout; wipe: Wipe }[] = [
-  { layout: "right", wipe: "slats" },
-  { layout: "full", wipe: "slats" },
-  { layout: "left", wipe: "slats" },
-  { layout: "right", wipe: "slats" },
-  { layout: "full", wipe: "slats" },
-  { layout: "left", wipe: "slats" },
-  { layout: "right", wipe: "slats" },
+  { layout: "right", wipe: "rise" },
+  { layout: "full", wipe: "rise" },
+  { layout: "left", wipe: "rise" },
+  { layout: "right", wipe: "rise" },
+  { layout: "full", wipe: "rise" },
+  { layout: "left", wipe: "rise" },
+  { layout: "right", wipe: "rise" },
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** The reveal of one layer, driven by --p (0 hidden, 1 fully shown). */
-function wipeStyle(wipe: Wipe): CSSProperties {
-  const mask = (image: string, size: string): CSSProperties => ({
-    maskImage: image,
-    WebkitMaskImage: image,
-    maskSize: size,
-    WebkitMaskSize: size,
-  });
-  switch (wipe) {
-    case "slats":
-      return mask("linear-gradient(90deg, #000 calc(var(--p) * 100%), transparent 0)", "calc(100% / 14) 100%");
-    case "blinds":
-      return mask("linear-gradient(180deg, #000 calc(var(--p) * 100%), transparent 0)", "100% calc(100% / 9)");
-    case "iris":
-      return { clipPath: "circle(calc(var(--p) * 90%) at 60% 50%)" };
-    case "curtain":
-      return { clipPath: "inset(0 calc((1 - var(--p)) * 50%))" };
-    case "diagonal":
-      return { clipPath: "polygon(0 0, calc(var(--p) * 200%) 0, calc(var(--p) * 200% - 100%) 100%, 0 100%)" };
-    case "slide":
-      return { transform: "translate3d(calc((1 - var(--p)) * 100%), 0, 0)" };
-  }
+/** The reveal of one layer, driven by --p (0 hidden, 1 fully shown): one
+    clean edge rising from the foot of the screen. */
+function wipeStyle(_wipe: Wipe): CSSProperties {
+  return { clipPath: "inset(calc((1 - var(--p)) * 100%) 0 0 0)" };
 }
 
 type Person = (typeof journey.people)[number];
@@ -82,7 +64,7 @@ function Words({ p, i, n }: { p: Person; i: number; n: number }) {
 /**
  * The team that shaped African Bamboo, on a pinned stage. The screen holds
  * while the scroll moves from one person to the next; each arrives over the
- * last through the same slatted wipe, in its own layout, the
+ * last on one clean edge rising from the foot of the screen, in its own layout, the
  * photo eased in from a slight zoom. On phones, a column of cards, each
  * photo opening as it comes up.
  */
