@@ -1,0 +1,200 @@
+/* <ChainIllustration>: the value chain drawn as one landscape.
+
+   Default (no script, reduced motion): the finished, coloured picture with
+   its three captions; on a phone the picture scrolls sideways in its frame.
+   Live (set by ChainIllustration.tsx when motion is allowed): the section
+   holds on a sticky stage while GSAP scrubs the drawing; on a phone the
+   panorama pans from scene to scene inside the frame. */
+
+.ci {
+  --ci-gap: clamp(1.5rem, 3vw, 3rem);
+  position: relative;
+  padding-top: var(--lead);
+}
+
+.ci-box {
+  display: grid;
+  gap: clamp(1rem, 2.4vh, 1.75rem);
+  margin-inline: auto;
+}
+
+.ci-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-photo);
+  background: var(--paper);
+  isolation: isolate;
+}
+.ci-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  pointer-events: none;
+}
+
+.ci-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1600 / 680;
+}
+.ci-lines {
+  fill: none;
+  stroke: var(--night);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ci-ln--soft {
+  stroke-opacity: 0.5;
+}
+
+/* Captions: one under each scene. ------------------------------------- */
+.ci-caps {
+  display: grid;
+  gap: 1.25rem;
+}
+.ci-cap {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.9rem;
+  align-items: baseline;
+  padding-top: 0.95rem;
+}
+.ci-cap-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--rule);
+}
+.ci-cap-bar {
+  display: none;
+  height: 3px;
+  margin-top: -1px;
+  border-radius: 999px;
+  background: var(--sky-deep);
+  transform-origin: 0 50%;
+}
+.ci-cap-n {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+.ci-cap-t {
+  display: block;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.ci-cap-s {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--mute);
+}
+
+@media (min-width: 768px) {
+  /* Each caption spans the width of its scene in the drawing. */
+  .ci-caps {
+    grid-template-columns: 600fr 480fr 520fr;
+    column-gap: var(--ci-gap);
+  }
+}
+
+/* A phone without motion: the picture scrolls sideways in its frame. */
+@media (max-width: 767.98px) {
+  .ci:not([data-ci="live"]) .ci-frame {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  .ci:not([data-ci="live"]) .ci-pan {
+    width: max-content;
+  }
+  .ci:not([data-ci="live"]) .ci-art {
+    width: auto;
+    height: 17rem;
+  }
+}
+
+/* Live ------------------------------------------------------------------ */
+.ci[data-ci="live"] {
+  height: 360svh;
+  padding: 0;
+}
+.ci[data-ci="live"] .ci-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--header-h) + clamp(0.5rem, 2vh, 1.25rem));
+  padding-bottom: clamp(1rem, 3vh, 2rem);
+}
+.ci[data-ci="live"] .ci-box {
+  width: min(100%, calc((100svh - var(--header-h) - 10.5rem) * 2.353));
+}
+.ci[data-ci="live"] .ci-pan {
+  /* --p runs 0 → 1 → 2 as the scenes change; --a2 and --over are the
+     measured offsets of the middle and last scenes (0 when it all fits). */
+  translate: calc(-1px * (min(var(--p, 0), 1) * var(--a2, 0) + max(var(--p, 0) - 1, 0) * (var(--over, 0) - var(--a2, 0)))) 0;
+  will-change: translate;
+}
+.ci[data-ci="live"] .ci-cap-bar {
+  display: block;
+}
+.ci[data-ci="live"] .ci-cap {
+  opacity: 0.38;
+  transition: opacity 0.5s var(--ease-out);
+}
+.ci[data-step="0"] .ci-cap:nth-child(1),
+.ci[data-step="1"] .ci-cap:nth-child(2),
+.ci[data-step="2"] .ci-cap:nth-child(3),
+.ci[data-step="all"] .ci-cap {
+  opacity: 1;
+}
+
+@media (max-width: 767.98px) {
+  .ci[data-ci="live"] {
+    height: 330svh;
+  }
+  .ci[data-ci="live"] .ci-box {
+    width: 100%;
+  }
+  .ci[data-ci="live"] .ci-frame {
+    height: min(56svh, 27rem);
+  }
+  .ci[data-ci="live"] .ci-pan {
+    width: max-content;
+    height: 100%;
+  }
+  .ci[data-ci="live"] .ci-art {
+    width: auto;
+    height: 100%;
+  }
+  /* One caption at a time, under the scene in view. */
+  .ci[data-ci="live"] .ci-cap {
+    grid-area: 1 / 1;
+    opacity: 0;
+    translate: 0 0.5rem;
+    transition:
+      opacity 0.5s var(--ease-out),
+      translate 0.5s var(--ease-out);
+  }
+  .ci[data-step="0"] .ci-cap:nth-child(1),
+  .ci[data-step="1"] .ci-cap:nth-child(2),
+  .ci[data-step="2"] .ci-cap:nth-child(3),
+  .ci[data-step="all"] .ci-cap:nth-child(3) {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
