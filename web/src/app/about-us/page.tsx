@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { photos } from "@/content/media";
 import { advisors, evolution, experts, journey, leadership, mission, vision, widerTeam } from "@/content/about";
@@ -8,7 +7,7 @@ import { Kicker, Pic, ToConfirm } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Uncover } from "@/components/fx/Uncover";
 import { Rise } from "@/components/fx/Rise";
-import { Depth } from "@/components/fx/Depth";
+import { AboutHero } from "@/components/about/AboutHero";
 import { JourneyStrip } from "@/components/about/JourneyStrip";
 import { ExpertCard } from "@/components/about/ExpertCard";
 import { Monogram } from "@/components/about/Monogram";
@@ -32,45 +31,8 @@ export default function AboutPage() {
 
   return (
     <>
-      {/* Mission: the thesis, set large over the highland bamboo. */}
-      <section
-        id="mission"
-        data-header-dark
-        aria-labelledby="mission-title"
-        className="on-night relative isolate flex min-h-[100svh] items-end overflow-hidden"
-      >
-        <Depth amount={7} className="-z-20">
-          <div className="intro-settle absolute inset-0">
-            <Image
-              src={photos.groveSlope.src}
-              alt={photos.groveSlope.alt}
-              fill
-              preload
-              fetchPriority="high"
-              sizes="100vw"
-              className="object-cover object-[50%_40%]"
-            />
-          </div>
-        </Depth>
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(10_26_62/0.55)_0%,rgb(10_26_62/0.45)_30%,rgb(6_17_43/0.88)_72%,rgb(6_17_43/0.96)_100%)]"
-        />
-        <div className="wrap w-full pt-[calc(var(--header-h)+clamp(3rem,8vw,7rem))] pb-[clamp(3rem,7vw,6.5rem)]">
-          <Kicker className="intro-fade [--d:0.1s]">{mission.kicker}</Kicker>
-          <Reveal
-            as="h1"
-            id="mission-title"
-            immediate
-            className="display mt-6 max-w-[24ch] text-[clamp(2.2rem,4.4vw,4.6rem)] leading-[1.06] tracking-[-0.038em]"
-          >
-            {mission.title}
-          </Reveal>
-          <div className="mt-[clamp(2.5rem,5vw,4.5rem)] grid gap-6 border-t border-white/20 pt-6 lg:grid-cols-12">
-            <p className="t-lede intro-fade text-night-mute [--d:1.4s] lg:col-span-6 lg:col-start-7">{mission.text}</p>
-          </div>
-        </div>
-      </section>
+      {/* Mission: the thesis, its name set large under the arch its photographs gather on. */}
+      <AboutHero />
 
       {/* Vision: the founders' words over the landscape they describe. */}
       <section id="vision" aria-labelledby="vision-title" className="wrap band">

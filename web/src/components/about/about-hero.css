@@ -1,0 +1,224 @@
+/* About hero (components/about/AboutHero.tsx). Every class is prefixed
+   about-hero-: Turbopack serves this file globally. */
+
+.about-hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--night);
+}
+
+.about-hero-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-top: var(--header-h);
+  overflow: clip;
+  background:
+    radial-gradient(70% 55% at 50% 100%, color-mix(in srgb, var(--sky-deep) 26%, transparent), transparent 70%),
+    var(--night);
+}
+
+/* The field the cards and arches live in. */
+.about-hero-field {
+  position: relative;
+  height: clamp(15rem, 44svh, 24rem);
+  perspective: 1200px;
+  --cw: clamp(3.4rem, 13.5vw, 6.5rem);
+}
+
+.about-hero-arcs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.about-hero-arcs path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--paper) 13%, transparent);
+  stroke-width: 1px;
+}
+.about-hero-arcs path[data-main] {
+  stroke: color-mix(in srgb, var(--sky) 55%, transparent);
+}
+.about-hero-arcs-wide {
+  display: none;
+}
+
+.about-hero-card {
+  position: absolute;
+  left: var(--nx);
+  top: var(--ny);
+  width: calc(var(--cw) * var(--wide));
+  aspect-ratio: var(--ratio);
+  transform: translate(-50%, -50%) rotate(var(--nr));
+  box-shadow: 0 1.5rem 3rem -1rem rgb(3 9 26 / 0.6);
+  will-change: transform;
+}
+.about-hero-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--night-deep);
+  opacity: var(--shade, 0);
+  pointer-events: none;
+}
+.about-hero[data-live] .about-hero-card {
+  left: 0;
+  top: 0;
+}
+
+/* The words. */
+.about-hero-copy {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(1.5rem, 4svh, 2.5rem);
+  padding-bottom: clamp(3rem, 8svh, 5rem);
+}
+.about-hero-title {
+  margin-top: 1.25rem;
+  text-shadow: 0 0 2.5rem rgb(6 17 43 / 0.55);
+}
+.about-hero-name {
+  display: block;
+  font-size: clamp(2.3rem, 10.4vw, 4.5rem);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+.about-hero-mask {
+  display: inline-block;
+  vertical-align: top;
+  overflow: clip;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.about-hero-word {
+  display: inline-block;
+}
+.about-hero-rest {
+  display: block;
+  max-width: 40ch;
+  margin-top: clamp(1.25rem, 2.6svh, 1.75rem);
+  font-size: clamp(1.15rem, 1rem + 0.62vw, 1.6rem);
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  color: color-mix(in srgb, var(--paper) 90%, transparent);
+  text-wrap: pretty;
+}
+.about-hero-text {
+  max-width: 44ch;
+  margin-top: clamp(1.5rem, 3.4svh, 2.25rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--night-line);
+  color: var(--night-mute);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* Wide: the words centred under the arch, the cards all over the stage. */
+@media (min-width: 1024px) and (min-height: 640px) {
+  .about-hero-stage {
+    height: 100svh;
+    justify-content: flex-end;
+  }
+  .about-hero-field {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    --cw: clamp(7rem, 10.5vw, 11.5rem);
+  }
+  .about-hero-arcs-wide {
+    display: block;
+  }
+  .about-hero-arcs-narrow {
+    display: none;
+  }
+  .about-hero-card {
+    left: var(--wx);
+    top: var(--wy);
+    transform: translate(-50%, -50%) rotate(var(--wr));
+  }
+  .about-hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-bottom: clamp(2.5rem, 7svh, 4.5rem);
+  }
+  .about-hero-name {
+    font-size: clamp(3.4rem, 6.4vw, 7.25rem);
+    white-space: nowrap;
+  }
+  .about-hero-rest {
+    margin-inline: auto;
+  }
+  .about-hero-text {
+    max-width: 40ch;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Wide with motion: the stage holds while the scroll gathers the cards. */
+  @media (min-width: 1024px) and (min-height: 640px) {
+    .about-hero {
+      height: 185svh;
+    }
+    .about-hero-stage {
+      position: sticky;
+      top: 0;
+    }
+  }
+
+  /* Until the script takes the cards and arches (a safety net if it never does). */
+  .about-hero-card {
+    opacity: 0;
+    animation: about-hero-show 0.8s 2.6s var(--ease-out) forwards;
+  }
+  .about-hero-arcs {
+    clip-path: inset(-50% 50% -50% 50%);
+    animation: about-hero-draw 1.6s 2.6s var(--ease-io) forwards;
+  }
+  .about-hero[data-live] .about-hero-card,
+  .about-hero[data-live] .about-hero-arcs {
+    animation: none;
+  }
+
+  /* The words play in pure CSS, so the first paint never waits on script. */
+  .about-hero-word {
+    animation: about-hero-rise 1.2s var(--ease-out) both;
+    animation-delay: calc(0.15s + var(--i, 0) * 90ms);
+  }
+  .about-hero-kicker {
+    animation: about-hero-fade 1s var(--ease-out) both;
+  }
+  .about-hero-rest {
+    animation: about-hero-fade 1s 0.6s var(--ease-out) both;
+  }
+  .about-hero-text {
+    animation: about-hero-fade 1s 0.85s var(--ease-out) both;
+  }
+}
+
+@keyframes about-hero-rise {
+  from {
+    transform: translateY(108%);
+  }
+}
+@keyframes about-hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(0.9rem);
+  }
+}
+@keyframes about-hero-show {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes about-hero-draw {
+  to {
+    clip-path: inset(-50% -50% -50% -50%);
+  }
+}
