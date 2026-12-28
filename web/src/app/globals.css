@@ -266,6 +266,49 @@ img {
     }
   }
 
+  /* The solutions panel: drops in and settles; its cards follow one by one. */
+  .nav-panel {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 -0.5rem;
+    scale: 0.98;
+    transform-origin: top right;
+    transition:
+      opacity 0.25s var(--ease-out),
+      translate 0.45s var(--ease-out),
+      scale 0.45s var(--ease-out),
+      visibility 0s linear 0.25s;
+  }
+  .nav-panel[data-open="true"] {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    transition:
+      opacity 0.25s var(--ease-out),
+      translate 0.45s var(--ease-out),
+      scale 0.45s var(--ease-out);
+  }
+  .nav-card {
+    opacity: 0;
+    translate: 0 0.6rem;
+    transition:
+      opacity 0.3s var(--ease-out),
+      translate 0.5s var(--ease-out);
+  }
+  .nav-panel[data-open="true"] .nav-card {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: calc(0.06s + var(--i) * 0.05s);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-panel,
+    .nav-card {
+      translate: none;
+      scale: none;
+    }
+  }
+
   /* An inline text link: a fine rule in the text's own colour, faint at
      rest; on hover a full-strength rule draws over it from the left (and
      runs line to line when the link wraps). */

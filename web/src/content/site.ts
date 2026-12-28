@@ -28,27 +28,18 @@ export const site = {
   linkedin: "https://www.linkedin.com/company/african-bamboo",
 };
 
-export type NavItem = { href: string; label: string; children?: { href: string; label: string; kicker?: string }[] };
+export type NavItem = { href: string; label: string; children?: { href: string; label: string; kicker?: string; img?: Img }[] };
 
 export const nav: NavItem[] = [
-  {
-    href: "/about-us",
-    label: "About us",
-    children: [
-      { href: "/about-us#mission", label: "Our Mission" },
-      { href: "/about-us#vision", label: "Our Vision" },
-      { href: "/about-us#evolution", label: "Our Evolution" },
-      { href: "/about-us#team", label: "Our Team" },
-    ],
-  },
+  { href: "/about-us", label: "About us" },
   { href: "/our-approach", label: "Our approach" },
   {
     href: "/solutions/1",
     label: "Our solutions",
     children: [
-      { href: "/solutions/1", kicker: "Solution 01", label: "Permanence Through Community-Led Agroforestry" },
-      { href: "/solutions/2", kicker: "Solution 02", label: "Bio-waste to Healthy Soils" },
-      { href: "/solutions/3", kicker: "Solution 03", label: "Bio-composite Manufacturing Platform" },
+      { href: "/solutions/1", kicker: "Solution 01", label: "Permanence Through Community-Led Agroforestry", img: photos.sidamaFarmers },
+      { href: "/solutions/2", kicker: "Solution 02", label: "Bio-waste to Healthy Soils", img: photos.kilnGroup },
+      { href: "/solutions/3", kicker: "Solution 03", label: "Bio-composite Manufacturing Platform", img: photos.decking },
     ],
   },
   { href: "/insights", label: "Insights" },

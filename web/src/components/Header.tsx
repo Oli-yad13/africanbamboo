@@ -113,12 +113,11 @@ export function Header() {
           </Link>
 
           <div className="flex items-center gap-2">
-          <nav aria-label="Main" className={`hidden items-center gap-0.5 rounded-full p-1 backdrop-blur-xl transition-colors duration-300 lg:flex ${pill}`}>
+          <nav aria-label="Main" className={`relative hidden items-center gap-0.5 rounded-full p-1 backdrop-blur-xl transition-colors duration-300 lg:flex ${pill}`}>
             {nav.map((item) =>
               item.children ? (
                 <div
                   key={item.label}
-                  className="relative"
                   onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(item.label)}
                   onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(null)}
                 >
@@ -134,20 +133,38 @@ export function Header() {
                       <path d="m3 4.5 3 3 3-3" />
                     </svg>
                   </button>
+                  {/* A panel under the capsule's right edge: one photo card per solution. */}
                   <div
                     id={`menu-${item.label}`}
-                    hidden={open !== item.label}
-                    className="absolute top-full left-1/2 w-max -translate-x-1/2 pt-2"
+                    data-open={open === item.label}
+                    inert={open !== item.label}
+                    className="nav-panel absolute top-full right-0 w-[min(46rem,calc(100vw-2*var(--gutter)))] pt-3"
                   >
-                    <ul className="card min-w-[17rem] p-2 text-night shadow-[0_24px_60px_-24px_rgb(10_26_62/0.35)]">
-                      {item.children.map((c) => (
-                        <li key={c.href}>
+                    <ul className="grid grid-cols-3 gap-2 rounded-[1.5rem] bg-paper p-2 text-night shadow-[0_30px_70px_-30px_rgb(10_26_62/0.45),0_0_0_1px_rgb(10_26_62/0.06)]">
+                      {item.children.map((c, i) => (
+                        <li key={c.href} className="nav-card" style={{ "--i": i } as React.CSSProperties}>
                           <Link
                             href={c.href}
-                            className="flex flex-col rounded-xl px-4 py-3 transition-colors hover:bg-mist focus-visible:bg-mist"
+                            className="group flex h-full flex-col rounded-[1.1rem] p-2 transition-colors hover:bg-mist focus-visible:bg-mist"
                           >
-                            {c.kicker ? <span className="t-small text-sky-deep">{c.kicker}</span> : null}
-                            <span className={c.kicker ? "max-w-[22rem] font-medium" : "font-medium"}>{c.label}</span>
+                            {c.img ? (
+                              <span className="relative block aspect-[4/3] overflow-hidden rounded-[0.8rem] bg-mist">
+                                <Image
+                                  src={c.img.src}
+                                  alt=""
+                                  fill
+                                  sizes="15rem"
+                                  className="object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.06]"
+                                />
+                              </span>
+                            ) : null}
+                            <span className="mt-3 px-1 t-small text-mute">{c.kicker}</span>
+                            <span className="mt-1 flex items-start justify-between gap-3 px-1 pb-1 text-[0.95rem] leading-snug font-medium">
+                              {c.label}
+                              <svg viewBox="0 0 16 16" aria-hidden="true" className="mt-0.5 size-4 shrink-0 -translate-x-1 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2" />
+                              </svg>
+                            </span>
                           </Link>
                         </li>
                       ))}
