@@ -10,7 +10,7 @@ import { Stem } from "@/components/fx/Stem";
 /* Each step with its photograph, and how much room the photograph takes. */
 const staging: { img: Img; text: string; frame: string; sizes: string }[] = [
   {
-    img: photos.groveSlope,
+    img: photos.highlandDusk,
     text: "lg:col-span-5",
     frame: "aspect-[3/2] lg:col-span-7",
     sizes: "(min-width: 1024px) 52vw, 100vw",

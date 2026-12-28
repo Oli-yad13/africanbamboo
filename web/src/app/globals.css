@@ -32,6 +32,10 @@
   --dur-hover: 0.45s;
   --dur-rise: 0.9s;
   --dur-uncover: 1.4s;
+
+  --font-text: "Century Gothic", "CenturyGothic", var(--font-questrial), "Avenir Next", ui-sans-serif, sans-serif;
+  /* Buttons carry no colour: ink on light ground, white on dark. */
+  --ink: #141414;
 }
 
 @theme inline {
@@ -45,9 +49,9 @@
   --color-mute: var(--mute);
   --color-sky: var(--sky);
   --color-sky-deep: var(--sky-deep);
-  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-jost), var(--font-text), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-sans: var(--font-text);
+  --font-display: var(--font-text);
+  --font-mono: var(--font-text);
 }
 
 /* Like DtMF: past 1600 px the whole layout scales with the window. */
@@ -65,7 +69,7 @@ html {
 }
 
 body {
-  font-family: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-text);
   font-size: 1.0625rem;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
@@ -207,29 +211,29 @@ img {
     transform: translateX(0.18rem) rotate(-45deg);
   }
   .btn-primary {
-    background: var(--night);
-    color: var(--paper);
+    background: var(--ink);
+    color: #fff;
   }
   .btn-primary .btn-arrow {
-    background: var(--sky);
-    color: var(--night);
+    background: #fff;
+    color: var(--ink);
   }
   .btn-primary:hover {
-    background: #13285a;
+    background: #333;
   }
   .on-night .btn-primary,
   .btn-sky {
-    background: var(--sky);
-    color: var(--night);
+    background: #fff;
+    color: var(--ink);
   }
   .on-night .btn-primary .btn-arrow,
   .btn-sky .btn-arrow {
-    background: var(--night);
-    color: var(--paper);
+    background: var(--ink);
+    color: #fff;
   }
   .on-night .btn-primary:hover,
   .btn-sky:hover {
-    background: #8ccdf1;
+    background: #e4e4e4;
   }
   .btn-ghost {
     padding-right: 1.45rem;

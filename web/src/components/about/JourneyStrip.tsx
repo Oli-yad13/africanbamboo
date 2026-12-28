@@ -143,7 +143,7 @@ export function JourneyStrip({ people, label }: { people: JourneyPerson[]; label
       <div className="wrap mt-10 flex items-center gap-6">
         <div aria-hidden="true" className="relative h-px flex-1 bg-night-line">
           <div
-            className="absolute inset-0 origin-left bg-sky transition-transform duration-500 ease-[var(--ease-out)]"
+            className="absolute inset-0 origin-left bg-paper transition-transform duration-500 ease-[var(--ease-out)]"
             style={{ transform: `scaleX(${Math.max(0.08, progress)})` }}
           />
         </div>
@@ -162,7 +162,7 @@ export function JourneyStrip({ people, label }: { people: JourneyPerson[]; label
             onClick={() => step(1)}
             disabled={atEnd}
             aria-label="Next people"
-            className="grid size-12 place-items-center rounded-full bg-sky text-night transition-colors hover:bg-[#8ccdf1] disabled:opacity-35"
+            className="grid size-12 place-items-center rounded-full bg-paper text-night transition-colors hover:bg-[#e4e4e4] disabled:opacity-35"
           >
             <Chevron dir={1} />
           </button>

@@ -9,6 +9,9 @@ export const site = {
   name: "African Bamboo",
   url: "https://www.african-bamboo.com",
   description: "We build nature-based economies that create higher-value markets in the Eastern Afromontane Arc.",
+  /** The approach's opening, in the team's words, cut to its first clause. */
+  heroLine:
+    "Agroforestry-to-market value chains: regenerative agroforestry, forest and soil carbon, biofertilizer and manufacturing technology.",
   footerLine: "Building nature-based economies that create higher-value markets.",
   /** Places as given in the team's footer. */
   places: ["Addis Ababa, Ethiopia", "Delft, the Netherlands"],

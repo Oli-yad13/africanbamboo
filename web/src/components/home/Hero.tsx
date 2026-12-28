@@ -51,13 +51,13 @@ export function Hero() {
       <div ref={photo} className="absolute inset-0 -z-20 will-change-transform">
         <div className="intro-settle absolute inset-0">
           <Image
-            src={photos.highlandDusk.src}
-            alt={photos.highlandDusk.alt}
+            src={photos.groveSlope.src}
+            alt={photos.groveSlope.alt}
             fill
             preload
             fetchPriority="high"
             sizes="100vw"
-            className="object-cover object-[50%_60%]"
+            className="object-cover object-[50%_45%]"
           />
         </div>
       </div>
@@ -69,18 +69,18 @@ export function Hero() {
       <Mist progress={progress} className="absolute inset-0 -z-10 size-full" />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(6_17_43/0.55)_0%,transparent_22%,transparent_45%,rgb(6_17_43/0.5)_70%,rgb(6_17_43/0.88)_100%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(6_17_43/0.55)_0%,transparent_22%,transparent_45%,rgb(6_17_43/0.6)_65%,rgb(6_17_43/0.9)_100%)]"
       />
 
-      <div className="wrap grid w-full gap-10 pb-[clamp(2.5rem,6vw,5rem)] lg:grid-cols-12 lg:items-end">
-        <Reveal as="h1" id="hero-title" immediate className="display max-w-[19ch] text-[clamp(2.3rem,5.6vw,5.6rem)] leading-[1.02] tracking-[-0.042em] lg:col-span-9">
+      <div className="wrap grid w-full gap-8 pb-[clamp(2.5rem,6vw,5rem)] lg:grid-cols-12 lg:items-end">
+        <Reveal as="h1" id="hero-title" immediate className="display max-w-[24ch] text-[clamp(1.85rem,3.3vw,3.3rem)] leading-[1.1] tracking-[-0.02em] lg:col-span-8">
           {site.description}
         </Reveal>
-        <div className="intro-fade flex flex-wrap gap-3 lg:col-span-3 lg:justify-end" style={{ "--d": "0.9s" } as React.CSSProperties}>
-          <Btn href="/our-approach">See our approach</Btn>
-          <Btn href="/contact-us" variant="ghost" className="text-paper">
-            Contact us
-          </Btn>
+        <div className="intro-fade lg:col-span-4 lg:col-start-9 lg:justify-self-end" style={{ "--d": "0.9s" } as React.CSSProperties}>
+          <p className="max-w-[36ch] text-[1rem] leading-[1.5] text-paper/85">{site.heroLine}</p>
+          <div className="mt-6">
+            <Btn href="/our-approach">See our approach</Btn>
+          </div>
         </div>
       </div>
     </section>
