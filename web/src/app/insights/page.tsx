@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { photos, sketches } from "@/content/media";
+import { photos } from "@/content/media";
 import {
   featuredTitle,
   hub,
@@ -13,7 +13,6 @@ import { CtaBand } from "@/components/CtaBand";
 import { Kicker, Pic, ToConfirm } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Uncover } from "@/components/fx/Uncover";
-import { Sketch } from "@/components/fx/Sketch";
 import { Rise } from "@/components/fx/Rise";
 import { ItemMeta } from "@/components/insights/ItemMeta";
 import { PressList } from "@/components/insights/PressList";
@@ -40,8 +39,7 @@ export default function InsightsPage() {
 
   return (
     <>
-      {/* Intro: light mist; the exchange sketch, in pen, whole in the open
-          right side on wide screens and under the words on narrower ones. */}
+      {/* Intro: light mist. */}
       <section
         aria-labelledby="hub-title"
         className="mist-still"
@@ -59,10 +57,6 @@ export default function InsightsPage() {
           <p className="t-lede intro-fade mt-8 max-w-[44ch] text-mute [--d:0.9s]">
             {hub.intro}
           </p>
-          <Sketch
-            plate={sketches.exchange}
-            className="intro-fade mt-12 w-[min(100%,20rem)] [--d:1.1s] sm:w-[min(100%,26rem)] lg:absolute lg:right-[var(--gutter)] lg:bottom-[clamp(3rem,6vw,6rem)] lg:mt-0 lg:w-[min(34vw,32rem)]"
-          />
         </div>
       </section>
 

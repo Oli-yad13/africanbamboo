@@ -4,12 +4,11 @@ import { CtaBand } from "@/components/CtaBand";
 import { Kicker, Pic, ToConfirm } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Uncover } from "@/components/fx/Uncover";
-import { Sketch } from "@/components/fx/Sketch";
 import { Rise } from "@/components/fx/Rise";
 import { Depth } from "@/components/fx/Depth";
 import { PledgeForm } from "@/components/cop/PledgeForm";
 import { cop } from "@/content/cop";
-import { pavilion, photos, sketches } from "@/content/media";
+import { pavilion, photos } from "@/content/media";
 
 export const metadata: Metadata = {
   title: cop.meta.title,
@@ -123,7 +122,6 @@ export default function CopPage() {
               <p className="mt-4">
                 <ToConfirm>{pledge.amountsNote}</ToConfirm>
               </p>
-              <Sketch plate={sketches.pavilion} className="mt-[clamp(3rem,6vh,4.5rem)] hidden w-[min(100%,28rem)] lg:block" />
             </div>
           </div>
           <div className="lg:col-span-7">

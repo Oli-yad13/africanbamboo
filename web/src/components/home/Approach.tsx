@@ -1,9 +1,8 @@
 import { approach } from "@/content/site";
-import { photos, sketches, type Img } from "@/content/media";
+import { photos, type Img } from "@/content/media";
 import { Btn, Pic } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Uncover } from "@/components/fx/Uncover";
-import { Sketch } from "@/components/fx/Sketch";
 import { Rise } from "@/components/fx/Rise";
 import { Stem } from "@/components/fx/Stem";
 
@@ -81,9 +80,6 @@ export function Approach() {
                   <h3 className="t-h3 mt-6 text-[clamp(1.5rem,2.2vw,2rem)]">{step.title}</h3>
                   <p className="prose-line mt-4 text-mute">{step.text}</p>
                   </Rise>
-                  {i === 1 ? (
-                    <Sketch plate={sketches.biochar} className="mt-[clamp(2.5rem,4vw,3.5rem)] hidden w-[min(100%,28rem)] lg:block" />
-                  ) : null}
                 </div>
                 <Uncover className={s.frame}>
                   <Pic img={s.img} sizes={s.sizes} />

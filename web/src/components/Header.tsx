@@ -83,11 +83,12 @@ export function Header() {
   }, [menu]);
 
   const light = overDark && !menu;
-  /* No bar: the links ride in one frosted capsule on the right, beside the
-     Contact button, and only the capsule takes a surface. */
-  const pill = light
-    ? "bg-white/12 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)]"
-    : `bg-[#f1f1f1]/85 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.05)]${scrolled ? " shadow-[0_10px_30px_-18px_rgb(0_0_0/0.35)]" : ""}`;
+  /* Swiss grid: the links sit in ruled cells of one square-cornered strip,
+     the Contact cell closing it on the right. Hairlines and a flat ground,
+     no rounding, no shadow. */
+  const rule = light ? "border-white/35 divide-white/35" : "border-night/20 divide-night/20";
+  const ground = light ? "bg-night/25" : "bg-paper/90";
+  const cell = "flex h-11 items-center px-4 text-[0.875rem] font-medium tracking-[-0.005em] transition-colors";
   const wrapped = (href: string) => href === "/cop-32";
   const active = (item: NavItem) =>
     item.href === "/" ? pathname === "/" : pathname.startsWith(item.href.split("/").slice(0, 2).join("/"));
@@ -112,12 +113,13 @@ export function Header() {
             />
           </Link>
 
-          <div className="flex items-center gap-2">
-          <nav aria-label="Main" className={`relative hidden items-center gap-0.5 rounded-full p-1 backdrop-blur-xl transition-colors duration-300 lg:flex ${pill}`}>
+          <div className="flex items-center gap-2 lg:gap-0">
+          <nav aria-label="Main" className={`relative hidden items-stretch divide-x border backdrop-blur-xl transition-colors duration-300 lg:flex ${rule} ${ground}`}>
             {nav.map((item) =>
               item.children ? (
                 <div
                   key={item.label}
+                  className="flex"
                   onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(item.label)}
                   onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(null)}
                 >
@@ -126,44 +128,36 @@ export function Header() {
                     aria-expanded={open === item.label}
                     aria-controls={`menu-${item.label}`}
                     onClick={() => setOpen(open === item.label ? null : item.label)}
-                    className={`flex min-h-10 items-center gap-1.5 rounded-full px-3.5 text-[0.9rem] font-medium transition-colors ${active(item) ? "" : "opacity-80 hover:opacity-100"}`}
+                    className={`${cell} gap-2 ${open === item.label ? (light ? "bg-paper text-night" : "bg-night text-paper") : active(item) ? "" : "opacity-80 hover:opacity-100"}`}
                   >
                     {item.label}
-                    <svg viewBox="0 0 12 12" aria-hidden="true" className={`size-3 transition-transform duration-300 ${open === item.label ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.5">
-                      <path d="m3 4.5 3 3 3-3" />
+                    <svg viewBox="0 0 12 12" aria-hidden="true" className={`size-3 transition-transform duration-300 ${open === item.label ? "rotate-45" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.5">
+                      <path d="M6 2v8M2 6h8" />
                     </svg>
                   </button>
-                  {/* A panel under the capsule's right edge: one photo card per solution. */}
+                  {/* Under the strip's right edge: a ruled grid, one cell per solution. */}
                   <div
                     id={`menu-${item.label}`}
                     data-open={open === item.label}
                     inert={open !== item.label}
-                    className="nav-panel absolute top-full right-0 w-[min(46rem,calc(100vw-2*var(--gutter)))] pt-3"
+                    className="nav-panel absolute top-full right-0 w-[min(46rem,calc(100vw-2*var(--gutter)))] pt-2"
                   >
-                    <ul className="grid grid-cols-3 gap-2 rounded-[1.5rem] bg-paper p-2 text-night shadow-[0_30px_70px_-30px_rgb(10_26_62/0.45),0_0_0_1px_rgb(10_26_62/0.06)]">
+                    <ul className="grid grid-cols-3 divide-x divide-night border border-night bg-paper text-night">
                       {item.children.map((c, i) => (
                         <li key={c.href} className="nav-card" style={{ "--i": i } as React.CSSProperties}>
                           <Link
                             href={c.href}
-                            className="group flex h-full flex-col rounded-[1.1rem] p-2 transition-colors hover:bg-mist focus-visible:bg-mist"
+                            className="group flex h-full min-h-[12.5rem] flex-col justify-between gap-8 p-5 transition-colors duration-200 hover:bg-night hover:text-paper focus-visible:bg-night focus-visible:text-paper"
                           >
-                            {c.img ? (
-                              <span className="relative block aspect-[4/3] overflow-hidden rounded-[0.8rem] bg-mist">
-                                <Image
-                                  src={c.img.src}
-                                  alt=""
-                                  fill
-                                  sizes="15rem"
-                                  className="object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.06]"
-                                />
-                              </span>
-                            ) : null}
-                            <span className="mt-3 px-1 t-small text-mute">{c.kicker}</span>
-                            <span className="mt-1 flex items-start justify-between gap-3 px-1 pb-1 text-[0.95rem] leading-snug font-medium">
-                              {c.label}
-                              <svg viewBox="0 0 16 16" aria-hidden="true" className="mt-0.5 size-4 shrink-0 -translate-x-1 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2" />
+                            <span className="flex items-start justify-between">
+                              <span className="display text-[2.75rem] leading-none tabular-nums">{c.kicker?.slice(-2)}</span>
+                              <svg viewBox="0 0 16 16" aria-hidden="true" className="mt-1 size-5 transition-transform duration-300 group-hover:-rotate-45" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square">
+                                <path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" />
                               </svg>
+                            </span>
+                            <span className="min-h-[5.6rem]">
+                              <span className="block text-[0.8125rem] text-mute transition-colors group-hover:text-night-mute group-focus-visible:text-night-mute">Solution</span>
+                              <span className="mt-1 block text-[1rem] leading-snug font-medium">{c.label}</span>
                             </span>
                           </Link>
                         </li>
@@ -178,8 +172,8 @@ export function Header() {
                   aria-current={active(item) ? "page" : undefined}
                   className={
                     wrapped(item.href)
-                      ? "nav-wrapped ml-1 flex min-h-10 items-center rounded-full px-4 text-[0.9rem] font-semibold"
-                      : `flex min-h-10 items-center rounded-full px-3.5 text-[0.9rem] font-medium transition-opacity ${active(item) ? "" : "opacity-80 hover:opacity-100"}`
+                      ? `nav-wrapped ${cell} font-semibold`
+                      : `${cell} ${active(item) ? "shadow-[inset_0_-2px_0_currentColor]" : "opacity-80 hover:opacity-100"}`
                   }
                 >
                   {item.label}
@@ -188,13 +182,14 @@ export function Header() {
             )}
           </nav>
 
-            <Link href="/contact-us" className={`btn ${light ? "btn-sky" : "btn-primary"} hidden min-h-11 pr-1.5 sm:inline-flex`}>
+            <Link
+              href="/contact-us"
+              className={`group hidden h-11 items-center gap-3 border px-4 text-[0.875rem] font-medium transition-colors sm:flex lg:border-l-0 ${light ? "border-paper bg-paper text-night hover:bg-transparent hover:text-paper" : "border-night bg-night text-paper hover:bg-transparent hover:text-night"}`}
+            >
               Contact us
-              <span className="btn-arrow size-8">
-                <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2" />
-                </svg>
-              </span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3.5 transition-transform duration-300 group-hover:-rotate-45" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square">
+                <path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" />
+              </svg>
             </Link>
             <button
               type="button"
@@ -222,7 +217,7 @@ export function Header() {
             {nav.map((item) => (
               <li key={item.label} className="border-b border-night-line py-4">
                 <Link href={item.href} className="display block text-[2rem] leading-tight">
-                  {wrapped(item.href) ? <span className="nav-wrapped inline-block rounded-full px-4 py-0.5">{item.label}</span> : item.label}
+                  {wrapped(item.href) ? <span className="nav-wrapped inline-block px-3 py-0.5">{item.label}</span> : item.label}
                 </Link>
                 {item.children ? (
                   <ul className="mt-3 flex flex-col gap-1">

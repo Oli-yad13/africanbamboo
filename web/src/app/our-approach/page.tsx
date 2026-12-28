@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { approach } from "@/content/site";
-import { photos, sketches } from "@/content/media";
+import { photos } from "@/content/media";
 import { CtaBand } from "@/components/CtaBand";
 import { Reveal } from "@/components/fx/Reveal";
 import { Turn } from "@/components/approach/Turn";
@@ -15,15 +15,15 @@ export const metadata: Metadata = {
 };
 
 /**
- * Each chapter's photographs, problem then solution, and its pen sketch.
+ * Each chapter's photographs, problem then solution.
  * Never repeated on this page: the projects below show farmers-grove (the
  * same scene as photos.sidama), biochar and the factory; the closing band
  * shows the ridges. The fibre strands stand beside the closing statement.
  */
 const staging = [
-  { problem: photos.sidamaFarmers, solution: photos.groveSlope, sketch: sketches.agroforestry },
-  { problem: { ...photos.farmerCap, pos: "50% 28%" }, solution: { ...photos.kilnFeeding, pos: "50% 55%" }, sketch: sketches.biochar },
-  { problem: photos.splitting, solution: photos.boardsTable, sketch: sketches.press },
+  { problem: photos.sidamaFarmers, solution: photos.groveSlope },
+  { problem: { ...photos.farmerCap, pos: "50% 28%" }, solution: { ...photos.kilnFeeding, pos: "50% 55%" } },
+  { problem: photos.splitting, solution: photos.boardsTable },
 ];
 
 export default function OurApproachPage() {
@@ -67,7 +67,6 @@ export default function OurApproachPage() {
           key={step.n}
           n={step.n}
           title={step.title}
-          sketch={staging[i].sketch}
           problem={{ ...step.problem, photo: staging[i].problem }}
           solution={{ title: step.solution.title, text: step.text, extra: "extra" in step.solution ? step.solution.extra : undefined, photo: staging[i].solution }}
         />

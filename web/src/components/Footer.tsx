@@ -3,9 +3,8 @@ import Link from "next/link";
 import { footerGroups, site } from "@/content/site";
 import { ToConfirm } from "@/components/ui";
 import { Rise } from "@/components/fx/Rise";
-import { FooterStand } from "@/components/FooterStand";
 
-/** Navy footer: the line, the places, the four link groups, then the hand-drawn stand at its foot. */
+/** Navy footer: the line, the places, the four link groups, then the copyright line. */
 export function Footer() {
   return (
     <footer data-header-dark className="on-night relative isolate mt-[clamp(1.25rem,2.5vw,2rem)] overflow-hidden">
@@ -69,9 +68,8 @@ export function Footer() {
         </Rise>
       </div>
 
-      <FooterStand />
-      <div className="absolute inset-x-0 bottom-0">
-        <div className="wrap flex flex-wrap items-center justify-between gap-3 pb-6 text-[0.8125rem] text-night-mute">
+      <div className="mt-[clamp(4rem,8vw,7rem)] border-t border-night-line">
+        <div className="wrap flex flex-wrap items-center justify-between gap-3 py-6 text-[0.8125rem] text-night-mute">
           <p>© {new Date().getFullYear()} African Bamboo</p>
           <p>Eastern Afromontane Arc</p>
         </div>

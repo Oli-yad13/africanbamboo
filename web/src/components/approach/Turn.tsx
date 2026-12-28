@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Img, Plate } from "@/content/media";
+import type { Img } from "@/content/media";
 import { Pic } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
-import { Sketch } from "@/components/fx/Sketch";
 import { Rise } from "@/components/fx/Rise";
 import { Uncover } from "@/components/fx/Uncover";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
@@ -22,22 +21,18 @@ const STACKED = "(max-width: 1023.98px), (max-height: 639.98px)";
  * it. On wide screens with motion the chapter holds still while the
  * solution rises over the problem (its photograph uncovering from below,
  * the problem's words giving way). Everywhere else the two simply follow
- * one another, each with its photograph. The chapter's pen sketch belongs
- * to the solution: it sits under the solution's words, and while live it
- * draws itself in as the solution arrives.
+ * one another, each with its photograph.
  */
 export function Turn({
   n,
   title,
   problem,
   solution,
-  sketch,
 }: {
   n: number;
   title: string;
   problem: Side;
   solution: Side;
-  sketch: Plate;
 }) {
   const ref = useRef<HTMLElement>(null);
 
@@ -83,7 +78,6 @@ export function Turn({
           <p className="prose-line mt-5 text-mute">{side.text}</p>
           {side.extra ? <p className="prose-line mt-4 text-mute">{side.extra}</p> : null}
         </Rise>
-        {kind === "solution" ? <Sketch plate={sketch} className="turn-sketch" /> : null}
       </div>
       <div className="turn-media">
         <Uncover className="turn-frame" depthWhen={STACKED}>

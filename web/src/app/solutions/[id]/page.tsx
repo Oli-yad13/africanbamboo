@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { solutions, solutionById } from "@/content/site";
-import { sketches } from "@/content/media";
 import { CtaBand } from "@/components/CtaBand";
 import { SolutionHero } from "@/components/solutions/SolutionHero";
 import { Culm } from "@/components/solutions/Culm";
@@ -28,8 +27,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/** One pen sketch per solution, beside the delivery mechanisms. */
-const sketchFor = { 1: sketches.agroforestry, 2: sketches.biochar, 3: sketches.press } as const;
 
 export default async function SolutionPage({ params }: Props) {
   const solution = find((await params).id);
@@ -39,7 +36,7 @@ export default async function SolutionPage({ params }: Props) {
   return (
     <>
       <SolutionHero solution={solution} />
-      <Culm mechanisms={solution.mechanisms} sketch={sketchFor[solution.id]} />
+      <Culm mechanisms={solution.mechanisms} />
       <ProjectRecord project={solution.project} />
       <OtherSolutions others={others} />
       <CtaBand />

@@ -98,21 +98,3 @@ export const partnerLogos: { name: string; src: string; w: number; h: number }[]
 const alias: Record<string, string> = { AfDB: "African Development Bank" };
 /** The logo for a partner named in the copy, if the team supplied one. */
 export const logoFor = (name: string) => partnerLogos.find((p) => p.name === (alias[name] ?? name));
-
-/**
- * The hand sketches as freehand pen plates (scripts/freehand-sketches.py):
- * the ink of each approved drawing only, redrawn with a wandering line.
- * Shown through <Sketch>, which paints the ink in the section's colour.
- * The cooperative drawing stays out: its notes (~8,000 farmers, 70
- * cooperatives) disagree with the site's figures.
- */
-export type Plate = { src: string; w: number; h: number };
-export const sketches = {
-  agroforestry: { src: "/sketches/freehand/agroforestry.webp", w: 1400, h: 1000 },
-  biochar: { src: "/sketches/freehand/biochar.webp", w: 1400, h: 778 },
-  press: { src: "/sketches/freehand/press.webp", w: 1400, h: 606 },
-  exchange: { src: "/sketches/freehand/exchange.webp", w: 1400, h: 981 },
-  pavilion: { src: "/sketches/freehand/pavilion.webp", w: 1400, h: 714 },
-  contourA: { src: "/sketches/atmos-contour-a.webp", w: 800, h: 880 },
-  contourB: { src: "/sketches/atmos-contour-b.webp", w: 800, h: 880 },
-};
