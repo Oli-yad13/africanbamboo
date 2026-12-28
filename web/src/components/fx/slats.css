@@ -1,0 +1,62 @@
+/* <Slats>: a photograph rendering in through split slats (see Slats.tsx).
+   Open (scale 0) is the resting state, so "still" and "shown" both leave
+   the picture in full view; only "armed" closes the screen. */
+
+.slats-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  pointer-events: none;
+  /* The frame's own ground, with a faint flute across each slat. */
+  --slat-a: var(--mist);
+  --slat-b: #e2e9f1;
+}
+.on-night .slats-screen {
+  --slat-a: var(--night-deep);
+  --slat-b: #0c1d44;
+}
+.slats-y {
+  flex-direction: column;
+}
+
+.slats-slat {
+  flex: 1 1 0;
+}
+.slats-x .slats-slat {
+  /* Overlap by a pixel so no seam shows while the screen is closed. */
+  margin-right: -1px;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  background: linear-gradient(90deg, var(--slat-a) 0%, var(--slat-a) 55%, var(--slat-b) 100%);
+}
+.slats-y .slats-slat {
+  margin-bottom: -1px;
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  background: linear-gradient(180deg, var(--slat-a) 0%, var(--slat-a) 55%, var(--slat-b) 100%);
+}
+
+[data-slats="armed"] .slats-slat {
+  transform: none;
+}
+[data-slats="shown"] .slats-slat {
+  transition: transform 1.05s var(--ease-io) calc(var(--i) * 0.055s + 0.05s);
+}
+
+[data-slats] img {
+  transition: scale 2s var(--ease-out) 0.15s;
+}
+[data-slats="armed"] img {
+  scale: 1.1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slats-screen {
+    display: none;
+  }
+  [data-slats] img {
+    transition: none;
+    scale: none;
+  }
+}

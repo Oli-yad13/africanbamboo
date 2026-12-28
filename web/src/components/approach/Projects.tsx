@@ -1,8 +1,9 @@
 import { impactAtScale, programPartners, projects, projectsIntro, type Project } from "@/content/site";
 import { allOpen, ArrowLink, FigureValue, Kicker, OpenFigures, PartnerChips, Pic } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
-import { Uncover } from "@/components/fx/Uncover";
+import { Slats } from "@/components/fx/Slats";
 import { Rise } from "@/components/fx/Rise";
+import { photos, type Img } from "@/content/media";
 import { ProjectFields, ProjectFigures, ProjectPartners, ProjectPlace } from "@/components/solutions/ProjectFacts";
 
 const Index = ({ n }: { n: string }) => (
@@ -11,13 +12,20 @@ const Index = ({ n }: { n: string }) => (
   </p>
 );
 
+/**
+ * On this page project 01 shows a grower among the highland bamboo: the
+ * wide frame suits that panorama, and the gathering in the grove it
+ * otherwise shows reads as a crowd at this size.
+ */
+const photoFor = (project: Project): Img => (project.n === "01" ? photos.womanShawl : project.photo);
+
 /** Project 01 opens wide; its record runs in two columns beneath the photograph. */
 function Featured({ project, solution }: { project: Project; solution: number }) {
   return (
     <article aria-labelledby={`project-${project.n}`}>
-      <Uncover className="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
-        <Pic img={project.photo} sizes="(min-width: 1472px) 88rem, 100vw" className="object-[50%_40%]" />
-      </Uncover>
+      <Slats className="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]" count={14}>
+        <Pic img={photoFor(project)} sizes="(min-width: 1472px) 88rem, 100vw" className="object-[50%_40%]" />
+      </Slats>
       <Rise className="mt-[clamp(2rem,4vw,3.5rem)] grid gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Index n={project.n} />
@@ -45,9 +53,9 @@ function Row({ project, solution, flip }: { project: Project; solution: number; 
   return (
     <article aria-labelledby={`project-${project.n}`} className="grid gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-8 lg:grid-cols-12 lg:items-start">
       <div className={`lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:col-span-7 ${flip ? "lg:col-start-6 lg:row-start-1" : ""}`}>
-        <Uncover className="aspect-[4/3]">
-          <Pic img={project.photo} sizes="(min-width: 1472px) 52rem, (min-width: 1024px) 56vw, 100vw" />
-        </Uncover>
+        <Slats className="aspect-[4/3]" axis="y" count={8}>
+          <Pic img={photoFor(project)} sizes="(min-width: 1472px) 52rem, (min-width: 1024px) 56vw, 100vw" />
+        </Slats>
       </div>
       <Rise className={`lg:col-span-5 ${flip ? "lg:col-start-1 lg:row-start-1" : ""}`}>
         <Index n={project.n} />

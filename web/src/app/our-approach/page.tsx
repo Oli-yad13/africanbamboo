@@ -5,7 +5,7 @@ import { photos } from "@/content/media";
 import { CtaBand } from "@/components/CtaBand";
 import { Reveal } from "@/components/fx/Reveal";
 import { Rise } from "@/components/fx/Rise";
-import { Uncover } from "@/components/fx/Uncover";
+import { Slats } from "@/components/fx/Slats";
 import { Chain, type Pathway } from "@/components/approach/Chain";
 import { Projects } from "@/components/approach/Projects";
 import { Pic } from "@/components/ui";
@@ -18,14 +18,15 @@ export const metadata: Metadata = {
 
 /**
  * Each pathway's photographs, problem then solution. Never repeated on this
- * page: the projects below show farmers-grove (the same scene as
- * photos.sidama), biochar and the factory; the closing band shows the
- * ridges; the fibre strands stand beside the closing statement.
+ * page: the projects below show the woman in the shawl, biochar and the
+ * factory; the closing band shows the ridges; the highlands at dusk stand
+ * beside the closing statement. Low-carbon manufacturing shows the
+ * engineered boards in hand.
  */
 const staging = [
   { problem: photos.sidamaFarmers, solution: photos.groveSlope },
   { problem: { ...photos.farmerCap, pos: "50% 28%" }, solution: { ...photos.kilnFeeding, pos: "50% 55%" } },
-  { problem: photos.splitting, solution: photos.boardsTable },
+  { problem: photos.splitting, solution: photos.boardsHands },
 ];
 
 const pathways: Pathway[] = approach.steps.map((step, i) => ({
@@ -109,9 +110,9 @@ export default function OurApproachPage() {
                   {approach.closing}
                 </Reveal>
               </div>
-              <Uncover className="aspect-[4/3] lg:col-span-4 lg:col-start-9">
-                <Pic img={photos.fibreStrands} sizes="(min-width: 1472px) 28rem, (min-width: 1024px) 30vw, 100vw" />
-              </Uncover>
+              <Slats className="aspect-[4/3] lg:col-span-4 lg:col-start-9" count={9}>
+                <Pic img={photos.highlandDusk} sizes="(min-width: 1472px) 28rem, (min-width: 1024px) 30vw, 100vw" />
+              </Slats>
             </div>
             <Rise as="ol" className="ap-links mt-(--lead)">
               {pathways.map((p) => (

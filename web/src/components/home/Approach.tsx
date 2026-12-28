@@ -21,7 +21,7 @@ const staging: { img: Img; text: string; frame: string; sizes: string }[] = [
     sizes: "(min-width: 1024px) 36vw, 100vw",
   },
   {
-    img: photos.fibreStrands,
+    img: photos.boardsHands,
     text: "lg:col-span-5",
     frame: "aspect-[16/10] lg:col-span-7",
     sizes: "(min-width: 1024px) 52vw, 100vw",
