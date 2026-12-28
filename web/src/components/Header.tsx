@@ -83,7 +83,12 @@ export function Header() {
   }, [menu]);
 
   const light = overDark && !menu;
-  const surface = scrolled && !menu ? (light ? "bg-night/75 backdrop-blur-xl" : "bg-paper/85 backdrop-blur-xl shadow-[0_1px_0_var(--rule)]") : "";
+  /* No bar: the links ride in one frosted capsule on the right, beside the
+     Contact button, and only the capsule takes a surface. */
+  const pill = light
+    ? "bg-white/12 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)]"
+    : `bg-[#f1f1f1]/85 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.05)]${scrolled ? " shadow-[0_10px_30px_-18px_rgb(0_0_0/0.35)]" : ""}`;
+  const wrapped = (href: string) => href === "/cop-32";
   const active = (item: NavItem) =>
     item.href === "/" ? pathname === "/" : pathname.startsWith(item.href.split("/").slice(0, 2).join("/"));
 
@@ -93,7 +98,7 @@ export function Header() {
     >
       <div
         ref={barRef}
-        className={`transition-[background-color,color,box-shadow] duration-300 ${surface} ${light ? "text-paper" : "text-night"}`}
+        className={`transition-colors duration-300 ${light ? "text-paper" : "text-night"}`}
       >
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
           <Link href="/" aria-label="African Bamboo, home" className="relative -m-2 block p-2">
@@ -107,7 +112,8 @@ export function Header() {
             />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          <div className="flex items-center gap-2">
+          <nav aria-label="Main" className={`hidden items-center gap-0.5 rounded-full p-1 backdrop-blur-xl transition-colors duration-300 lg:flex ${pill}`}>
             {nav.map((item) =>
               item.children ? (
                 <div
@@ -121,7 +127,7 @@ export function Header() {
                     aria-expanded={open === item.label}
                     aria-controls={`menu-${item.label}`}
                     onClick={() => setOpen(open === item.label ? null : item.label)}
-                    className={`flex min-h-11 items-center gap-1.5 rounded-full px-3.5 text-[0.95rem] font-medium transition-colors ${active(item) ? "" : "opacity-80 hover:opacity-100"}`}
+                    className={`flex min-h-10 items-center gap-1.5 rounded-full px-3.5 text-[0.9rem] font-medium transition-colors ${active(item) ? "" : "opacity-80 hover:opacity-100"}`}
                   >
                     {item.label}
                     <svg viewBox="0 0 12 12" aria-hidden="true" className={`size-3 transition-transform duration-300 ${open === item.label ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -153,7 +159,11 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={active(item) ? "page" : undefined}
-                  className={`flex min-h-11 items-center rounded-full px-3.5 text-[0.95rem] font-medium transition-opacity ${active(item) ? "" : "opacity-80 hover:opacity-100"}`}
+                  className={
+                    wrapped(item.href)
+                      ? "nav-wrapped ml-1 flex min-h-10 items-center rounded-full px-4 text-[0.9rem] font-semibold"
+                      : `flex min-h-10 items-center rounded-full px-3.5 text-[0.9rem] font-medium transition-opacity ${active(item) ? "" : "opacity-80 hover:opacity-100"}`
+                  }
                 >
                   {item.label}
                 </Link>
@@ -161,7 +171,6 @@ export function Header() {
             )}
           </nav>
 
-          <div className="flex items-center gap-2">
             <Link href="/contact-us" className={`btn ${light ? "btn-sky" : "btn-primary"} hidden min-h-11 pr-1.5 sm:inline-flex`}>
               Contact us
               <span className="btn-arrow size-8">
@@ -196,7 +205,7 @@ export function Header() {
             {nav.map((item) => (
               <li key={item.label} className="border-b border-night-line py-4">
                 <Link href={item.href} className="display block text-[2rem] leading-tight">
-                  {item.label}
+                  {wrapped(item.href) ? <span className="nav-wrapped inline-block rounded-full px-4 py-0.5">{item.label}</span> : item.label}
                 </Link>
                 {item.children ? (
                   <ul className="mt-3 flex flex-col gap-1">

@@ -243,6 +243,29 @@ img {
     box-shadow: inset 0 0 0 1px currentColor;
   }
 
+  /* COP 32 in the nav, lit like a year-end "Wrapped" chip: navy into sky
+     and back, drifting slowly through the capsule. Still for reduced motion. */
+  .nav-wrapped {
+    color: #fff;
+    background-image: linear-gradient(100deg, var(--night) 0%, var(--sky-deep) 25%, var(--sky) 45%, #d8effb 50%, var(--sky) 55%, var(--sky-deep) 75%, var(--night) 100%);
+    background-size: 200% 100%;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+    text-shadow: 0 1px 6px rgb(6 17 43 / 0.45);
+    animation: wrapped-drift 7s linear infinite;
+    transition: rotate var(--dur-hover) var(--ease-out), scale var(--dur-hover) var(--ease-out);
+  }
+  .nav-wrapped:hover,
+  .nav-wrapped:focus-visible {
+    rotate: -3deg;
+    scale: 1.06;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-wrapped {
+      animation: none;
+      background-position: 30% 0;
+    }
+  }
+
   /* An inline text link: a fine rule in the text's own colour, faint at
      rest; on hover a full-strength rule draws over it from the left (and
      runs line to line when the link wraps). */
@@ -537,4 +560,13 @@ img {
     radial-gradient(120% 70% at 20% 0%, color-mix(in srgb, var(--sky) 22%, transparent), transparent 60%),
     radial-gradient(90% 60% at 100% 10%, color-mix(in srgb, var(--paper) 70%, transparent), transparent 70%),
     linear-gradient(180deg, #e7eff7 0%, var(--paper) 78%);
+}
+
+@keyframes wrapped-drift {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
 }
