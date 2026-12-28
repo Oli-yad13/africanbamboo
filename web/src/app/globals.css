@@ -54,10 +54,14 @@
   --font-mono: var(--font-text);
 }
 
-/* Like DtMF: past 1600 px the whole layout scales with the window. */
-@media (min-width: 1600px) {
+/* Like DtMF: on laptops and desktops the whole layout scales with the
+   window, so a 13" laptop sees the same composition as a large monitor,
+   smaller. Width sets the scale; a short window (a laptop's browser is
+   often only 650-750 px tall) brings it down further. Phones and tablets
+   keep the 16 px base. */
+@media (min-width: 1024px) {
   html {
-    font-size: min(1vw, 30px);
+    font-size: clamp(12.5px, min(1vw, 2.05vh), 30px);
   }
 }
 
