@@ -53,6 +53,20 @@ export function AboutVision() {
             scrollTrigger: { trigger: win, start: "top 92%", end: "center 55%", scrub: 0.4 },
           },
         );
+        const notes = gsap.utils.toArray<HTMLElement>(".about-land-note", win);
+        if (notes.length) {
+          gsap.fromTo(
+            notes,
+            { opacity: 0, y: 28 },
+            {
+              opacity: 1,
+              y: 0,
+              ease: "none",
+              stagger: 0.18,
+              scrollTrigger: { trigger: win, start: "top 60%", end: "center 62%", scrub: 0.4 },
+            },
+          );
+        }
         if (img) {
           gsap.fromTo(
             img,
@@ -100,6 +114,16 @@ export function AboutVision() {
       <div className="wrap about-land-wrap">
         <div className="about-land photo">
           <Pic img={vision.photo} sizes="(min-width: 1472px) 88rem, 100vw" />
+          <div aria-hidden="true" className="about-land-veil" />
+          {/* The quote's own three parts, restated over the land (the quote above is what's read aloud). */}
+          <ol aria-hidden="true" className="about-land-notes">
+            {vision.parts.map((part, i) => (
+              <li key={part} className="about-land-note">
+                <span className="about-land-n">0{i + 1}</span>
+                <span className="about-land-t">{part.charAt(0).toUpperCase() + part.slice(1)}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

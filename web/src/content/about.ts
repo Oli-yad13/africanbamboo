@@ -18,8 +18,10 @@ export const vision = {
   quote:
     "We share a vision of thriving, climate-resilient economies driven by community-led operations, innovative low-carbon technologies, and productive, ecologically robust landscapes.",
   attribution: "Khalid and Rania Duri, co-founders",
-  /* The portraits already appear under Leadership; the vision gets the land it describes. */
-  photo: photos.highlandDusk,
+  /* The people and the stand the sentence is about, wide under it. */
+  photo: photos.womanShawl,
+  /** The quote's three parts, lifted verbatim, set over the photograph. */
+  parts: ["community-led operations", "innovative low-carbon technologies", "productive, ecologically robust landscapes"],
 };
 
 export const evolution = {
