@@ -184,6 +184,13 @@ export const experts = {
   ] satisfies { title: string; people: Person[] }[],
 };
 
+/**
+ * The team photograph for the "Key experts" section. The team has one but it
+ * hasn't reached the site yet: set it here (an Img from media.ts) and the
+ * section shows it above the people.
+ */
+export const teamPhoto: Img | null = null;
+
 export const widerTeam = {
   title: "The wider team",
   people: [
