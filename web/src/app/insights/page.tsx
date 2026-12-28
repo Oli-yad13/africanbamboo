@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { photos } from "@/content/media";
-import { featuredTitle, hub, items, pillar, press } from "@/content/insights";
+import { photos, type Img } from "@/content/media";
+import { featuredTitle, hub, items, pillar, press, type HubItem } from "@/content/insights";
 import { CtaBand } from "@/components/CtaBand";
-import { Pic, ToConfirm } from "@/components/ui";
+import { Kicker, ToConfirm } from "@/components/ui";
+import { Reveal } from "@/components/fx/Reveal";
 import { ScrollText } from "@/components/fx/ScrollText";
 import { PressList } from "@/components/insights/PressList";
 import { Circled } from "@/components/insights/Circled";
-import { HubPane } from "@/components/insights/HubPane";
 import { HubWork } from "@/components/insights/HubWork";
 import "@/components/insights/insights.css";
 
@@ -15,125 +15,86 @@ export const metadata: Metadata = {
   description: hub.intro,
 };
 
-/* One photograph a chapter: in the held column on wide screens, set at the
-   head of its chapter on phones. */
-const shots = [photos.bambooCanopy, photos.geotaggingPhones, photos.highlandDusk];
+/* A photograph from the work beside each entry (illustrative, until the
+   entries have their own). None repeats on this page. */
+const entryPhoto: Record<string, Img> = {
+  "Sidama stakeholder meeting": photos.fpicVote,
+  "Access to finance for smallholder farmers and biochar enterprises": photos.kilnTraining,
+  "Green skills and jobs from the voluntary carbon market": photos.coopTraining,
+  "Supporting Ethiopia's carbon regulation": photos.geotaggingPhones,
+  "The carbon and industry nexus": photos.boardsTable,
+  "Faces of Sidama | Restoring the Landscape": photos.seedlingSacks,
+  "Faces of Sidama | Turning Residues into Livelihoods": photos.biochar,
+};
 
 /**
- * The knowledge hub as an editorial in three chapters, after Iceberg's
- * project page: the column grid drawn on the page, a large chapter number
- * beside each title, text set to narrow columns, and a tall photograph
- * column that holds while the chapters pass. In this site's sky and navy,
- * with its own motion: titles fill in from shadow, photographs rise on one
- * clean edge, and the links are ringed by a pen.
+ * The knowledge hub: open, white and unhurried. The opening sits centred on
+ * the hub's light sky; the story pillar reads in from shadow, its strands
+ * as four open cards; the entries follow Iceberg's "Impact in action" (a
+ * held panel, a quiet list with photographs); the press closes it.
  */
 export default function InsightsPage() {
   const featured = items.find((i) => i.title === featuredTitle) ?? items[0];
-  const rest = items.filter((i) => i !== featured);
+  const ordered: HubItem[] = [featured, ...items.filter((i) => i !== featured)];
+  const entries = ordered.map((item) => ({ item, photo: entryPhoto[item.title] ?? photos.highlandDusk }));
 
   return (
     <>
-      <div className="ib">
-        <div className="ib-grid" aria-hidden="true">
-          {Array.from({ length: 6 }, (_, i) => (
-            <span key={i} />
-          ))}
+      <section aria-labelledby="hub-title" className="mist-still">
+        <div className="wrap ib-open">
+          <Kicker className="intro-fade [--d:0.1s]">{hub.kicker}</Kicker>
+          <Reveal as="h1" id="hub-title" immediate className="display t-page ib-h1">
+            {hub.title}
+          </Reveal>
+          <p className="t-lede intro-fade ib-lede [--d:0.9s]">{hub.intro}</p>
         </div>
+      </section>
 
-        <div className="ib-cols">
-          <div className="ib-main">
-            {/* Opening. */}
-            <section aria-labelledby="hub-title" className="ib-open">
-              <p className="ib-label">{hub.kicker}</p>
-              <h1 id="hub-title" className="ib-h1">
-                {hub.title}
-              </h1>
-              <p className="ib-lede">{hub.intro}</p>
-            </section>
-
-            {/* 1: the story pillar. */}
-            <section aria-labelledby="pillar-title" className="ib-ch" data-chapter>
-              <div className="ib-ch-shot">
-                <Pic img={shots[0]} sizes="100vw" />
-              </div>
-              <div className="ib-ch-head">
-                <span className="ib-n" aria-hidden="true">
-                  1
-                </span>
-                <div>
-                  <p className="ib-label">{pillar.kicker}</p>
-                  <ScrollText id="pillar-title" className="ib-h2">
-                    {pillar.title}
-                  </ScrollText>
-                </div>
-              </div>
-              <div className="ib-ch-body">
-                <p className="ib-body">{pillar.text}</p>
-                <ol className="ib-strands">
-                  {pillar.strands.map((s, i) => (
-                    <li key={s}>
-                      <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                      {s}
-                    </li>
-                  ))}
-                </ol>
-                <p className="ib-action">
-                  <Circled>{pillar.action}</Circled>
-                  {pillar.firstStories ?? <ToConfirm />}
-                </p>
-              </div>
-            </section>
-
-            {/* 2: the work. */}
-            <section aria-labelledby="work-title" className="ib-ch" data-chapter>
-              <div className="ib-ch-shot">
-                <Pic img={shots[1]} sizes="100vw" />
-              </div>
-              <div className="ib-ch-head">
-                <span className="ib-n" aria-hidden="true">
-                  2
-                </span>
-                <div>
-                  <p className="ib-label">Case studies, learnings, stories and news</p>
-                  <ScrollText id="work-title" className="ib-h2">
-                    From our work with farmers, cooperatives and partners.
-                  </ScrollText>
-                </div>
-              </div>
-              <div className="ib-ch-body">
-                <HubWork featured={featured} items={rest} />
-              </div>
-            </section>
-
-            {/* 3: press. */}
-            <section aria-labelledby="press-title" className="ib-ch" data-chapter>
-              <div className="ib-ch-shot">
-                <Pic img={shots[2]} sizes="100vw" />
-              </div>
-              <div className="ib-ch-head">
-                <span className="ib-n" aria-hidden="true">
-                  3
-                </span>
-                <div>
-                  <p className="ib-label">{press.kicker}</p>
-                  <ScrollText id="press-title" className="ib-h2">
-                    {press.title}
-                  </ScrollText>
-                </div>
-              </div>
-              <div className="ib-ch-body ib-press">
-                <PressList items={press.items} />
-              </div>
-            </section>
+      <section aria-labelledby="pillar-title" className="band">
+        <div className="wrap">
+          <div className="ib-pillar-head">
+            <Kicker>{pillar.kicker}</Kicker>
+            <ScrollText id="pillar-title" className="display t-h2 ib-pillar-title">
+              {pillar.title}
+            </ScrollText>
+            <p className="t-lede ib-pillar-text">{pillar.text}</p>
           </div>
-
-          <HubPane photos={shots} />
+          <ol className="ib-strands">
+            {pillar.strands.map((s, i) => (
+              <li key={s} style={{ ["--i" as string]: i }}>
+                <span className="ib-strand-n" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="ib-strand-t">{s}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="ib-action">
+            <Circled>{pillar.action}</Circled>
+            {pillar.firstStories ?? <ToConfirm />}
+          </p>
         </div>
-      </div>
+      </section>
 
-      <div className="ib-mark" aria-hidden="true">
-        <span>Knowledge hub</span>
-      </div>
+      <section aria-label="Case studies, learnings, stories and news" className="ib-work-band">
+        <div className="wrap">
+          <HubWork entries={entries} label="Case studies, learnings, stories and news" />
+        </div>
+      </section>
+
+      <section aria-labelledby="press-title" className="band">
+        <div className="wrap">
+          <div className="ib-pillar-head">
+            <Kicker>{press.kicker}</Kicker>
+            <ScrollText id="press-title" className="display t-h2 ib-pillar-title">
+              {press.title}
+            </ScrollText>
+          </div>
+          <div className="ib-press">
+            <PressList items={press.items} />
+          </div>
+        </div>
+      </section>
 
       <CtaBand read />
     </>
