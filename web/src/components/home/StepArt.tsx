@@ -1,119 +1,190 @@
 "use client";
 
-import { useEffect, useId, useRef, type CSSProperties } from "react";
+import Image from "next/image";
+import { useEffect, useRef } from "react";
 import "./step-art.css";
 
 /*
- * Three single-line drawings in a ring, one per approach step: a farmer
- * kneeling to plant a seedling; a woman scattering biochar from a basket,
- * a sprout coming up where it lands; a worker carrying a board past a
- * finished stack. When a ring comes into view it draws, then the figure
- * draws stroke by stroke as if by one pen, a faint wash settles inside,
- * and one small motion keeps going (leaves stir, biochar falls, the board
- * bobs with his stride). Reduced motion or no script: finished and still.
+ * Three continuous-line drawings in a ring, one per approach step, drawn
+ * with the claude-drawing-skill LineArt engine (one pen line with real
+ * pressure, a touch of sky on the thing being made): a farmer kneeling to
+ * plant a bamboo seedling; a woman scattering biochar from her basket, a
+ * sprout coming up where it lands; a worker carrying an engineered bamboo
+ * board past a finished stack.
+ *
+ * When a ring scrolls into view it draws itself, then the figure is drawn
+ * by one pen from the engine's draw-on map (<kind>-t.png: the order in
+ * which the pen inks each pixel, and how much), and the finished drawing
+ * settles in with its colour. It plays for everyone, reduced-motion
+ * settings included (site policy: one-shot reveals always run; only
+ * endless loops stop). No script, or already on screen at load: the
+ * finished drawing, still.
  */
 
-type Stroke = { d: string; k?: string };
+const ALT = {
+  plant: "a farmer kneels to plant a bamboo seedling",
+  scatter: "a woman scatters biochar from her basket onto the soil, where a sprout is coming up",
+  board: "a worker carries an engineered bamboo board on his shoulder past a stack of finished boards",
+} as const;
 
-const ART: Record<"plant" | "scatter" | "board", Stroke[]> = {
-  plant: [
-    { d: "M38 152 C 70 150, 112 153, 166 151" },
-    { d: "M84 77 C 96 69, 128 66, 142 72 C 136 79, 104 83, 84 77" },
-    { d: "M101 75 C 100 62, 121 57, 125 71" },
-    { d: "M123 78 C 126 82, 128 85, 124 88 C 122 91, 118 93, 114 92" },
-    { d: "M103 79 C 101 85, 101 89, 104 92 C 92 97, 80 107, 76 119 C 74 125, 76 130, 81 132" },
-    { d: "M81 132 C 73 135, 67 140, 65 146 C 60 146, 55 149, 58 152 L 97 152 C 104 152, 107 147, 104 141 C 100 134, 92 129, 84 127" },
-    { d: "M114 93 C 117 101, 115 109, 109 115 C 105 119, 101 122, 99 127" },
-    { d: "M110 97 C 118 107, 126 119, 130 131 C 131 136, 134 140, 137 141 C 141 142, 142 138, 139 136" },
-    { d: "M138 152 C 137 141, 138 130, 140 119" },
-    { d: "M139 130 C 133 124, 126 125, 123 127 C 129 131, 134 132, 139 130", k: "sa-leaf" },
-    { d: "M140 122 C 145 114, 153 113, 156 115 C 152 121, 146 123, 140 122", k: "sa-leaf sa-leaf-b" },
-    { d: "M140 119 C 139 113, 141 109, 144 107", k: "sa-leaf" },
-  ],
-  scatter: [
-    { d: "M34 150 C 70 148, 120 151, 168 149" },
-    { d: "M86 58 C 78 58, 74 66, 77 72 C 80 79, 90 80, 94 74 C 98 68, 95 59, 86 58" },
-    { d: "M79 61 C 83 53, 94 53, 97 61 C 99 63, 101 61, 103 59" },
-    { d: "M84 79 C 83 83, 82 86, 80 88 C 74 100, 72 116, 70 132 C 68 140, 66 146, 64 150" },
-    { d: "M90 79 C 92 84, 94 87, 97 89 C 102 104, 104 120, 104 134 C 105 141, 107 146, 109 150" },
-    { d: "M68 106 C 66 116, 70 124, 80 126 C 90 128, 96 122, 96 112 C 86 116, 76 115, 68 106" },
-    { d: "M70 108 C 78 111, 88 111, 95 110" },
-    { d: "M82 90 C 76 98, 72 104, 72 110" },
-    { d: "M95 92 C 108 93, 120 90, 130 85 C 134 83, 138 82, 141 85 C 144 84, 147 87, 145 90" },
-    { d: "M144 97 l0 .5", k: "sa-fall" },
-    { d: "M151 104 l0 .5", k: "sa-fall sa-fall-b" },
-    { d: "M146 112 l0 .5", k: "sa-fall sa-fall-c" },
-    { d: "M155 118 l0 .5", k: "sa-fall" },
-    { d: "M150 126 l0 .5", k: "sa-fall sa-fall-b" },
-    { d: "M157 134 l0 .5", k: "sa-fall sa-fall-c" },
-    { d: "M160 149 C 160 143, 160 138, 161 134" },
-    { d: "M161 138 C 165 133, 170 133, 172 135 C 168 139, 164 140, 161 138", k: "sa-leaf" },
-    { d: "M160 141 C 156 137, 151 137, 149 139 C 153 142, 157 143, 160 141", k: "sa-leaf sa-leaf-b" },
-  ],
-  board: [
-    { d: "M34 152 C 70 150, 120 153, 168 151" },
-    { d: "M46 85 L 154 105 L 152 111 L 44 91 Z", k: "sa-bob" },
-    { d: "M104 66 C 97 66, 93 73, 95 79 C 97 86, 107 87, 110 81 C 113 75, 111 67, 104 66" },
-    { d: "M95 71 C 98 64, 109 62, 113 70 L 120 71" },
-    { d: "M101 86 C 101 89, 100 91, 98 93" },
-    { d: "M98 93 C 94 105, 95 116, 98 126 C 103 128, 109 128, 113 126 C 116 116, 116 106, 112 95 C 108 93, 102 92, 98 93" },
-    { d: "M112 97 C 119 99, 124 103, 127 108 C 129 110, 131 109, 130 106" },
-    { d: "M99 126 C 95 136, 90 144, 86 150 L 79 151" },
-    { d: "M105 128 C 102 136, 98 144, 94 150" },
-    { d: "M107 128 C 110 136, 114 143, 117 150" },
-    { d: "M113 126 C 117 135, 121 143, 124 150 L 131 151" },
-    { d: "M134 132 L 168 132 L 168 137 L 134 137 Z" },
-    { d: "M136 137 L 166 137 L 166 142 L 136 142 Z" },
-    { d: "M134 142 L 168 142 L 168 147 L 134 147 Z" },
-  ],
-};
+type Kind = keyof typeof ALT;
 
-export function StepArt({ kind, label }: { kind: keyof typeof ART; label: string }) {
-  const ref = useRef<SVGSVGElement>(null);
-  const clip = `sa-clip-${useId().replace(/:/g, "")}`;
+const DIR = "/illustrations/approach";
+const DRAW_MS = 2600;
+const RING_MS = 450;
+const INK: [number, number, number] = [10, 26, 62];
+
+type Map = { w: number; h: number; order: Uint32Array; cover: Uint8Array };
+
+/** Read the draw-on map and sort its ink pixels by when the pen reaches them. */
+async function loadMap(url: string): Promise<Map> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(String(res.status));
+  const bmp = await createImageBitmap(await res.blob(), { colorSpaceConversion: "none", premultiplyAlpha: "none" });
+  const { width: w, height: h } = bmp;
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  if (!ctx) throw new Error("no 2d");
+  ctx.drawImage(bmp, 0, 0);
+  bmp.close();
+  const px = ctx.getImageData(0, 0, w, h).data;
+  const count = new Uint32Array(65537);
+  let n = 0;
+  for (let i = 0; i < w * h; i++) {
+    if (px[i * 4 + 2]) {
+      count[((px[i * 4] << 8) | px[i * 4 + 1]) + 1]++;
+      n++;
+    }
+  }
+  for (let t = 1; t < count.length; t++) count[t] += count[t - 1];
+  const order = new Uint32Array(n);
+  const cover = new Uint8Array(n);
+  for (let i = 0; i < w * h; i++) {
+    const b = px[i * 4 + 2];
+    if (!b) continue;
+    const at = count[(px[i * 4] << 8) | px[i * 4 + 1]]++;
+    order[at] = i;
+    cover[at] = b;
+  }
+  return { w, h, order, cover };
+}
+
+const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2) * 0.35 + x * 0.65;
+
+export function StepArt({ kind, label }: { kind: Kind; label: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const cvs = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const r = el.getBoundingClientRect();
-    el.dataset.sa = r.top < window.innerHeight * 0.85 && r.bottom > 0 ? "in" : "armed";
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          el.dataset.sa = "in";
-          io.disconnect();
-        }
-      },
-      { rootMargin: "0px 0px -15% 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+    const canvas = cvs.current;
+    if (!el || !canvas) return;
+    const r0 = el.getBoundingClientRect();
+    if (r0.top < window.innerHeight * 0.92 && r0.bottom > 0) return; // on screen at load: stay finished
+    el.dataset.sa = "armed";
 
-  const strokes = ART[kind];
+    let map: Promise<Map | null> | null = null;
+    const fetchMap = () => (map ??= loadMap(`${DIR}/${kind}-t.png`).catch(() => null));
+    let raf = 0;
+    let timer = 0;
+    let gone = false;
+    let played = false;
+
+    const finish = () => {
+      if (!gone) el.dataset.sa = "done";
+    };
+
+    const draw = (m: Map) => {
+      canvas.width = m.w;
+      canvas.height = m.h;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return finish();
+      const img = ctx.createImageData(m.w, m.h);
+      const d = img.data;
+      const n = m.order.length;
+      let k = 0;
+      let t0 = 0;
+      const step = (now: number) => {
+        if (gone) return;
+        if (!t0) t0 = now;
+        const p = Math.min(1, (now - t0) / DRAW_MS);
+        const to = p >= 1 ? n : Math.floor(ease(p) * n);
+        if (to > k) {
+          let x0 = m.w, y0 = m.h, x1 = 0, y1 = 0;
+          for (; k < to; k++) {
+            const i = m.order[k];
+            const o = i * 4;
+            d[o] = INK[0];
+            d[o + 1] = INK[1];
+            d[o + 2] = INK[2];
+            d[o + 3] = m.cover[k];
+            const x = i % m.w;
+            const y = (i - x) / m.w;
+            if (x < x0) x0 = x;
+            if (x > x1) x1 = x;
+            if (y < y0) y0 = y;
+            if (y > y1) y1 = y;
+          }
+          ctx.putImageData(img, 0, 0, x0, y0, x1 - x0 + 1, y1 - y0 + 1);
+        }
+        if (p < 1) raf = requestAnimationFrame(step);
+        else timer = window.setTimeout(finish, 150);
+      };
+      raf = requestAnimationFrame(step);
+    };
+
+    const play = () => {
+      if (played) return;
+      played = true;
+      io.disconnect();
+      pre.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      el.dataset.sa = "in";
+      const started = performance.now();
+      fetchMap().then((m) => {
+        if (gone) return;
+        if (!m) return finish();
+        const wait = Math.max(0, RING_MS - (performance.now() - started));
+        timer = window.setTimeout(() => draw(m), wait);
+      });
+    };
+
+    const pre = new IntersectionObserver(([e]) => e.isIntersecting && fetchMap(), { rootMargin: "900px 0px" });
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && play(), { rootMargin: "0px 0px -15% 0px" });
+    // A fast fling can carry the ring past the fold between two frames.
+    const onScroll = () => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.85) play();
+    };
+    pre.observe(el);
+    io.observe(el);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      gone = true;
+      pre.disconnect();
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+    };
+  }, [kind]);
+
   return (
-    <svg ref={ref} viewBox="0 0 200 200" role="img" aria-label={label} className="sa">
-      <defs>
-        <clipPath id={clip}>
-          <circle cx="100" cy="100" r="91" />
-        </clipPath>
-      </defs>
-      <g clipPath={`url(#${clip})`}>
-        <circle className="sa-wash" cx="100" cy="100" r="91" />
-      </g>
-      <circle className="sa-l sa-ring" pathLength={1} cx="100" cy="100" r="92" style={{ "--d": "0s" } as CSSProperties} />
-      <g transform="translate(100 108) scale(1.14) translate(-100 -108)">
-        {strokes.map((s, i) => (
-          <path
-            key={i}
-            className={`sa-l ${s.k ?? ""}`}
-            pathLength={1}
-            d={s.d}
-            style={{ "--d": `${0.55 + i * 0.16}s` } as CSSProperties}
-          />
-        ))}
-      </g>
-    </svg>
+    <div ref={ref} className="sa">
+      <svg className="sa-ring" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="92" pathLength={1} />
+      </svg>
+      <Image
+        className="sa-img"
+        src={`${DIR}/${kind}.webp`}
+        alt={`${label}: ${ALT[kind]}`}
+        width={1200}
+        height={1200}
+        sizes="21rem"
+        unoptimized
+      />
+      <canvas ref={cvs} className="sa-cv" aria-hidden="true" />
+    </div>
   );
 }

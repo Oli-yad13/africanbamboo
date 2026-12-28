@@ -1,85 +1,59 @@
-/* Home approach: single-line drawings in a ring (components/home/StepArt.tsx). */
+/* Home approach: continuous-line drawings in a ring (components/home/StepArt.tsx). */
 
 .sa {
-  display: block;
+  position: relative;
   width: min(100%, 21rem);
-  height: auto;
-  overflow: visible;
+  aspect-ratio: 1;
 }
-.sa-l {
-  fill: none;
-  stroke: var(--night);
-  stroke-width: 1.35;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.sa-ring,
+.sa-img,
+.sa-cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 .sa-ring {
+  overflow: visible;
+}
+.sa-ring circle {
+  fill: none;
+  stroke: var(--night);
   stroke-width: 1.5;
 }
-.sa-fall {
-  stroke-width: 3.2;
-}
-.sa-wash {
-  fill: color-mix(in srgb, var(--sky) 9%, white);
+.sa-cv {
+  pointer-events: none;
 }
 
-/* Moving parts turn about their own box. */
-.sa-leaf,
-.sa-bob,
-.sa-fall {
-  transform-box: fill-box;
-  transform-origin: 0% 100%;
-}
-.sa-bob {
-  transform-origin: 50% 50%;
-}
-
-/* Armed: undrawn, waiting to come into view. */
-.sa[data-sa="armed"] .sa-l {
+/* Armed: an empty page, waiting to come into view. */
+.sa[data-sa="armed"] .sa-ring circle {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
 }
-.sa[data-sa="armed"] .sa-wash {
+.sa[data-sa="armed"] .sa-img,
+.sa[data-sa="in"] .sa-img {
   opacity: 0;
 }
 
-/* In: the ring, then each stroke as if by one pen, then the wash. */
-.sa[data-sa="in"] .sa-l {
+/* In: the ring draws itself, then the pen draws the figure on the canvas. */
+.sa[data-sa="in"] .sa-ring circle,
+.sa[data-sa="done"] .sa-ring circle {
   stroke-dasharray: 1;
-  animation: sa-draw 0.9s cubic-bezier(0.55, 0.1, 0.25, 1) var(--d, 0s) both;
-}
-.sa[data-sa="in"] .sa-ring {
-  animation-duration: 1.4s;
-}
-.sa[data-sa="in"] .sa-wash {
-  animation: sa-fade 1.6s ease-out 1.6s both;
-}
-.sa[data-sa="in"] .sa-leaf {
-  animation:
-    sa-draw 0.9s cubic-bezier(0.55, 0.1, 0.25, 1) var(--d, 0s) both,
-    sa-stir 3.8s ease-in-out 3.4s infinite;
-}
-.sa[data-sa="in"] .sa-leaf-b {
-  animation-delay: var(--d, 0s), 4.6s;
-}
-.sa[data-sa="in"] .sa-fall {
-  animation:
-    sa-draw 0.4s ease-out var(--d, 0s) both,
-    sa-fall 2.2s ease-in 3.6s infinite;
-}
-.sa[data-sa="in"] .sa-fall-b {
-  animation-delay: var(--d, 0s), 4.3s;
-}
-.sa[data-sa="in"] .sa-fall-c {
-  animation-delay: var(--d, 0s), 5s;
-}
-.sa[data-sa="in"] .sa-bob {
-  animation:
-    sa-draw 0.9s cubic-bezier(0.55, 0.1, 0.25, 1) var(--d, 0s) both,
-    sa-bob 1.6s ease-in-out 3.4s infinite;
+  stroke-linecap: round; /* closes the seam where the ring's dash meets itself */
+  animation: sa-ring 1.3s cubic-bezier(0.55, 0.1, 0.25, 1) both;
 }
 
-@keyframes sa-draw {
+/* Done: the finished drawing (with its touch of colour) settles in over the
+   pen's line, which is the same line, so only the colour appears to arrive. */
+.sa[data-sa="done"] .sa-img {
+  animation: sa-settle 0.9s ease-out both;
+}
+.sa[data-sa="done"] .sa-cv {
+  opacity: 0;
+  transition: opacity 0.9s ease-out 0.3s;
+}
+
+@keyframes sa-ring {
   from {
     stroke-dashoffset: 1;
   }
@@ -87,51 +61,8 @@
     stroke-dashoffset: 0;
   }
 }
-@keyframes sa-fade {
+@keyframes sa-settle {
   from {
     opacity: 0;
-  }
-}
-@keyframes sa-stir {
-  0%,
-  100% {
-    rotate: 0deg;
-  }
-  50% {
-    rotate: -7deg;
-  }
-}
-@keyframes sa-fall {
-  0% {
-    translate: 0 -6px;
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    translate: 0 8px;
-    opacity: 0;
-  }
-}
-@keyframes sa-bob {
-  0%,
-  100% {
-    translate: 0 0;
-    rotate: 0deg;
-  }
-  50% {
-    translate: 0 -1.5px;
-    rotate: -0.6deg;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sa,
-  .sa * {
-    animation: none !important;
   }
 }
