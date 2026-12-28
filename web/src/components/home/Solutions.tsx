@@ -1,93 +1,94 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { solutions } from "@/content/site";
 import { Kicker, Pic } from "@/components/ui";
 import { ScrollText } from "@/components/fx/ScrollText";
-import { Uncover } from "@/components/fx/Uncover";
-import { Rise } from "@/components/fx/Rise";
+import "./solutions-cards.css";
 
-const Arrow = () => (
-  <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2" />
-  </svg>
-);
+/* Each card's own lean and float, so the three never move in step. */
+const lean = [
+  { r: "-2.4deg", f: "6.4s", fd: "0s", y: "0.6rem" },
+  { r: "1.1deg", f: "7.2s", fd: "-2.3s", y: "0rem" },
+  { r: "-0.8deg", f: "6.8s", fd: "-4.1s", y: "0.9rem" },
+];
 
 /**
- * Three solutions as one large list beside one large photograph. Pointing
- * at or tabbing to a solution brings its photo forward. On phones each
- * solution carries its own photo, so nothing depends on hover.
+ * Three solutions as cards on the page, each with its photo inset at the
+ * top. They rise in one after another as the section arrives, then hang in
+ * the air at a slight lean, drifting gently; pointing at one straightens
+ * it and lifts it towards the reader.
  */
 export function Solutions() {
-  const [active, setActive] = useState(0);
+  const list = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    const el = list.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.9) {
+      el.dataset.sl = "in";
+      return;
+    }
+    el.dataset.sl = "armed";
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          el.dataset.sl = "in";
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -12% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <section aria-labelledby="solutions" className="band bg-mist">
+    <section aria-labelledby="solutions" className="band overflow-x-clip">
       <div className="wrap">
         <Kicker>Our solutions</Kicker>
         <ScrollText id="solutions" mode="render" className="display t-h2 mt-5 max-w-[16ch]">
           Three solutions, one nature-based economy.
         </ScrollText>
 
-        <div className="mt-(--lead) grid gap-[clamp(2rem,5vw,5rem)] lg:grid-cols-12">
-          <Rise as="ul" className="border-t border-rule lg:col-span-6">
-            {solutions.map((s, i) => {
-              const on = i === active;
-              return (
-                <li
-                  key={s.id}
-                  onPointerEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  className="group relative border-b border-rule py-[clamp(1.75rem,3vw,2.75rem)]"
-                >
-                  <Uncover className="mb-6 aspect-[3/2] lg:hidden">
-                    <Pic img={s.photo} sizes="(min-width: 640px) 90vw, 100vw" />
-                  </Uncover>
-                  <p className={`t-small font-medium transition-colors duration-300 ${on ? "text-sky-deep" : "text-mute"}`}>{s.kicker}</p>
-                  <h3 className="display mt-3 text-[clamp(1.75rem,2.9vw,2.6rem)] leading-[1.08] tracking-[-0.03em]">
-                    <Link
-                      href={`/solutions/${s.id}`}
-                      className={`transition-colors duration-300 after:absolute after:inset-0 after:content-[''] ${
-                        on ? "text-night" : "lg:text-night/65"
-                      }`}
-                    >
-                      {s.title}
-                    </Link>
-                  </h3>
-                  <p className="prose-line mt-4 max-w-[46ch] text-mute">{s.short}</p>
-                  <span
-                    aria-hidden="true"
-                    className={`mt-5 inline-flex min-h-11 items-center gap-2 font-medium transition-colors duration-300 ${on ? "text-sky-deep" : "text-night"}`}
-                  >
-                    <span className="link">Explore</span>
-                    <span className="nudge">
-                      <Arrow />
-                    </span>
-                  </span>
-                </li>
-              );
-            })}
-          </Rise>
-
-          <div className="hidden lg:col-span-6 lg:block">
-            <div className="sticky top-[calc(var(--header-h)+2rem)]">
-            <Uncover className="aspect-[4/5] max-h-[calc(100svh-var(--header-h)-4rem)] w-full">
-              {solutions.map((s, i) => (
-                <div
-                  key={s.id}
-                  aria-hidden={i !== active}
-                  className={`absolute inset-0 transition-[opacity,scale] duration-700 ease-[var(--ease-out)] ${
-                    i === active ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"
-                  }`}
-                >
-                  <Pic img={s.photo} sizes="(min-width: 1600px) 44vw, 46vw" />
+        <ul ref={list} className="sl-list mt-(--lead)">
+          {solutions.map((s, i) => {
+            const l = lean[i % lean.length];
+            return (
+              <li
+                key={s.id}
+                className="sl-slot"
+                style={{ "--i": i, "--r": l.r, "--f": l.f, "--fd": l.fd, "--y": l.y } as CSSProperties}
+              >
+                <div className="sl-float">
+                  <article className="sl-card group">
+                    <div className="sl-photo">
+                      <Pic img={s.photo} sizes="(min-width: 1024px) 26vw, (min-width: 640px) 60vw, 90vw" />
+                    </div>
+                    <div className="sl-body">
+                      <p className="sl-kicker">{s.kicker}</p>
+                      <h3 className="sl-title">
+                        <Link href={`/solutions/${s.id}`} className="after:absolute after:inset-0 after:content-['']">
+                          {s.title}
+                        </Link>
+                      </h3>
+                      <p className="sl-text">{s.short}</p>
+                      <span aria-hidden="true" className="sl-go">
+                        <span className="link">Explore</span>
+                        <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2" />
+                        </svg>
+                      </span>
+                    </div>
+                  </article>
                 </div>
-              ))}
-            </Uncover>
-            </div>
-          </div>
-        </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
