@@ -5,20 +5,25 @@
   padding: clamp(1rem, 2vw, 1.75rem) clamp(0.75rem, 1.6vw, 1.75rem);
 }
 
-/* Stacked (phones, short screens, reduced motion): one sheet after another. */
+/* Phones and short screens: a sticky stack. Each sheet holds under the
+   header while the next slides up over it. */
 .spot-stack {
   position: relative;
   display: grid;
   gap: 1rem;
 }
 .spot-sheet {
-  position: relative;
+  position: sticky;
+  top: calc(var(--header-h, 4.5rem) + 0.5rem);
   isolation: isolate;
   overflow: hidden;
-  min-height: min(44rem, 92svh);
+  min-height: min(44rem, calc(100svh - var(--header-h, 4.5rem) - 1.5rem));
   border-radius: var(--radius-photo);
   background: var(--night);
   color: var(--paper);
+}
+.spot-sheet + .spot-sheet {
+  box-shadow: 0 -1.5rem 3rem rgb(6 17 43 / 0.35);
 }
 .spot-photo {
   position: absolute;

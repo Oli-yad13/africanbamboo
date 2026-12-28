@@ -9,8 +9,10 @@ import "./spotlight.css";
 
 const total = String(projects.length).padStart(2, "0");
 
-/* The deck pins and stacks only where a whole sheet fits on screen. */
-const DECK = "(min-width: 768px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)";
+/* Wide screens: the deck pins and each sheet is pulled in from the right
+   (scrubbed by the reader's own scroll, so it runs with reduced motion too).
+   Narrower screens stack the sheets with CSS sticky instead. */
+const DECK = "(min-width: 768px) and (min-height: 480px)";
 
 function Sheet({ p, i }: { p: Project; i: number }) {
   const figures = p.figures.filter((f) => f.value);
@@ -83,7 +85,7 @@ function Sheet({ p, i }: { p: Project; i: number }) {
  * Project spotlight: one full-height sheet per project. On wide screens the
  * deck pins and each next sheet is pulled in from the right over the one
  * before, which dims under it; a hairline at the foot counts the way.
- * Elsewhere, and with reduced motion, the sheets simply stack.
+ * On phones each sheet sticks under the header and the next slides up over it.
  */
 export function Spotlight() {
   const root = useRef<HTMLElement>(null);
