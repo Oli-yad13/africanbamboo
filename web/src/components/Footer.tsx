@@ -3,11 +3,14 @@ import Link from "next/link";
 import { footerGroups, site } from "@/content/site";
 import { ToConfirm } from "@/components/ui";
 import { Rise } from "@/components/fx/Rise";
+import { FooterGrove } from "@/components/FooterGrove";
+import "@/components/footer-grove.css";
 
-/** Navy footer: the line, the places, the four link groups, then the copyright line. */
+/** Navy footer: the grove that spells the name, the line, the places, the four link groups, then the copyright line. */
 export function Footer() {
   return (
     <footer data-header-dark className="on-night relative isolate mt-[clamp(1.25rem,2.5vw,2rem)] overflow-hidden">
+      <FooterGrove />
       <div className="wrap grid gap-14 pt-[clamp(4.5rem,8vw,7.5rem)] lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5">
           <Image src="/brand/ab-logo-cropped-white.svg" alt="African Bamboo" width={418} height={132} className="h-12 w-auto" />

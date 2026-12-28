@@ -1,0 +1,28 @@
+/* The grove at the head of the footer (components/FooterGrove.tsx). */
+.fg {
+  --g: 1;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2000 / 378;
+  background: var(--paper);
+}
+.fg-grove {
+  position: absolute;
+  inset: 0;
+  translate: 0 calc((1 - var(--g)) * 30%);
+  will-change: translate;
+}
+.fg-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Its floor runs into the footer's navy. */
+.fg::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 14%;
+  background: linear-gradient(180deg, transparent, var(--night));
+  pointer-events: none;
+}
