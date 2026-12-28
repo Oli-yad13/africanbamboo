@@ -1,0 +1,350 @@
+/* Insights: the knowledge hub as an editorial (app/insights/page.tsx). */
+
+.ib {
+  position: relative;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--sky) 62%, white) 0%, color-mix(in srgb, var(--sky) 48%, white) 100%);
+  color: var(--night);
+}
+/* The column grid, drawn on the page. */
+.ib-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  pointer-events: none;
+}
+.ib-grid span {
+  border-left: 1px solid color-mix(in srgb, var(--night) 12%, transparent);
+}
+.ib-grid span:first-child {
+  border-left: 0;
+}
+
+.ib-cols {
+  position: relative;
+  display: grid;
+}
+.ib-main {
+  min-width: 0;
+  padding-inline: var(--gutter);
+}
+.ib-pane {
+  display: none;
+}
+
+.ib-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.ib-open {
+  padding-top: calc(var(--header-h) + clamp(3rem, 8vw, 7rem));
+  padding-bottom: clamp(4rem, 9vw, 8rem);
+}
+.ib-h1 {
+  margin-top: 1.5rem;
+  max-width: 15ch;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 1.2rem + 5.2vw, 6.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  animation: ib-rise 1.2s var(--ease-out) both;
+}
+.ib-lede {
+  margin-top: 2rem;
+  max-width: 40ch;
+  font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.35rem);
+  line-height: 1.5;
+  animation: ib-rise 1.2s 0.25s var(--ease-out) both;
+}
+@keyframes ib-rise {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+/* Chapters. */
+.ib-ch {
+  padding-block: clamp(3rem, 7vw, 6rem);
+  border-top: 1px solid color-mix(in srgb, var(--night) 18%, transparent);
+}
+.ib-ch-shot {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-photo);
+  margin-bottom: 2.5rem;
+}
+.ib-ch-shot img {
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+}
+.ib-ch-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  align-items: start;
+}
+.ib-n {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(5rem, 3rem + 9vw, 12rem);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+}
+.ib-h2 {
+  margin-top: 0.75rem;
+  max-width: 16ch;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.8rem, 1rem + 2.6vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+.ib-ch-body {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  max-width: 40rem;
+}
+.ib-body {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--night) 82%, transparent);
+}
+.ib-strands {
+  margin-top: 2rem;
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid color-mix(in srgb, var(--night) 18%, transparent);
+}
+.ib-strands li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  padding-block: 1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--night) 18%, transparent);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.6rem);
+  line-height: 1.2;
+}
+.ib-strands li span {
+  font-size: 0.8125rem;
+  padding-top: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+.ib-action {
+  margin-top: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 600;
+}
+
+/* A pen loop round a link. */
+.ib-circled {
+  position: relative;
+  display: inline-block;
+  padding: 0.35em 0.6em;
+}
+.ib-loop {
+  position: absolute;
+  inset: -0.3em -0.5em;
+  width: calc(100% + 1em);
+  height: calc(100% + 0.6em);
+  overflow: visible;
+  pointer-events: none;
+}
+.ib-loop path {
+  fill: none;
+  stroke: var(--night);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.ib-circled[data-ring="armed"] .ib-loop path {
+  stroke-dashoffset: 1;
+}
+.ib-circled[data-ring="in"] .ib-loop path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.1s var(--ease-io) 0.2s;
+}
+.ib-circled:hover .ib-loop path {
+  animation: ib-redraw 0.9s var(--ease-io);
+}
+@keyframes ib-redraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* The work. */
+.ib-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+}
+.ib-tag {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--night);
+  color: var(--paper);
+  font-weight: 600;
+}
+.ib-featured-title {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 1rem + 2vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.ib-featured .ib-body {
+  margin-top: 1rem;
+  max-width: 44ch;
+}
+.ib-filters {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.ib-pill {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--night) 35%, transparent);
+  transition:
+    background-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out);
+}
+.ib-pill:hover {
+  box-shadow: inset 0 0 0 1px var(--night);
+}
+.ib-pill[aria-pressed="true"] {
+  background: var(--night);
+  color: var(--paper);
+}
+.ib-list {
+  margin-top: 1.5rem;
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid color-mix(in srgb, var(--night) 18%, transparent);
+}
+.ib-item {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  padding-block: 1.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--night) 18%, transparent);
+  animation: ib-rise 0.6s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+.ib-item-n {
+  font-size: 0.8125rem;
+  padding-top: 0.2rem;
+  font-variant-numeric: tabular-nums;
+}
+.ib-item-title {
+  margin-top: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.ib-item .ib-body {
+  margin-top: 0.4rem;
+}
+
+/* Press inherits the list; quiet its colours for the sky. */
+.ib-press ul,
+.ib-press li {
+  border-color: color-mix(in srgb, var(--night) 18%, transparent) !important;
+}
+.ib-press .text-sky-deep {
+  color: var(--night);
+}
+.ib-press .text-mute {
+  color: color-mix(in srgb, var(--night) 70%, transparent);
+}
+
+/* Closing wordmark. */
+.ib-mark {
+  overflow: hidden;
+  background: var(--night);
+  color: var(--paper);
+  padding-top: clamp(2rem, 5vw, 4rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+.ib-mark span {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 11.4vw;
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  translate: -0.03em 0;
+}
+
+/* Wide: four columns of chapters, two of held photograph. */
+@media (min-width: 1024px) {
+  .ib-cols {
+    grid-template-columns: 4fr 2fr;
+  }
+  .ib-main {
+    padding-right: clamp(2rem, 4vw, 4rem);
+  }
+  .ib-ch-shot {
+    display: none;
+  }
+  .ib-pane {
+    display: block;
+  }
+  .ib-pane-hold {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  .ib-pane-shot {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1.1s var(--ease-io);
+  }
+  .ib-pane-shot img {
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+    scale: 1.12;
+    transition: scale 1.6s var(--ease-out);
+  }
+  .ib-pane-shot[data-state="on"],
+  .ib-pane-shot[data-state="past"] {
+    clip-path: inset(0 0 0 0);
+  }
+  .ib-pane-shot[data-state="on"] {
+    z-index: 1;
+  }
+  .ib-pane-shot[data-state="on"] img {
+    scale: 1;
+  }
+  .ib-pane-note {
+    position: absolute;
+    z-index: 2;
+    left: 1.25rem;
+    bottom: 1.25rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--paper);
+    font-variant-numeric: tabular-nums;
+  }
+}

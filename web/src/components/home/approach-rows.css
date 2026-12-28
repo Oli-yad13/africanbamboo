@@ -74,3 +74,35 @@
     top: calc(var(--header-h, 4.5rem) + 3rem);
   }
 }
+
+/* Behind each drawing: the hub's light sky wash, as a soft field that
+   fades out at its edges, coming up as the drawing begins. */
+.ar-art-in {
+  position: relative;
+  isolation: isolate;
+}
+.ar-art-in::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: min(10.5rem, 42%);
+  width: min(150%, 34rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side at 38% 30%, color-mix(in srgb, var(--sky) 30%, transparent), transparent 70%),
+    radial-gradient(closest-side, #e7eff7 0%, color-mix(in srgb, #e7eff7 70%, transparent) 45%, transparent 100%);
+  opacity: 0;
+  scale: 0.85;
+  transition:
+    opacity 1.6s var(--ease-out),
+    scale 2.2s var(--ease-out);
+}
+.ar-art-in:has([data-sa="in"])::before,
+.ar-art-in:has([data-sa="done"])::before,
+.ar-art-in:not(:has([data-sa]))::before {
+  opacity: 1;
+  scale: 1;
+}

@@ -40,7 +40,6 @@ export const photos = {
   splitting: drive("women-splitting-culms", 1920, 1210, "Women splitting bamboo culms"),
   boardsTable: drive("boards-table", 2400, 1800, "Engineered bamboo boards on a table"),
   boardWindow: drive("board-window", 2400, 3200, "A bamboo composite board leaning against a workshop window"),
-  sidamaFarmers: drive("sidama-farmers", 2400, 1600, "Women and men from Sidama farming cooperatives at a community session"),
   /* From the client's Drive, for the solution pages. */
   seedlingBags: drive("seedling-bags", 2400, 1600, "A man in a striped hooded top filling black seedling bags with red soil", "60% 45%"),
   highlandForest: drive("highland-forest", 2400, 1600, "A forested highland hillside above green pasture and a woven fence"),

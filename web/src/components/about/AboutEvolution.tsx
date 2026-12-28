@@ -190,7 +190,7 @@ export function AboutEvolution() {
               04
             </p>
             <p className="about-evo-body">{evolution.body[1]}</p>
-            <Frame img={photos.sidamaFarmers} className="about-evo-farmers" sizes="(min-width: 1024px) 34vw, 100vw" />
+            <Frame img={photos.coopTraining} className="about-evo-farmers" sizes="(min-width: 1024px) 34vw, 100vw" />
             <Frame img={photos.kilnGroup} className="about-evo-kiln" sizes="(min-width: 1024px) 20vw, 60vw" />
           </article>
 

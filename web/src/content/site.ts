@@ -212,7 +212,7 @@ export const solutions: Solution[] = [
     title: "Permanence Through Community-Led Agroforestry",
     short: "We aggregate fragmented smallholders, youth and women into organized, community-led producer and formulator groups.",
     lede: "We aggregate fragmented smallholders, youth and women into organized, community-led producer and formulator groups. We provide them with site-specific planting designs and inputs, technical training, digitized and traceable farm plots, and the market links that make them bankable.",
-    photo: photos.sidamaFarmers,
+    photo: photos.fpicVote,
     mechanisms: [
       { title: "Aggregation and governance", text: "Fragmented small-scale producers are organized into accountable, community-led groups." },
       { title: "Site-specific planting designs and inputs", text: "Models matched to each plot’s soil, water and farming system, with seedlings and inputs supplied." },

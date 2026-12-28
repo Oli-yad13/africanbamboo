@@ -1,175 +1,139 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { photos } from "@/content/media";
-import {
-  featuredTitle,
-  hub,
-  items,
-  pillar,
-  press,
-  type HubItem,
-} from "@/content/insights";
+import { featuredTitle, hub, items, pillar, press } from "@/content/insights";
 import { CtaBand } from "@/components/CtaBand";
-import { Kicker, Pic, ToConfirm } from "@/components/ui";
-import { Reveal } from "@/components/fx/Reveal";
+import { Pic, ToConfirm } from "@/components/ui";
 import { ScrollText } from "@/components/fx/ScrollText";
-import { Uncover } from "@/components/fx/Uncover";
-import { Rise } from "@/components/fx/Rise";
-import { ItemMeta } from "@/components/insights/ItemMeta";
 import { PressList } from "@/components/insights/PressList";
+import { Circled } from "@/components/insights/Circled";
+import { HubPane } from "@/components/insights/HubPane";
+import { HubWork } from "@/components/insights/HubWork";
+import "@/components/insights/insights.css";
 
 export const metadata: Metadata = {
   title: "Knowledge hub",
   description: hub.intro,
 };
 
-/** An item's title: a link only once the team gives it a destination. */
-function ItemTitle({ item }: { item: HubItem }) {
-  return item.href ? (
-    <Link href={item.href} className="link">
-      {item.title}
-    </Link>
-  ) : (
-    <>{item.title}</>
-  );
-}
+/* One photograph a chapter: in the held column on wide screens, set at the
+   head of its chapter on phones. */
+const shots = [photos.bambooCanopy, photos.geotaggingPhones, photos.highlandDusk];
 
+/**
+ * The knowledge hub as an editorial in three chapters, after Iceberg's
+ * project page: the column grid drawn on the page, a large chapter number
+ * beside each title, text set to narrow columns, and a tall photograph
+ * column that holds while the chapters pass. In this site's sky and navy,
+ * with its own motion: titles fill in from shadow, photographs rise on one
+ * clean edge, and the links are ringed by a pen.
+ */
 export default function InsightsPage() {
   const featured = items.find((i) => i.title === featuredTitle) ?? items[0];
   const rest = items.filter((i) => i !== featured);
 
   return (
     <>
-      {/* Intro: light mist. */}
-      <section
-        aria-labelledby="hub-title"
-        className="mist-still"
-      >
-        <div className="wrap relative pt-[calc(var(--header-h)+clamp(3rem,8vw,7rem))] pb-[clamp(4rem,8vw,7.5rem)]">
-          <Kicker className="intro-fade [--d:0.1s]">{hub.kicker}</Kicker>
-          <Reveal
-            as="h1"
-            id="hub-title"
-            immediate
-            className="display t-page mt-6 max-w-[17ch]"
-          >
-            {hub.title}
-          </Reveal>
-          <p className="t-lede intro-fade mt-8 max-w-[44ch] text-mute [--d:0.9s]">
-            {hub.intro}
-          </p>
+      <div className="ib">
+        <div className="ib-grid" aria-hidden="true">
+          {Array.from({ length: 6 }, (_, i) => (
+            <span key={i} />
+          ))}
         </div>
-      </section>
 
-      {/* The story pillar: the ecosystem series. */}
-      <section
-        aria-labelledby="pillar-title"
-        data-header-dark
-        className="on-night band"
-      >
-        <div className="wrap">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <Kicker>{pillar.kicker}</Kicker>
-              <ScrollText
-                id="pillar-title"
-                mode="read"
-                className="display t-h2 mt-6 max-w-[14ch]"
-              >
-                {pillar.title}
-              </ScrollText>
-            </div>
-            <p className="t-lede text-night-mute lg:col-span-5">
-              {pillar.text}
-            </p>
-          </div>
+        <div className="ib-cols">
+          <div className="ib-main">
+            {/* Opening. */}
+            <section aria-labelledby="hub-title" className="ib-open">
+              <p className="ib-label">{hub.kicker}</p>
+              <h1 id="hub-title" className="ib-h1">
+                {hub.title}
+              </h1>
+              <p className="ib-lede">{hub.intro}</p>
+            </section>
 
-          <Uncover className="mt-(--lead) aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
-            <Pic
-              img={photos.farmerCap}
-              sizes="(min-width: 1472px) 88rem, 100vw"
-              className="object-[50%_45%]"
-            />
-          </Uncover>
-
-          <div className="mt-[clamp(2.5rem,5vw,4.5rem)] grid gap-10 lg:grid-cols-12">
-            <p className="flex flex-wrap items-center gap-3 self-start text-night-mute lg:col-span-4 lg:pt-6">
-              {pillar.action}
-              {pillar.firstStories ?? <ToConfirm />}
-            </p>
-            <Rise as="ul" className="border-t border-night-line lg:col-span-8">
-              {pillar.strands.map((s) => (
-                <li
-                  key={s}
-                  className="display border-b border-night-line py-5 text-[clamp(1.5rem,2.6vw,2.4rem)] leading-tight"
-                >
-                  {s}
-                </li>
-              ))}
-            </Rise>
-          </div>
-        </div>
-      </section>
-
-      {/* The items: one given room, the rest as a reading list. */}
-      <section
-        aria-label="Case studies, learnings, stories and news"
-        className="bg-mist"
-      >
-        <div className="wrap band">
-          <article className="grid items-center gap-[clamp(2rem,4vw,4rem)] lg:grid-cols-12">
-            <Uncover className="aspect-[3/2] lg:col-span-7">
-              <Pic
-                img={photos.sidamaFarmers}
-                sizes="(min-width: 1024px) 55vw, 100vw"
-              />
-            </Uncover>
-            <Rise className="lg:col-span-5">
-              <ItemMeta item={featured} />
-              <h2 className="display t-h2 mt-6">
-                <ItemTitle item={featured} />
-              </h2>
-              <p className="t-lede mt-6 text-mute">
-                {featured.summary ?? <ToConfirm />}
-              </p>
-            </Rise>
-          </article>
-
-          <Rise as="ul" className="mt-[clamp(3.5rem,7vw,6rem)] border-t border-rule">
-            {rest.map((item) => (
-              <li
-                key={item.title}
-                className="grid gap-x-8 gap-y-3 border-b border-rule py-8 lg:grid-cols-12 lg:items-baseline"
-              >
-                <ItemMeta item={item} className="lg:col-span-3" />
-                <h2 className="t-h3 lg:col-span-5">
-                  <ItemTitle item={item} />
-                </h2>
-                <p className="text-mute lg:col-span-4">
-                  {item.summary ?? <ToConfirm />}
+            {/* 1: the story pillar. */}
+            <section aria-labelledby="pillar-title" className="ib-ch" data-chapter>
+              <div className="ib-ch-shot">
+                <Pic img={shots[0]} sizes="100vw" />
+              </div>
+              <div className="ib-ch-head">
+                <span className="ib-n" aria-hidden="true">
+                  1
+                </span>
+                <div>
+                  <p className="ib-label">{pillar.kicker}</p>
+                  <ScrollText id="pillar-title" className="ib-h2">
+                    {pillar.title}
+                  </ScrollText>
+                </div>
+              </div>
+              <div className="ib-ch-body">
+                <p className="ib-body">{pillar.text}</p>
+                <ol className="ib-strands">
+                  {pillar.strands.map((s, i) => (
+                    <li key={s}>
+                      <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                      {s}
+                    </li>
+                  ))}
+                </ol>
+                <p className="ib-action">
+                  <Circled>{pillar.action}</Circled>
+                  {pillar.firstStories ?? <ToConfirm />}
                 </p>
-              </li>
-            ))}
-          </Rise>
-        </div>
-      </section>
+              </div>
+            </section>
 
-      {/* In the news. */}
-      <section aria-labelledby="press-title">
-        <div className="wrap band grid gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
-              <Kicker>{press.kicker}</Kicker>
-              <Reveal id="press-title" className="display t-h2 mt-6">
-                {press.title}
-              </Reveal>
-            </div>
+            {/* 2: the work. */}
+            <section aria-labelledby="work-title" className="ib-ch" data-chapter>
+              <div className="ib-ch-shot">
+                <Pic img={shots[1]} sizes="100vw" />
+              </div>
+              <div className="ib-ch-head">
+                <span className="ib-n" aria-hidden="true">
+                  2
+                </span>
+                <div>
+                  <p className="ib-label">Case studies, learnings, stories and news</p>
+                  <ScrollText id="work-title" className="ib-h2">
+                    From our work with farmers, cooperatives and partners.
+                  </ScrollText>
+                </div>
+              </div>
+              <div className="ib-ch-body">
+                <HubWork featured={featured} items={rest} />
+              </div>
+            </section>
+
+            {/* 3: press. */}
+            <section aria-labelledby="press-title" className="ib-ch" data-chapter>
+              <div className="ib-ch-shot">
+                <Pic img={shots[2]} sizes="100vw" />
+              </div>
+              <div className="ib-ch-head">
+                <span className="ib-n" aria-hidden="true">
+                  3
+                </span>
+                <div>
+                  <p className="ib-label">{press.kicker}</p>
+                  <ScrollText id="press-title" className="ib-h2">
+                    {press.title}
+                  </ScrollText>
+                </div>
+              </div>
+              <div className="ib-ch-body ib-press">
+                <PressList items={press.items} />
+              </div>
+            </section>
           </div>
-          <div className="lg:col-span-8">
-            <PressList items={press.items} />
-          </div>
+
+          <HubPane photos={shots} />
         </div>
-      </section>
+      </div>
+
+      <div className="ib-mark" aria-hidden="true">
+        <span>Knowledge hub</span>
+      </div>
 
       <CtaBand read />
     </>
