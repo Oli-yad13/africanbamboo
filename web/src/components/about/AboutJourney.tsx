@@ -12,15 +12,15 @@ const STAGE = "(min-width: 1024px) and (min-height: 560px)";
 type Layout = "right" | "left" | "full";
 type Wipe = "slats" | "blinds" | "iris" | "curtain" | "diagonal" | "slide";
 
-/** Each person's own layout and own way of arriving, after DtMF's stage. */
+/** Each person's own layout; all arrive through the same slatted wipe. */
 const STAGING: { layout: Layout; wipe: Wipe }[] = [
   { layout: "right", wipe: "slats" },
-  { layout: "full", wipe: "iris" },
-  { layout: "left", wipe: "blinds" },
-  { layout: "right", wipe: "diagonal" },
-  { layout: "full", wipe: "curtain" },
+  { layout: "full", wipe: "slats" },
   { layout: "left", wipe: "slats" },
-  { layout: "right", wipe: "slide" },
+  { layout: "right", wipe: "slats" },
+  { layout: "full", wipe: "slats" },
+  { layout: "left", wipe: "slats" },
+  { layout: "right", wipe: "slats" },
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -82,7 +82,7 @@ function Words({ p, i, n }: { p: Person; i: number; n: number }) {
 /**
  * The team that shaped African Bamboo, on a pinned stage. The screen holds
  * while the scroll moves from one person to the next; each arrives over the
- * last with its own wipe (slats, an iris, blinds…) and its own layout, the
+ * last through the same slatted wipe, in its own layout, the
  * photo eased in from a slight zoom. On phones, a column of cards, each
  * photo opening as it comes up.
  */
