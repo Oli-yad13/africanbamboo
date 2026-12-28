@@ -1,0 +1,130 @@
+/* Solutions: the challenge, then the answer (SolChallenge.tsx). */
+
+.sc {
+  --p: 0;
+  position: relative;
+}
+.sc-problem {
+  position: relative;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--paper);
+}
+.sc-photo {
+  position: absolute;
+  inset: 0;
+}
+.sc-photo img {
+  object-fit: cover;
+}
+.sc-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(10 26 62 / 0.92) 0%, rgb(10 26 62 / 0.7) 50%, rgb(10 26 62 / 0.35) 100%),
+    linear-gradient(0deg, rgb(10 26 62 / 0.55), transparent 50%);
+}
+.sc-problem-in {
+  position: relative;
+  padding-block: var(--band);
+}
+.sc-title {
+  margin-top: 1.5rem;
+  max-width: 14ch;
+  font-size: clamp(2.6rem, 1.2rem + 5vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.sc-text {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  max-width: 44ch;
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--paper) 84%, transparent);
+}
+
+.sc-answer {
+  position: relative;
+  background: var(--paper);
+}
+.sc-answer-in {
+  padding-block: var(--band);
+}
+.sc-label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--sky-deep);
+}
+.sc-solution {
+  margin-top: 1rem;
+  max-width: 16ch;
+  font-size: clamp(2.6rem, 1rem + 6vw, 7rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.sc-extra {
+  margin-top: 1.75rem;
+  max-width: 52ch;
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--mute);
+}
+
+/* Phones: the answer rises in as it arrives. */
+.sc-answer[data-sc="armed"] .sc-answer-in {
+  clip-path: inset(100% 0 0 0);
+  translate: 0 2rem;
+}
+.sc-answer[data-sc="in"] .sc-answer-in {
+  clip-path: inset(0 0 0 0);
+  translate: 0 0;
+  transition:
+    clip-path 1s var(--ease-io),
+    translate 1s var(--ease-out);
+}
+
+/* Wide: one held screen; the answer rises over the problem. */
+@media (min-width: 1024px) and (min-height: 600px) {
+  .sc {
+    height: 260svh;
+  }
+  .sc-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  .sc-problem {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+  }
+  .sc-problem-in {
+    padding-block: calc(var(--header-h) + 2rem) 3rem;
+    width: 100%;
+  }
+  .sc-photo img {
+    scale: calc(1.16 - var(--p) * 0.16);
+  }
+  .sc-problem-in {
+    /* The problem steps back as the answer comes. */
+    opacity: clamp(0.25, calc(1.6 - var(--p) * 1.6), 1);
+    translate: 0 calc(clamp(0, (var(--p) - 0.4) * 2, 1) * -4rem);
+  }
+  .sc-answer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    /* Rises between 40% and 85% of the run, then holds. */
+    clip-path: inset(calc((1 - clamp(0, (var(--p) - 0.4) / 0.45, 1)) * 100%) 0 0 0);
+  }
+  .sc-answer-in {
+    width: 100%;
+    padding-block: calc(var(--header-h) + 2rem) 3rem;
+    translate: 0 calc((1 - clamp(0, (var(--p) - 0.4) / 0.45, 1)) * 5rem);
+  }
+}
