@@ -25,8 +25,8 @@ export const metadata: Metadata = {
  * engineered boards in hand.
  */
 const staging = [
-  { problem: photos.highlandForest, solution: photos.groveSlope },
-  { problem: { ...photos.farmerCap, pos: "50% 28%" }, solution: { ...photos.kilnFeeding, pos: "50% 55%" } },
+  { problem: photos.westArsiView, solution: photos.groveSlope },
+  { problem: photos.seedlingsSoil, solution: { ...photos.kilnFeeding, pos: "50% 55%" } },
   { problem: photos.splitting, solution: photos.boardsHands },
 ];
 

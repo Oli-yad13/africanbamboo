@@ -3,14 +3,12 @@ import Link from "next/link";
 import { footerGroups, site } from "@/content/site";
 import { ToConfirm } from "@/components/ui";
 import { Rise } from "@/components/fx/Rise";
-import { FooterGrove } from "@/components/FooterGrove";
-import "@/components/footer-grove.css";
+import { FooterStand } from "@/components/FooterStand";
 
-/** Navy footer: the grove that spells the name, the line, the places, the four link groups, then the copyright line. */
+/** Navy footer: the line, the places, the four link groups, then the hand-drawn stand at its foot. */
 export function Footer() {
   return (
     <footer data-header-dark className="on-night relative isolate mt-[clamp(1.25rem,2.5vw,2rem)] overflow-hidden">
-      <FooterGrove />
       <div className="wrap grid gap-14 pt-[clamp(4.5rem,8vw,7.5rem)] lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5">
           <Image src="/brand/ab-logo-cropped-white.svg" alt="African Bamboo" width={418} height={132} className="h-12 w-auto" />
@@ -71,8 +69,9 @@ export function Footer() {
         </Rise>
       </div>
 
-      <div className="mt-[clamp(4rem,8vw,7rem)] border-t border-night-line">
-        <div className="wrap flex flex-wrap items-center justify-between gap-3 py-6 text-[0.8125rem] text-night-mute">
+      <FooterStand />
+      <div className="absolute inset-x-0 bottom-0">
+        <div className="wrap flex flex-wrap items-center justify-between gap-3 pb-6 text-[0.8125rem] text-night-mute">
           <p>© {new Date().getFullYear()} African Bamboo</p>
           <p>Eastern Afromontane Arc</p>
         </div>

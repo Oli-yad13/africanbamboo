@@ -54,6 +54,8 @@ export const photos = {
   /* Delivery mechanisms (Solution 1), from the client's Drive. */
   fpicVote: drive("fpic-vote", 2000, 1140, "Women and men seated on plastic chairs outside a community hall raise their hands to vote at a consent meeting", "30% 50%"),
   culmCut: drive("culm-cut", 2200, 1467, "A freshly cut bamboo culm held up to the camera, soil still on its base", "40% 50%"),
+  westArsiView: drive("west-arsi-view", 2200, 1467, "A smallholder looks out over misty, part-cleared highland valleys in West Arsi", "50% 55%"),
+  seedlingsSoil: drive("seedlings-soil", 2200, 1467, "Young seedlings coming up through bare, dry soil", "50% 60%"),
   seedlingSacks: drive("seedling-sacks", 1418, 2000, "A woman in a blue polka-dot headscarf bends over young bamboo seedlings, packing them into sacks for planting", "50% 30%"),
   coopTraining: drive("coop-training", 2000, 1160, "Cooperative members on yellow chairs take notes at a training, flip-chart pages taped to the wall behind them", "55% 50%"),
   geotaggingPhones: drive("geotagging-phones", 2000, 1333, "A group of field staff in a green plot each working on a phone to map and record farm plots", "45% 45%"),
