@@ -245,13 +245,13 @@
   inset: 0 -8%;
 }
 .about-evo-opening {
-  font-size: clamp(1.6rem, 0.9rem + 2.2vw, 2.6rem);
+  font-size: clamp(1.35rem, 0.9rem + 1.5vw, 2rem);
   line-height: 1.14;
   letter-spacing: -0.03em;
   text-wrap: pretty;
 }
 .about-evo-turn-text {
-  font-size: clamp(2.6rem, 0.8rem + 7.2vw, 7.5rem);
+  font-size: clamp(2rem, 0.8rem + 4.2vw, 4.4rem);
   line-height: 0.98;
   letter-spacing: -0.05em;
   color: var(--sky-deep);
@@ -284,7 +284,7 @@
   max-width: 22ch;
   padding-left: clamp(1.25rem, 2vw, 2rem);
   border-left: 2px solid var(--sky);
-  font-size: clamp(1.8rem, 1rem + 2.6vw, 3.2rem);
+  font-size: clamp(1.5rem, 1rem + 1.7vw, 2.4rem);
   line-height: 1.08;
 }
 .about-evo-factory,
@@ -403,7 +403,7 @@
 .about-evo[data-evo="live"] .about-evo-opening {
   grid-area: text;
   align-self: end;
-  font-size: clamp(1.5rem, 2.35vw, 2.6rem);
+  font-size: clamp(1.3rem, 1.7vw, 2rem);
 }
 .about-evo[data-evo="live"] .about-evo-factory {
   grid-area: photo;
@@ -420,7 +420,7 @@
 .about-evo[data-evo="live"] .about-evo-turn-text {
   grid-area: text;
   align-self: center;
-  font-size: clamp(3rem, 6.6vw, 7.5rem);
+  font-size: clamp(2.4rem, 4.2vw, 4.4rem);
 }
 /* 03: the boards high, the words low. */
 .about-evo[data-evo="live"] .about-evo-built {
