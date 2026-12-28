@@ -1,0 +1,76 @@
+/* Home approach: the three pathways stacked (components/home/Approach.tsx). */
+
+.ar-list {
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+  display: grid;
+  gap: clamp(4rem, 9vw, 7rem);
+}
+.ar-row {
+  display: grid;
+  gap: 2.5rem;
+}
+.ar-art-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+.ar-name {
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-align: center;
+}
+.ar-text {
+  border-left: 1px solid var(--rule);
+  padding-left: clamp(1.25rem, 3vw, 2.25rem);
+  position: relative;
+}
+.ar-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0.15rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--night);
+  background: var(--mist);
+}
+.ar-pill-sol {
+  color: var(--sky-deep);
+  background: color-mix(in srgb, var(--sky) 14%, white);
+}
+.ar-title {
+  margin-top: 0.9rem;
+  font-size: clamp(1.4rem, 2.1vw, 1.9rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+.ar-body {
+  margin-top: 0.9rem;
+  max-width: 60ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--mute);
+}
+.ar-extra {
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 900px) {
+  .ar-row {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .ar-art {
+    height: 100%;
+  }
+  /* The drawing stays in view while its text passes. */
+  .ar-art-in {
+    position: sticky;
+    top: calc(var(--header-h, 4.5rem) + 3rem);
+  }
+}

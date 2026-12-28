@@ -1,35 +1,83 @@
 "use client";
 
-import { useEffect, useId, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useId, useRef, type CSSProperties } from "react";
 import "./step-art.css";
 
 /*
- * Three small line drawings in a ring, one per approach step. When a ring
- * comes into view its lines draw in one after another, a soft wash of
- * colour settles behind them, and then each keeps one quiet motion going:
- * the sun turning and the bamboo swaying; the sprout growing as biochar
- * sinks into the soil; fibre flowing to the press as it stamps the boards.
- *
- * Every line has pathLength 1, so one dash rule draws them all. Reduced
- * motion or no script: the finished drawing, still.
+ * Three single-line drawings in a ring, one per approach step: a farmer
+ * kneeling to plant a seedling; a woman scattering biochar from a basket,
+ * a sprout coming up where it lands; a worker carrying a board past a
+ * finished stack. When a ring comes into view it draws, then the figure
+ * draws stroke by stroke as if by one pen, a faint wash settles inside,
+ * and one small motion keeps going (leaves stir, biochar falls, the board
+ * bobs with his stride). Reduced motion or no script: finished and still.
  */
 
-const d = (i: number) => ({ "--d": `${0.35 + i * 0.09}s` }) as CSSProperties;
+type Stroke = { d: string; k?: string };
 
-function Ring({ label, children, wash }: { label: string; children: ReactNode; wash: ReactNode }) {
+const ART: Record<"plant" | "scatter" | "board", Stroke[]> = {
+  plant: [
+    { d: "M38 152 C 70 150, 112 153, 166 151" },
+    { d: "M84 77 C 96 69, 128 66, 142 72 C 136 79, 104 83, 84 77" },
+    { d: "M101 75 C 100 62, 121 57, 125 71" },
+    { d: "M123 78 C 126 82, 128 85, 124 88 C 122 91, 118 93, 114 92" },
+    { d: "M103 79 C 101 85, 101 89, 104 92 C 92 97, 80 107, 76 119 C 74 125, 76 130, 81 132" },
+    { d: "M81 132 C 73 135, 67 140, 65 146 C 60 146, 55 149, 58 152 L 97 152 C 104 152, 107 147, 104 141 C 100 134, 92 129, 84 127" },
+    { d: "M114 93 C 117 101, 115 109, 109 115 C 105 119, 101 122, 99 127" },
+    { d: "M110 97 C 118 107, 126 119, 130 131 C 131 136, 134 140, 137 141 C 141 142, 142 138, 139 136" },
+    { d: "M138 152 C 137 141, 138 130, 140 119" },
+    { d: "M139 130 C 133 124, 126 125, 123 127 C 129 131, 134 132, 139 130", k: "sa-leaf" },
+    { d: "M140 122 C 145 114, 153 113, 156 115 C 152 121, 146 123, 140 122", k: "sa-leaf sa-leaf-b" },
+    { d: "M140 119 C 139 113, 141 109, 144 107", k: "sa-leaf" },
+  ],
+  scatter: [
+    { d: "M34 150 C 70 148, 120 151, 168 149" },
+    { d: "M86 58 C 78 58, 74 66, 77 72 C 80 79, 90 80, 94 74 C 98 68, 95 59, 86 58" },
+    { d: "M79 61 C 83 53, 94 53, 97 61 C 99 63, 101 61, 103 59" },
+    { d: "M84 79 C 83 83, 82 86, 80 88 C 74 100, 72 116, 70 132 C 68 140, 66 146, 64 150" },
+    { d: "M90 79 C 92 84, 94 87, 97 89 C 102 104, 104 120, 104 134 C 105 141, 107 146, 109 150" },
+    { d: "M68 106 C 66 116, 70 124, 80 126 C 90 128, 96 122, 96 112 C 86 116, 76 115, 68 106" },
+    { d: "M70 108 C 78 111, 88 111, 95 110" },
+    { d: "M82 90 C 76 98, 72 104, 72 110" },
+    { d: "M95 92 C 108 93, 120 90, 130 85 C 134 83, 138 82, 141 85 C 144 84, 147 87, 145 90" },
+    { d: "M144 97 l0 .5", k: "sa-fall" },
+    { d: "M151 104 l0 .5", k: "sa-fall sa-fall-b" },
+    { d: "M146 112 l0 .5", k: "sa-fall sa-fall-c" },
+    { d: "M155 118 l0 .5", k: "sa-fall" },
+    { d: "M150 126 l0 .5", k: "sa-fall sa-fall-b" },
+    { d: "M157 134 l0 .5", k: "sa-fall sa-fall-c" },
+    { d: "M160 149 C 160 143, 160 138, 161 134" },
+    { d: "M161 138 C 165 133, 170 133, 172 135 C 168 139, 164 140, 161 138", k: "sa-leaf" },
+    { d: "M160 141 C 156 137, 151 137, 149 139 C 153 142, 157 143, 160 141", k: "sa-leaf sa-leaf-b" },
+  ],
+  board: [
+    { d: "M34 152 C 70 150, 120 153, 168 151" },
+    { d: "M46 85 L 154 105 L 152 111 L 44 91 Z", k: "sa-bob" },
+    { d: "M104 66 C 97 66, 93 73, 95 79 C 97 86, 107 87, 110 81 C 113 75, 111 67, 104 66" },
+    { d: "M95 71 C 98 64, 109 62, 113 70 L 120 71" },
+    { d: "M101 86 C 101 89, 100 91, 98 93" },
+    { d: "M98 93 C 94 105, 95 116, 98 126 C 103 128, 109 128, 113 126 C 116 116, 116 106, 112 95 C 108 93, 102 92, 98 93" },
+    { d: "M112 97 C 119 99, 124 103, 127 108 C 129 110, 131 109, 130 106" },
+    { d: "M99 126 C 95 136, 90 144, 86 150 L 79 151" },
+    { d: "M105 128 C 102 136, 98 144, 94 150" },
+    { d: "M107 128 C 110 136, 114 143, 117 150" },
+    { d: "M113 126 C 117 135, 121 143, 124 150 L 131 151" },
+    { d: "M134 132 L 168 132 L 168 137 L 134 137 Z" },
+    { d: "M136 137 L 166 137 L 166 142 L 136 142 Z" },
+    { d: "M134 142 L 168 142 L 168 147 L 134 147 Z" },
+  ],
+};
+
+export function StepArt({ kind, label }: { kind: keyof typeof ART; label: string }) {
   const ref = useRef<SVGSVGElement>(null);
   const clip = `sa-clip-${useId().replace(/:/g, "")}`;
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.dataset.sa = "still";
-      return;
-    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const r = el.getBoundingClientRect();
-    // Already on screen at load: draw straight away; otherwise arm and wait.
-    el.dataset.sa = r.top < window.innerHeight && r.bottom > 0 ? "in" : "armed";
+    el.dataset.sa = r.top < window.innerHeight * 0.85 && r.bottom > 0 ? "in" : "armed";
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
@@ -43,6 +91,7 @@ function Ring({ label, children, wash }: { label: string; children: ReactNode; w
     return () => io.disconnect();
   }, []);
 
+  const strokes = ART[kind];
   return (
     <svg ref={ref} viewBox="0 0 200 200" role="img" aria-label={label} className="sa">
       <defs>
@@ -50,193 +99,21 @@ function Ring({ label, children, wash }: { label: string; children: ReactNode; w
           <circle cx="100" cy="100" r="91" />
         </clipPath>
       </defs>
-      <g className="sa-wash" clipPath={`url(#${clip})`}>
-        {wash}
+      <g clipPath={`url(#${clip})`}>
+        <circle className="sa-wash" cx="100" cy="100" r="91" />
       </g>
-      <circle className="sa-l sa-ring" pathLength={1} cx="100" cy="100" r="92" style={d(-3)} />
-      {children}
-    </svg>
-  );
-}
-
-/* 1. Regenerative agroforestry: bamboo and a tree on a restored slope. */
-export function ArtAgroforestry({ label }: { label: string }) {
-  return (
-    <Ring
-      label={label}
-      wash={
-        <>
-          <rect x="0" y="0" width="200" height="200" className="sa-f sa-sky" />
-          <path d="M0 132 C 50 118, 120 116, 200 128 V200 H0 Z" className="sa-f sa-green" />
-          <circle cx="146" cy="58" r="11" className="sa-f sa-sun" />
-        </>
-      }
-    >
-      {/* the sun and its turning rays */}
-      <circle className="sa-l" pathLength={1} cx="146" cy="58" r="10" style={d(0)} />
-      <g className="sa-spin" style={{ transformOrigin: "146px 58px" }}>
-        {[0, 45, 90, 135, 180, 225, 270, 315].map((a, i) => (
-          <line
-            key={a}
-            className="sa-l"
-            pathLength={1}
-            x1="146"
-            y1="42"
-            x2="146"
-            y2="36"
-            transform={`rotate(${a} 146 58)`}
-            style={d(1 + i * 0.2)}
-          />
-        ))}
-      </g>
-      {/* ground and terraces */}
-      <path className="sa-l" pathLength={1} d="M14 132 C 50 118, 120 116, 186 128" style={d(2)} />
-      <path className="sa-l" pathLength={1} d="M30 152 C 70 144, 130 144, 172 150" style={d(3)} />
-      <path className="sa-l" pathLength={1} d="M46 168 C 80 163, 120 163, 156 167" style={d(4)} />
-      {/* bamboo: three culms with nodes and leaves, swaying from the base */}
-      {[
-        { x: 58, h: 70, k: 0 },
-        { x: 68, h: 84, k: 1 },
-        { x: 78, h: 62, k: 2 },
-      ].map(({ x, h, k }) => (
-        <g key={x} className="sa-sway" style={{ transformOrigin: `${x}px 126px`, animationDelay: `${k * -1.3}s` } as CSSProperties}>
-          <path className="sa-l" pathLength={1} d={`M${x} 126 V${126 - h}`} style={d(5 + k)} />
-          {[0.3, 0.55, 0.8].map((t) => (
-            <path key={t} className="sa-l sa-thin" pathLength={1} d={`M${x - 3} ${126 - h * t} h6`} style={d(6 + k)} />
-          ))}
-          <path className="sa-l" pathLength={1} d={`M${x} ${126 - h * 0.8} q 10 -6 16 -2 q -8 4 -16 2`} style={d(7 + k)} />
-          <path className="sa-l" pathLength={1} d={`M${x} ${126 - h * 0.55} q -10 -6 -16 -2 q 8 4 16 2`} style={d(7.5 + k)} />
-          <path className="sa-l" pathLength={1} d={`M${x} ${126 - h} q 6 -8 12 -8 q -4 6 -12 8`} style={d(8 + k)} />
-        </g>
-      ))}
-      {/* an indigenous tree */}
-      <path className="sa-l" pathLength={1} d="M128 122 V96" style={d(9)} />
-      <g className="sa-breathe" style={{ transformOrigin: "128px 96px" }}>
-        <path
-          className="sa-l"
-          pathLength={1}
-          d="M112 96 c -8 0 -10 -12 -2 -14 c -2 -10 10 -14 15 -8 c 4 -8 18 -6 17 4 c 9 1 9 14 0 15 c -2 6 -8 6 -11 3 c -5 4 -13 4 -19 0 z"
-          style={d(10)}
-        />
-      </g>
-      {/* a farmer with a hoe */}
-      <circle className="sa-l" pathLength={1} cx="100" cy="104" r="3.4" style={d(11)} />
-      <path className="sa-l" pathLength={1} d="M100 108 v11 m0 0 l-4 7 m4 -7 l4 7 M100 111 l6 4 l5 -10 M94 113 l6 -2" style={d(12)} />
-    </Ring>
-  );
-}
-
-/* 2. Forest residue to biofertilizer: residue in, biochar into the soil, a sprout up. */
-export function ArtBiofertilizer({ label }: { label: string }) {
-  return (
-    <Ring
-      label={label}
-      wash={
-        <>
-          <rect x="0" y="0" width="200" height="200" className="sa-f sa-sky" />
-          <rect x="0" y="104" width="200" height="96" className="sa-f sa-soil" />
-        </>
-      }
-    >
-      {/* the soil line and its layers */}
-      <path className="sa-l" pathLength={1} d="M10 104 C 60 98, 140 98, 190 104" style={d(0)} />
-      <path className="sa-l sa-dots" pathLength={1} d="M18 128 C 70 122, 130 122, 182 128" style={d(1)} />
-      <path className="sa-l sa-dots" pathLength={1} d="M26 150 C 70 146, 130 146, 174 150" style={d(2)} />
-      {/* residue coming in, and back round */}
-      <g className="sa-flow">
-        <path className="sa-l" pathLength={1} d="M46 88 C 40 70, 48 56, 62 50" style={d(3)} />
-        <path className="sa-l" pathLength={1} d="M56 46 l7 4 l-4 7" style={d(4)} />
-        <path className="sa-l" pathLength={1} d="M134 60 C 146 50, 160 52, 164 64" style={d(5)} />
-        <path className="sa-l" pathLength={1} d="M158 60 l6 5 l2 -8" style={d(6)} />
-      </g>
-      {/* a cut culm piece on the left */}
-      <path className="sa-l" pathLength={1} d="M40 102 V82 m-5 0 h10 M40 92 h-4" style={d(4)} />
-      {/* biochar granules, sinking into the soil */}
-      {[
-        [62, 116],
-        [84, 136],
-        [118, 120],
-        [140, 140],
-        [72, 158],
-        [128, 160],
-        [100, 146],
-      ].map(([x, y], i) => (
-        <circle
-          key={`${x}-${y}`}
-          className="sa-l sa-char sa-sink"
-          pathLength={1}
-          cx={x}
-          cy={y}
-          r="2.6"
-          style={{ ...d(7 + i * 0.4), animationDelay: `${i * -0.7}s` } as CSSProperties}
-        />
-      ))}
-      {/* the sprout and its roots */}
-      <g className="sa-grow" style={{ transformOrigin: "100px 104px" }}>
-        <path className="sa-l" pathLength={1} d="M100 104 V64" style={d(8)} />
-        <path className="sa-l" pathLength={1} d="M100 76 c -4 -10 -16 -12 -20 -8 c 6 6 14 8 20 8" style={d(9)} />
-        <path className="sa-l" pathLength={1} d="M100 70 c 4 -10 16 -12 20 -8 c -6 6 -14 8 -20 8" style={d(9.5)} />
-        <path className="sa-l" pathLength={1} d="M100 64 c -3 -6 0 -12 4 -14 c 1 6 -1 11 -4 14" style={d(10)} />
-      </g>
-      <path className="sa-l sa-thin" pathLength={1} d="M100 104 c -2 10 -10 16 -18 20 M100 104 c 2 12 10 18 16 24 M100 104 v 26 M92 116 c -6 2 -10 6 -12 10 M108 118 c 6 0 10 4 12 8" style={d(11)} />
-    </Ring>
-  );
-}
-
-/* 3. Low-carbon manufacturing: culms to fibre to pressed boards. */
-export function ArtManufacturing({ label }: { label: string }) {
-  return (
-    <Ring
-      label={label}
-      wash={
-        <>
-          <rect x="0" y="0" width="200" height="200" className="sa-f sa-sky" />
-          <path d="M126 118 l26 -12 l26 12 l-26 12 z" className="sa-f sa-straw" />
-          <path d="M126 118 v8 l26 12 v-8 z M152 130 v8 l26 -12 v-8 z" className="sa-f sa-straw-d" />
-        </>
-      }
-    >
-      {/* two culms */}
-      {[38, 50].map((x, k) => (
-        <g key={x}>
-          <path className="sa-l" pathLength={1} d={`M${x} 140 V${62 + k * 6}`} style={d(k)} />
-          {[84, 104, 124].map((y) => (
-            <path key={y} className="sa-l sa-thin" pathLength={1} d={`M${x - 3} ${y + k * 3} h6`} style={d(1 + k)} />
-          ))}
-          <path className="sa-l" pathLength={1} d={`M${x} ${70 + k * 6} q 8 -6 14 -4 q -6 4 -14 4`} style={d(2 + k)} />
-        </g>
-      ))}
-      {/* arrows and fibre, flowing */}
-      <g className="sa-flow">
-        <path className="sa-l" pathLength={1} d="M62 104 h14 m-5 -5 l5 5 l-5 5" style={d(4)} />
-        <path className="sa-l" pathLength={1} d="M110 104 h12 m-5 -5 l5 5 l-5 5" style={d(7)} />
-      </g>
-      <g className="sa-wave">
-        {[92, 100, 108, 116].map((y, i) => (
+      <circle className="sa-l sa-ring" pathLength={1} cx="100" cy="100" r="92" style={{ "--d": "0s" } as CSSProperties} />
+      <g transform="translate(100 108) scale(1.14) translate(-100 -108)">
+        {strokes.map((s, i) => (
           <path
-            key={y}
-            className="sa-l"
+            key={i}
+            className={`sa-l ${s.k ?? ""}`}
             pathLength={1}
-            d={`M80 ${y} q 4 -4 8 0 t 8 0 t 8 0`}
-            style={d(5 + i * 0.4)}
+            d={s.d}
+            style={{ "--d": `${0.55 + i * 0.16}s` } as CSSProperties}
           />
         ))}
       </g>
-      {/* the press plate above the boards */}
-      <g className="sa-press">
-        <path className="sa-l" pathLength={1} d="M136 62 h32 v8 h-32 z" style={d(8)} />
-        <path className="sa-l" pathLength={1} d="M152 70 v12 m-4 -4 l4 4 l4 -4" style={d(9)} />
-      </g>
-      {/* three boards, stacked */}
-      <g className="sa-stack">
-        {[0, 12, 24].map((o, i) => (
-          <g key={o}>
-            <path className="sa-l" pathLength={1} d={`M126 ${94 + o} l26 -12 l26 12 l-26 12 z`} style={d(10 + i * 0.6)} />
-            <path className="sa-l" pathLength={1} d={`M126 ${94 + o} v8 l26 12 l26 -12 v-8 M152 ${106 + o} v8`} style={d(10.3 + i * 0.6)} />
-          </g>
-        ))}
-      </g>
-      <path className="sa-l" pathLength={1} d="M70 158 C 90 152, 120 152, 140 158" style={d(12)} />
-    </Ring>
+    </svg>
   );
 }
