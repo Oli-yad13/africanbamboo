@@ -7,6 +7,7 @@ import { PledgeForm } from "@/components/cop/PledgeForm";
 import { CopHero } from "@/components/cop/CopHero";
 import { CopJourney } from "@/components/cop/CopJourney";
 import { CopSponsor } from "@/components/cop/CopSponsor";
+import { CopDock } from "@/components/cop/CopDock";
 import { cop } from "@/content/cop";
 import { photos } from "@/content/media";
 import "@/components/cop/cop.css";
@@ -86,7 +87,7 @@ export default function CopPage() {
       </section>
 
       {/* Make a pledge: your organization's name set into a bamboo board as you type, beside the form. */}
-      <section aria-labelledby="pledge" className="pb-band">
+      <section id="pledge-band" aria-labelledby="pledge" className="pb-band">
         <div className="wrap band">
           <PledgeForm
             intro={
@@ -104,6 +105,8 @@ export default function CopPage() {
           />
         </div>
       </section>
+
+      <CopDock />
 
       <div className="pt-[clamp(1.25rem,2.5vw,2rem)]">
         <CtaBand read />

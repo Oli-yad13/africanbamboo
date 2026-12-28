@@ -7,7 +7,8 @@ import { Kicker } from "@/components/ui";
 /** COP32 opens on 8 November 2027 in Addis Ababa (East Africa Time). */
 const OPENS = Date.parse("2027-11-08T00:00:00+03:00");
 
-function Countdown() {
+/** Days, hours and minutes to the opening; null until mounted (no server guess). */
+export function useCountdown() {
   const [left, setLeft] = useState<number | null>(null);
   useEffect(() => {
     const tick = () => setLeft(Math.max(0, OPENS - Date.now()));
@@ -15,9 +16,15 @@ function Countdown() {
     const t = window.setInterval(tick, 30_000);
     return () => window.clearInterval(t);
   }, []);
-  const d = left == null ? null : Math.floor(left / 864e5);
-  const h = left == null ? null : Math.floor((left % 864e5) / 36e5);
-  const m = left == null ? null : Math.floor((left % 36e5) / 6e4);
+  return {
+    d: left == null ? null : Math.floor(left / 864e5),
+    h: left == null ? null : Math.floor((left % 864e5) / 36e5),
+    m: left == null ? null : Math.floor((left % 36e5) / 6e4),
+  };
+}
+
+function Countdown() {
+  const { d, h, m } = useCountdown();
   const cell = (v: number | null, label: string) => (
     <div>
       <dd className="ch-cd-v">{v == null ? "\u00a0" : String(v).padStart(2, "0")}</dd>
