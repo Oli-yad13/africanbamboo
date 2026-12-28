@@ -137,10 +137,12 @@ export function AboutHero() {
           x += state.px * 34 * l.d * free;
           y += state.py * 22 * l.d * free;
           const k = mix(l.s, 1, g) * mix(0.3, 1, e);
-          const r = mix(l.r, s.r, g);
+          // On the way in each card spins out of the centre, then settles to its lean.
+          const r = mix(mix(l.r + (i % 2 ? 38 : -38), l.r, e), s.r, g);
           const ry = state.px * 12 * free;
           const rx = -state.py * 9 * free;
           c.style.opacity = String(Math.min(1, e * 1.4));
+          c.style.filter = e < 0.999 ? `blur(${((1 - e) * 14).toFixed(2)}px)` : "";
           c.style.transform = `translate3d(${x - size[i].w / 2}px, ${y - size[i].h / 2}px, 0) rotate(${r}deg) rotateY(${ry}deg) rotateX(${rx}deg) scale(${k})`;
           c.style.setProperty("--shade", String((1 - l.d) * (1 - g) * 0.5));
         });
@@ -156,11 +158,11 @@ export function AboutHero() {
         tl.fromTo(
           arcs,
           { clipPath: "inset(-50% 50% -50% 50%)" },
-          { clipPath: "inset(-50% -50% -50% -50%)", duration: 1.8, ease: "power3.inOut" },
-          0,
+          { clipPath: "inset(-50% -50% -50% -50%)", duration: 2.4, ease: "power3.inOut" },
+          0.2,
         );
       }
-      tl.to(intro, { e: 1, duration: 1.6, ease: "expo.out", stagger: { each: 0.07, from: "center" } }, 0.35);
+      tl.to(intro, { e: 1, duration: 2, ease: "expo.out", stagger: { each: 0.11, from: "center" } }, 0.75);
 
       // The pointer: near cards lean and drift further than far ones.
       const fine = window.matchMedia("(pointer: fine)").matches;
@@ -201,6 +203,7 @@ export function AboutHero() {
           c.style.removeProperty("opacity");
           c.style.removeProperty("transform");
           c.style.removeProperty("--shade");
+          c.style.removeProperty("filter");
         });
       };
     });
@@ -260,7 +263,16 @@ export function AboutHero() {
                 </span>
               ))}
             </span>{" "}
-            <span className="about-hero-rest display">{rest}</span>
+            <span className="about-hero-rest display">
+              {rest.split(" ").map((w, i, all) => (
+                <span key={i}>
+                  <span className="about-hero-rw" style={{ "--i": i } as CSSProperties}>
+                    {w}
+                  </span>
+                  {i < all.length - 1 ? " " : null}
+                </span>
+              ))}
+            </span>
           </h1>
           <p className="about-hero-text">{mission.text}</p>
         </div>
