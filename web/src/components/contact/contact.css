@@ -1,0 +1,172 @@
+/* Contact page (app/contact-us/page.tsx). */
+
+.ct-hero {
+  overflow: hidden;
+  background:
+    radial-gradient(120% 70% at 20% 0%, color-mix(in srgb, var(--sky) 16%, transparent), transparent 60%),
+    linear-gradient(180deg, #eef4fa 0%, var(--paper) 85%);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+.ct-hero-in {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3rem);
+  align-items: center;
+  padding-top: calc(var(--header-h) + clamp(2.5rem, 7vw, 6rem));
+}
+.ct-art {
+  position: relative;
+  width: min(100%, 36rem);
+  justify-self: center;
+}
+.ct-art .sa {
+  width: 100%;
+}
+
+/* A splash of sky behind the drawing: three soft washes that bloom in. */
+.ct-splash {
+  position: absolute;
+  inset: -12% -14%;
+  pointer-events: none;
+}
+.ct-splash span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  animation: ct-bloom 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.ct-splash span:nth-child(1) {
+  left: 10%;
+  top: 6%;
+  width: 82%;
+  aspect-ratio: 1.05;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--sky) 52%, transparent), color-mix(in srgb, var(--sky) 26%, transparent) 55%, transparent);
+  animation-delay: 0.2s;
+}
+.ct-splash span:nth-child(2) {
+  right: 4%;
+  top: 14%;
+  width: 42%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--sky-deep) 26%, transparent), transparent);
+  animation-delay: 0.45s;
+}
+.ct-splash span:nth-child(3) {
+  left: 6%;
+  bottom: 8%;
+  width: 38%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--sky) 34%, transparent), transparent);
+  animation-delay: 0.65s;
+}
+@keyframes ct-bloom {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+/* The steps: three nodes on one culm line. */
+.ct-steps {
+  position: relative;
+  margin-top: clamp(3rem, 7vw, 5rem);
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1.75rem;
+}
+.ct-steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25rem 2.25rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem;
+}
+.ct-node {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 2px var(--sky-deep);
+  translate: 0 0.15rem;
+}
+.ct-step-n {
+  font-size: 0.875rem;
+  color: var(--sky-deep);
+  font-variant-numeric: tabular-nums;
+}
+.ct-step-t {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  max-width: 30ch;
+}
+
+/* The form beside where we are. */
+.ct-write {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  gap: clamp(3rem, 6vw, 4rem);
+}
+.ct-where-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--sky-deep);
+}
+.ct-offices {
+  margin-top: 0.75rem;
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+.ct-offices li {
+  display: flex;
+  flex-direction: column;
+  color: var(--mute);
+}
+.ct-offices li span:first-child {
+  color: var(--night);
+  font-weight: 500;
+}
+
+@media (min-width: 1024px) {
+  .ct-hero-in {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  }
+  .ct-art {
+    width: min(100%, 40rem);
+  }
+  .ct-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    padding-top: 1.75rem;
+  }
+  /* The culm the nodes sit on. */
+  .ct-steps::before {
+    content: "";
+    position: absolute;
+    top: calc(1.75rem + 0.6rem);
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--sky-deep), color-mix(in srgb, var(--sky-deep) 20%, transparent));
+  }
+  .ct-steps li {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    row-gap: 1rem;
+  }
+  .ct-node {
+    grid-column: 1 / -1;
+    translate: 0 0;
+  }
+  .ct-write {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+  .ct-where {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    align-self: start;
+    padding-top: 0.5rem;
+  }
+}

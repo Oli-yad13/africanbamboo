@@ -25,6 +25,7 @@ const ALT = {
   plant: "a farmer kneels to plant a bamboo seedling",
   scatter: "a woman scatters biochar from her basket onto the soil, where a sprout is coming up",
   board: "a worker carries an engineered bamboo board on his shoulder past a stack of finished boards",
+  meet: "two people meet over a bamboo seedling: a farmer hands it to a partner",
 } as const;
 
 type Kind = keyof typeof ALT;
@@ -73,7 +74,8 @@ async function loadMap(url: string): Promise<Map> {
 
 const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2) * 0.35 + x * 0.65;
 
-export function StepArt({ kind, label }: { kind: Kind; label: string }) {
+/** `ring={false}` draws the figure alone, with no ring round it (the contact page). */
+export function StepArt({ kind, label, ring = true }: { kind: Kind; label: string; ring?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const cvs = useRef<HTMLCanvasElement>(null);
 
@@ -146,7 +148,7 @@ export function StepArt({ kind, label }: { kind: Kind; label: string }) {
       fetchMap().then((m) => {
         if (gone) return;
         if (!m) return finish();
-        const wait = Math.max(0, RING_MS - (performance.now() - started));
+        const wait = ring ? Math.max(0, RING_MS - (performance.now() - started)) : 0;
         timer = window.setTimeout(() => draw(m), wait);
       });
     };
@@ -168,13 +170,15 @@ export function StepArt({ kind, label }: { kind: Kind; label: string }) {
       cancelAnimationFrame(raf);
       clearTimeout(timer);
     };
-  }, [kind]);
+  }, [kind, ring]);
 
   return (
     <div ref={ref} className="sa">
-      <svg className="sa-ring" viewBox="0 0 200 200" aria-hidden="true">
-        <circle cx="100" cy="100" r="92" pathLength={1} />
-      </svg>
+      {ring && (
+        <svg className="sa-ring" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="92" pathLength={1} />
+        </svg>
+      )}
       <Image
         className="sa-img"
         src={`${DIR}/${kind}.webp`}
