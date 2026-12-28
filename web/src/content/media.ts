@@ -41,6 +41,23 @@ export const photos = {
   boardsTable: drive("boards-table", 2400, 1800, "Engineered bamboo boards on a table"),
   boardWindow: drive("board-window", 2400, 3200, "A bamboo composite board leaning against a workshop window"),
   sidamaFarmers: drive("sidama-farmers", 2400, 1600, "Women and men from Sidama farming cooperatives at a community session"),
+  /* From the client's Drive, for the solution pages. */
+  seedlingBags: drive("seedling-bags", 2400, 1600, "A man in a striped hooded top filling black seedling bags with red soil", "60% 45%"),
+  nurseryBeds: drive("nursery-beds", 1280, 960, "Dense beds of young seedlings in a nursery beside a stone path"),
+  nurseryCarrying: drive("nursery-women-carrying", 1280, 960, "Women at work in a nursery beside a woven bamboo screen, seedling tubes on the ground"),
+  nurserySorting: drive("nursery-sorting", 1280, 960, "Two women sorting seedlings among rows of seedling tubes"),
+  seedlingsTruck: drive("seedlings-truck", 1280, 960, "Three people loading potted seedlings in the bed of a truck"),
+  highlandForest: drive("highland-forest", 2400, 1600, "A forested highland hillside above green pasture and a woven fence"),
+  culmNode: drive("culm-node", 1600, 2400, "Close-up of a green bamboo culm at a node, with a vine climbing it"),
+  communityAssembly: drive("community-assembly", 2400, 1800, "A community meeting outdoors on grass, men standing by a table and people seated in rows facing them"),
+  biocharCloseup: drive("biochar-closeup", 1800, 2400, "Close-up of black pieces of bamboo biochar"),
+  kilnFlames: drive("kiln-flames", 1800, 2400, "Flames inside a conical steel kiln burning bamboo pieces"),
+  kilnLoading: drive("kiln-loading", 1800, 2400, "Hands loading split bamboo strips into a kiln"),
+  kilnSmokeGroup: drive("kiln-smoke-group", 1800, 2400, "Men standing around a steaming conical steel kiln on a stand, bamboo offcuts beneath it"),
+  biocharWorkshop: drive("biochar-workshop-banner", 2400, 1600, "Presenters at a workshop under a banner on biochar and biofertilizer for soils in the Sidama region"),
+  workshopForms: drive("biochar-workshop-forms", 2400, 1600, "Men at a workshop table working through papers together"),
+  culmsTruck: drive("culms-truck", 2400, 1800, "Long bamboo culms loaded onto a truck on a forest road, men standing on the load"),
+  factoryFeeding: drive("factory-feeding", 1186, 509, "Two workers in tan coats feeding bamboo strips into a machine, bundled strips on shelves behind them"),
 } satisfies Record<string, Img>;
 
 export const people = {
