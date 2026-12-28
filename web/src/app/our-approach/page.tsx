@@ -9,7 +9,6 @@ import { Rise } from "@/components/fx/Rise";
 import { Slats } from "@/components/fx/Slats";
 import { Chain, type Pathway } from "@/components/approach/Chain";
 import { Projects } from "@/components/approach/Projects";
-import { ChainIllustration } from "@/components/approach/ChainIllustration";
 import { Pic } from "@/components/ui";
 import "@/components/approach/approach.css";
 
@@ -97,12 +96,6 @@ export default function OurApproachPage() {
             </nav>
           </div>
         </section>
-
-        <ChainIllustration
-          title="One value chain"
-          desc="An illustrated highland landscape, read left to right. A degraded smallholder plot on the slope is restored with native highland bamboo and indigenous trees planted along the contours. Bamboo residue goes into a closed-loop biochar kiln, and the biochar goes back to the plot's soil. A low-carbon plant with solar panels on its roof presses bamboo into engineered boards, stacked outside."
-          steps={pathways.map((p) => ({ n: p.n, title: p.title, solution: p.solution.title }))}
-        />
 
         <Chain paths={pathways} />
 

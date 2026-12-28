@@ -1,43 +1,16 @@
 import { approach } from "@/content/site";
-import { photos, type Img } from "@/content/media";
-import { Btn, Pic } from "@/components/ui";
+import { Btn } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
-import { Uncover } from "@/components/fx/Uncover";
-import { Rise } from "@/components/fx/Rise";
-import { Stem } from "@/components/fx/Stem";
-
-/* Each step with its photograph, and how much room the photograph takes. */
-const staging: { img: Img; text: string; frame: string; sizes: string }[] = [
-  {
-    img: photos.highlandDusk,
-    text: "lg:col-span-5",
-    frame: "aspect-[3/2] lg:col-span-7",
-    sizes: "(min-width: 1024px) 52vw, 100vw",
-  },
-  {
-    img: photos.kilnFeeding,
-    text: "lg:col-span-6",
-    frame: "aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] lg:col-span-5 lg:col-start-8",
-    sizes: "(min-width: 1024px) 36vw, 100vw",
-  },
-  {
-    img: photos.boardsHands,
-    text: "lg:col-span-5",
-    frame: "aspect-[16/10] lg:col-span-7",
-    sizes: "(min-width: 1024px) 52vw, 100vw",
-  },
-];
+import { ChainIllustration } from "@/components/approach/ChainIllustration";
 
 /**
- * The three pathways as a standing culm: one stem down the left, a node
- * where each step begins. Steps read top to bottom, one hectare to one board.
- * The biochar kiln, drawn in pen, rides under the second step's words in
- * the ground its tall photograph leaves open (wide screens only; narrower, the
- * photograph follows the words directly).
+ * The three steps under one drawing of the value chain. As the reader goes
+ * from step 1 to step 3 its scenes draw and colour in: the plot restored
+ * with bamboo and trees, the biochar loop back to the soil, the board press.
  */
 export function Approach() {
   return (
-    <section aria-labelledby="approach" className="relative isolate overflow-hidden band">
+    <section aria-labelledby="approach" className="relative isolate overflow-x-clip band">
       <div className="wrap">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <Reveal id="approach" className="display t-h2 lg:col-span-7">
@@ -49,46 +22,12 @@ export function Approach() {
             </Btn>
           </div>
         </div>
-
-        <ol className="relative mt-(--lead)">
-          {/* The stem: it grows down through the steps as you read. */}
-          <Stem className="top-3 bottom-0 left-0" />
-          {approach.steps.map((step, i) => {
-            const s = staging[i];
-            return (
-              <li
-                key={step.n}
-                className={`relative grid gap-x-[clamp(1.5rem,4vw,4rem)] gap-y-8 pl-[clamp(2.25rem,5vw,4.5rem)] lg:grid-cols-12 lg:items-start ${
-                  i ? "mt-[clamp(4rem,8vw,8rem)]" : ""
-                }`}
-              >
-                <div className={`relative ${s.text} lg:sticky lg:top-[calc(var(--header-h)+2rem)]`}>
-                  <Rise>
-                  <p className="flex items-center gap-4 text-sky-deep">
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-[calc(clamp(3rem,5vw,4.75rem)/2)] right-[calc(100%+0.75rem)] flex w-[calc(clamp(2.25rem,5vw,4.5rem)-0.75rem)] -translate-y-1/2 items-center"
-                    >
-                      <span className="h-[1.5px] flex-1 bg-current" />
-                      <span className="node" />
-                    </span>
-                    <span className="display text-[clamp(3rem,5vw,4.75rem)] leading-none text-night">
-                      <span className="sr-only">Step </span>
-                      {step.n}
-                    </span>
-                  </p>
-                  <h3 className="t-h3 mt-6 text-[clamp(1.5rem,2.2vw,2rem)]">{step.title}</h3>
-                  <p className="prose-line mt-4 text-mute">{step.text}</p>
-                  </Rise>
-                </div>
-                <Uncover className={s.frame}>
-                  <Pic img={s.img} sizes={s.sizes} />
-                </Uncover>
-              </li>
-            );
-          })}
-        </ol>
       </div>
+      <ChainIllustration
+        title="One value chain"
+        desc="An illustrated highland landscape, read left to right. A degraded smallholder plot on the slope is restored with native highland bamboo and indigenous trees planted along the contours. Bamboo residue goes into a closed-loop biochar kiln, and the biochar goes back to the plot's soil. A low-carbon plant with solar panels on its roof presses bamboo into engineered boards, stacked outside."
+        steps={approach.steps.map((s) => ({ n: s.n, title: s.title, text: s.text }))}
+      />
     </section>
   );
 }
