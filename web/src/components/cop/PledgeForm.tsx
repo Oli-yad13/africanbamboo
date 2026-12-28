@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { cop } from "@/content/cop";
 import { ToConfirm } from "@/components/ui";
 import { Field, Sent, Submit, deliver, focusFirstError, isEmail, type Outcome, type Row } from "@/components/contact/form";
@@ -21,8 +21,27 @@ const p = cop.pledge;
 /** "Partner ([AMOUNT])": the amount is still to confirm, so it is said so, never filled in. */
 const levelText = (i: number) => `${p.levels[i].label} (${p.levels[i].amount ?? "amount to confirm"})`;
 
-/** The pledge: a level (a real radio group drawn as three tiles), who is pledging, and the send. */
-export function PledgeForm() {
+/**
+ * The pledge, after "Put your name on African climate action": as the
+ * organization is typed, its name is set into an engineered bamboo board
+ * for the pavilion, one laminate thicker for each level. Beside it, the
+ * level (a real radio group), who is pledging, and the send.
+ */
+function Board({ level, org }: { level: number; org: string }) {
+  return (
+    <figure className="pb-board-wrap" aria-hidden="true">
+      <div className="pb-board" data-level={level}>
+        <span className="pb-board-name" data-empty={org.trim() ? undefined : ""}>
+          {org.trim() || "Your organization"}
+        </span>
+        <span className="pb-board-level">{p.levels[level].label}</span>
+      </div>
+      <figcaption className="pb-board-cap">Bamboo Cloud Pavilion, COP32, Addis Ababa 2027</figcaption>
+    </figure>
+  );
+}
+
+export function PledgeForm({ intro }: { intro: ReactNode }) {
   const [level, setLevel] = useState(p.defaultLevel);
   const [values, setValues] = useState<Values>({ name: "", organization: "", email: "" });
   const [errors, setErrors] = useState<Errors>({});
@@ -56,35 +75,42 @@ export function PledgeForm() {
   };
 
   if (done) {
-    return <Sent outcome={done.outcome} what="pledge" rows={done.rows} onEdit={() => setDone(null)} />;
+    return (
+      <div className="pb">
+        <div className="pb-side">
+          {intro}
+          <Board level={level} org={values.organization} />
+        </div>
+        <div className="pb-main">
+          <Sent outcome={done.outcome} what="pledge" rows={done.rows} onEdit={() => setDone(null)} />
+        </div>
+      </div>
+    );
   }
 
   return (
+    <div className="pb">
+      <div className="pb-side">
+        {intro}
+        <Board level={level} org={values.organization} />
+      </div>
+      <div className="pb-main">
     <form ref={form} noValidate onSubmit={onSubmit} aria-label="Pledge to the Bamboo Cloud Pavilion" className="flex flex-col gap-8">
       <fieldset>
         <legend className="t-h3 mb-5">{p.levelsLegend}</legend>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="pb-levels">
           {p.levels.map((l, i) => (
-            <label key={l.label} className="relative cursor-pointer">
-              <input
-                type="radio"
-                name="level"
-                value={l.label}
-                checked={level === i}
-                onChange={() => setLevel(i)}
-                className="peer sr-only"
-              />
-              <span className="flex h-full min-h-[4.75rem] flex-row-reverse items-center justify-between gap-4 rounded-[var(--radius-card)] bg-paper p-5 text-night shadow-[0_0_0_1px_var(--rule)] transition-[background-color,box-shadow,color] duration-300 peer-checked:bg-night peer-checked:text-paper peer-checked:shadow-[0_0_0_1px_var(--night)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-sky-deep hover:shadow-[0_0_0_1px_var(--night)] sm:min-h-[10rem] sm:flex-col sm:items-stretch sm:gap-6">
-                <span className="flex items-center justify-between gap-3">
-                  {l.amount ?? <ToConfirm>amount to confirm</ToConfirm>}
-                  <span
-                    aria-hidden="true"
-                    className={`grid size-5 flex-none place-items-center rounded-full shadow-[inset_0_0_0_1.5px_currentColor] ${level === i ? "text-sky" : "text-mute"}`}
-                  >
-                    {level === i ? <span className="size-2.5 rounded-full bg-sky" /> : null}
-                  </span>
+            <label key={l.label} className="pb-level">
+              <input type="radio" name="level" value={l.label} checked={level === i} onChange={() => setLevel(i)} className="peer sr-only" />
+              <span className="pb-level-in">
+                <span className="pb-level-marks" aria-hidden="true">
+                  {Array.from({ length: i + 1 }, (_, k) => (
+                    <span key={k} />
+                  ))}
                 </span>
-                <span className="display text-[clamp(1.6rem,2.4vw,2.1rem)] leading-none tracking-[-0.03em]">{l.label}</span>
+                <span className="display pb-level-name">{l.label}</span>
+                <span className="pb-level-amount">{l.amount ?? <ToConfirm>amount to confirm</ToConfirm>}</span>
+                <span aria-hidden="true" className="pb-level-dot" />
               </span>
             </label>
           ))}
@@ -123,5 +149,7 @@ export function PledgeForm() {
         <Submit>{p.submit}</Submit>
       </div>
     </form>
+      </div>
+    </div>
   );
 }

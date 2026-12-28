@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import type { Img } from "@/content/media";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { pavilionStrokes } from "./pavilionArt";
 import { Kicker } from "@/components/ui";
 
 /** COP32 opens on 8 November 2027 in Addis Ababa (East Africa Time). */
@@ -38,12 +37,14 @@ function Countdown() {
 }
 
 /**
- * The COP32 hero: the headline parts around the pavilion as a small card,
- * and as the page scrolls the card opens to the whole screen, the two lines
- * of the headline drawing apart, until the intro and the countdown to the
- * opening settle over the photograph. On phones it stacks.
+ * The COP32 hero: "Help us build" taken literally. Between the two lines of
+ * the headline the pavilion is drawn in pen as the page scrolls: the ground,
+ * the bamboo columns rising, then the cloud of slats laid row on row. When
+ * it stands, the headline steps aside for the intro and the countdown to
+ * the opening. On phones it stacks and builds by itself.
  */
-export function CopHero({ kicker, title, intro, img }: { kicker: string; title: string; intro: string; img: Img }) {
+export function CopHero({ kicker, title, intro, alt }: { kicker: string; title: string; intro: string; alt: string }) {
+  const strokes = useMemo(() => pavilionStrokes(), []);
   const ref = useRef<HTMLElement>(null);
   const words = title.split(" ");
   const cut = Math.ceil(words.length / 2);
@@ -53,18 +54,30 @@ export function CopHero({ kicker, title, intro, img }: { kicker: string; title: 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const held = window.matchMedia("(min-width: 1024px) and (min-height: 560px)");
     let raf = 0;
+    let t0 = 0;
     const set = () => {
       raf = 0;
-      const r = el.getBoundingClientRect();
-      const run = Math.max(1, el.offsetHeight - window.innerHeight);
-      const p = Math.min(1, Math.max(0, -r.top / run));
-      el.style.setProperty("--p", p.toFixed(4));
+      if (held.matches) {
+        const r = el.getBoundingClientRect();
+        const run = Math.max(1, el.offsetHeight - window.innerHeight);
+        el.style.setProperty("--p", Math.min(1, Math.max(0, -r.top / run)).toFixed(4));
+      }
+    };
+    /* Phones: the pavilion builds by itself over a few seconds. */
+    const grow = (now: number) => {
+      if (held.matches) return;
+      if (!t0) t0 = now;
+      const k = Math.min(1, (now - t0) / 4200);
+      el.style.setProperty("--p", (0.7 * (1 - (1 - k) ** 2)).toFixed(4));
+      if (k < 1) requestAnimationFrame(grow);
     };
     const on = () => {
       if (!raf) raf = requestAnimationFrame(set);
     };
     set();
+    if (!held.matches) window.setTimeout(() => requestAnimationFrame(grow), 500);
     window.addEventListener("scroll", on, { passive: true });
     window.addEventListener("resize", on);
     return () => {
@@ -77,11 +90,19 @@ export function CopHero({ kicker, title, intro, img }: { kicker: string; title: 
   return (
     <section ref={ref} data-header-dark aria-labelledby="cop-title" className="ch on-night">
       <div className="ch-pin">
-        <div className="ch-photo">
-          <div className="ch-photo-in intro-settle">
-            <Image src={img.src} alt={img.alt} fill preload fetchPriority="high" sizes="100vw" className="object-cover object-[50%_45%]" />
-          </div>
-          <div className="ch-veil" aria-hidden="true" />
+        <div className="ch-art">
+          <div className="ch-glow" aria-hidden="true" />
+          <svg viewBox="0 0 1000 560" role="img" aria-label={alt}>
+            {strokes.map((k, i) => (
+              <path
+                key={i}
+                d={k.d}
+                pathLength={1}
+                data-tone={k.tone}
+                style={{ "--t": k.t, "--w": k.w } as CSSProperties}
+              />
+            ))}
+          </svg>
         </div>
         <div className="ch-top wrap">
           <Kicker className="intro-fade [--d:0.1s]">{kicker}</Kicker>

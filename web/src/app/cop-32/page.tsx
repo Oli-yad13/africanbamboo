@@ -8,7 +8,7 @@ import { CopHero } from "@/components/cop/CopHero";
 import { CopJourney } from "@/components/cop/CopJourney";
 import { CopSponsor } from "@/components/cop/CopSponsor";
 import { cop } from "@/content/cop";
-import { pavilion, photos } from "@/content/media";
+import { photos } from "@/content/media";
 import "@/components/cop/cop.css";
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ export default function CopPage() {
   const [grown, ...stage] = pav.text.split(". ");
   return (
     <>
-      <CopHero kicker={hero.kicker} title={hero.title} intro={hero.intro} img={pavilion.hero} />
+      <CopHero kicker={hero.kicker} title={hero.title} intro={hero.intro} alt="A pen drawing of the Bamboo Cloud Pavilion: bamboo columns holding up a cloud of stacked slats, with people beneath" />
 
       {/* From the hillside to the stage: three stops that climb, drawn through with one line. */}
       <section aria-labelledby="pavilion" className="wrap band">
@@ -81,29 +81,27 @@ export default function CopPage() {
           <ScrollText id="why-sponsor" mode="read" className="display t-h2 mt-6 max-w-[16ch]">
             {sponsor.title}
           </ScrollText>
-          <CopSponsor reasons={sponsor.reasons} photo={photos.highlandDusk} />
+          <CopSponsor reasons={sponsor.reasons} photos={[photos.culmCut, photos.seedlingSacks, photos.highlandDusk]} />
         </div>
       </section>
 
-      {/* Make a pledge: the case on the left, with the pavilion drawn in pen
-          under it on wide screens, and the form on the right. */}
-      <section aria-labelledby="pledge" className="bg-mist">
-        <div className="wrap band grid gap-[clamp(2.5rem,5vw,4rem)] lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
-              <Kicker>{pledge.kicker}</Kicker>
-              <Reveal id="pledge" className="display t-h2 mt-6">
-                {pledge.title}
-              </Reveal>
-              <p className="prose-line mt-6 max-w-[44ch] text-mute">{pledge.text}</p>
-              <p className="mt-4">
-                <ToConfirm>{pledge.amountsNote}</ToConfirm>
-              </p>
-            </div>
-          </div>
-          <div className="lg:col-span-7">
-            <PledgeForm />
-          </div>
+      {/* Make a pledge: your organization's name set into a bamboo board as you type, beside the form. */}
+      <section aria-labelledby="pledge" className="pb-band">
+        <div className="wrap band">
+          <PledgeForm
+            intro={
+              <>
+                <Kicker>{pledge.kicker}</Kicker>
+                <Reveal id="pledge" className="display t-h2 mt-6">
+                  {pledge.title}
+                </Reveal>
+                <p className="prose-line mt-6 max-w-[44ch] text-mute">{pledge.text}</p>
+                <p className="mt-4">
+                  <ToConfirm>{pledge.amountsNote}</ToConfirm>
+                </p>
+              </>
+            }
+          />
         </div>
       </section>
 
