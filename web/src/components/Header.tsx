@@ -83,12 +83,13 @@ export function Header() {
   }, [menu]);
 
   const light = overDark && !menu;
-  /* Swiss grid: the links sit in ruled cells of one square-cornered strip,
-     the Contact cell closing it on the right. Hairlines and a flat ground,
-     no rounding, no shadow. */
-  const rule = light ? "border-white/35 divide-white/35" : "border-night/20 divide-night/20";
-  const ground = light ? "bg-night/25" : "bg-paper/90";
-  const cell = "flex h-11 items-center px-4 text-[0.875rem] font-medium tracking-[-0.005em] transition-colors";
+  /* The links ride in one frosted capsule on the right, beside the Contact
+     button; only the capsule takes a surface. The solutions panel under it
+     stays a ruled text grid. */
+  const pill = light
+    ? "bg-white/12 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)]"
+    : `bg-[#f1f1f1]/85 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.05)]${scrolled ? " shadow-[0_10px_30px_-18px_rgb(0_0_0/0.35)]" : ""}`;
+  const cell = "flex min-h-10 items-center rounded-full px-3.5 text-[0.9rem] font-medium transition-colors";
   const wrapped = (href: string) => href === "/cop-32";
   const active = (item: NavItem) =>
     item.href === "/" ? pathname === "/" : pathname.startsWith(item.href.split("/").slice(0, 2).join("/"));
@@ -113,13 +114,12 @@ export function Header() {
             />
           </Link>
 
-          <div className="flex items-center gap-2 lg:gap-0">
-          <nav aria-label="Main" className={`relative hidden items-stretch divide-x border backdrop-blur-xl transition-colors duration-300 lg:flex ${rule} ${ground}`}>
+          <div className="flex items-center gap-2">
+          <nav aria-label="Main" className={`relative hidden items-center gap-0.5 rounded-full p-1 backdrop-blur-xl transition-colors duration-300 lg:flex ${pill}`}>
             {nav.map((item) =>
               item.children ? (
                 <div
                   key={item.label}
-                  className="flex"
                   onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(item.label)}
                   onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(null)}
                 >
@@ -128,11 +128,11 @@ export function Header() {
                     aria-expanded={open === item.label}
                     aria-controls={`menu-${item.label}`}
                     onClick={() => setOpen(open === item.label ? null : item.label)}
-                    className={`${cell} gap-2 ${open === item.label ? (light ? "bg-paper text-night" : "bg-night text-paper") : active(item) ? "" : "opacity-80 hover:opacity-100"}`}
+                    className={`${cell} gap-1.5 ${open === item.label || active(item) ? "" : "opacity-80 hover:opacity-100"}`}
                   >
                     {item.label}
-                    <svg viewBox="0 0 12 12" aria-hidden="true" className={`size-3 transition-transform duration-300 ${open === item.label ? "rotate-45" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.5">
-                      <path d="M6 2v8M2 6h8" />
+                    <svg viewBox="0 0 12 12" aria-hidden="true" className={`size-3 transition-transform duration-300 ${open === item.label ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.5">
+                      <path d="m3 4.5 3 3 3-3" />
                     </svg>
                   </button>
                   {/* Under the strip's right edge: a ruled grid, one cell per solution. */}
@@ -172,8 +172,8 @@ export function Header() {
                   aria-current={active(item) ? "page" : undefined}
                   className={
                     wrapped(item.href)
-                      ? `nav-wrapped ${cell} font-semibold`
-                      : `${cell} ${active(item) ? "shadow-[inset_0_-2px_0_currentColor]" : "opacity-80 hover:opacity-100"}`
+                      ? `nav-wrapped ${cell} ml-1 px-4 font-semibold`
+                      : `${cell} ${active(item) ? "" : "opacity-80 hover:opacity-100"}`
                   }
                 >
                   {item.label}
@@ -182,14 +182,13 @@ export function Header() {
             )}
           </nav>
 
-            <Link
-              href="/contact-us"
-              className={`group hidden h-11 items-center gap-3 border px-4 text-[0.875rem] font-medium transition-colors sm:flex lg:border-l-0 ${light ? "border-paper bg-paper text-night hover:bg-transparent hover:text-paper" : "border-night bg-night text-paper hover:bg-transparent hover:text-night"}`}
-            >
+            <Link href="/contact-us" className={`btn ${light ? "btn-sky" : "btn-primary"} hidden min-h-11 pr-1.5 sm:inline-flex`}>
               Contact us
-              <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3.5 transition-transform duration-300 group-hover:-rotate-45" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square">
-                <path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" />
-              </svg>
+              <span className="btn-arrow size-8">
+                <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 8h9.5M8.5 3.8 12.7 8l-4.2 4.2" />
+                </svg>
+              </span>
             </Link>
             <button
               type="button"
@@ -217,7 +216,7 @@ export function Header() {
             {nav.map((item) => (
               <li key={item.label} className="border-b border-night-line py-4">
                 <Link href={item.href} className="display block text-[2rem] leading-tight">
-                  {wrapped(item.href) ? <span className="nav-wrapped inline-block px-3 py-0.5">{item.label}</span> : item.label}
+                  {wrapped(item.href) ? <span className="nav-wrapped inline-block rounded-full px-4 py-0.5">{item.label}</span> : item.label}
                 </Link>
                 {item.children ? (
                   <ul className="mt-3 flex flex-col gap-1">
