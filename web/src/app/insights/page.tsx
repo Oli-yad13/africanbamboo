@@ -8,6 +8,8 @@ import { ScrollText } from "@/components/fx/ScrollText";
 import { PressList } from "@/components/insights/PressList";
 import { Circled } from "@/components/insights/Circled";
 import { HubWork } from "@/components/insights/HubWork";
+import { HubFan } from "@/components/insights/HubFan";
+import { HubRings } from "@/components/insights/HubRings";
 import "@/components/insights/insights.css";
 
 export const metadata: Metadata = {
@@ -40,39 +42,47 @@ export default function InsightsPage() {
 
   return (
     <>
-      <section aria-labelledby="hub-title" className="mist-still">
+      <section aria-labelledby="hub-title" className="mist-still ib-hero">
         <div className="wrap ib-open">
-          <Kicker className="intro-fade [--d:0.1s]">{hub.kicker}</Kicker>
-          <Reveal as="h1" id="hub-title" immediate className="display t-page ib-h1">
-            {hub.title}
-          </Reveal>
-          <p className="t-lede intro-fade ib-lede [--d:0.9s]">{hub.intro}</p>
+          <div className="ib-open-words">
+            <Kicker className="intro-fade [--d:0.1s]">{hub.kicker}</Kicker>
+            <Reveal as="h1" id="hub-title" immediate className="display t-page ib-h1">
+              {hub.title}
+            </Reveal>
+            <p className="t-lede intro-fade ib-lede [--d:0.9s]">{hub.intro}</p>
+            <dl className="ib-stats intro-fade [--d:1.2s]">
+              <div>
+                <dt>Entries</dt>
+                <dd>{items.length}</dd>
+              </div>
+              <div>
+                <dt>Strands in the series</dt>
+                <dd>{pillar.strands.length}</dd>
+              </div>
+              <div>
+                <dt>Press features</dt>
+                <dd>{press.items.length}</dd>
+              </div>
+            </dl>
+          </div>
+          <HubFan cards={entries.slice(0, 3)} />
         </div>
       </section>
 
       <section aria-labelledby="pillar-title" className="band">
-        <div className="wrap">
-          <div className="ib-pillar-head">
+        <div className="wrap ib-pillar">
+          <div className="ib-pillar-words">
             <Kicker>{pillar.kicker}</Kicker>
             <ScrollText id="pillar-title" className="display t-h2 ib-pillar-title">
               {pillar.title}
             </ScrollText>
             <p className="t-lede ib-pillar-text">{pillar.text}</p>
+            <p className="ib-action">
+              <Circled>{pillar.action}</Circled>
+              {pillar.firstStories ?? <ToConfirm />}
+            </p>
           </div>
-          <ol className="ib-strands">
-            {pillar.strands.map((s, i) => (
-              <li key={s} style={{ ["--i" as string]: i }}>
-                <span className="ib-strand-n" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="ib-strand-t">{s}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="ib-action">
-            <Circled>{pillar.action}</Circled>
-            {pillar.firstStories ?? <ToConfirm />}
-          </p>
+          <HubRings strands={pillar.strands} />
         </div>
       </section>
 

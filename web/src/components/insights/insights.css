@@ -1,86 +1,240 @@
 /* Insights: the knowledge hub (app/insights/page.tsx). Open, white, airy. */
 
+.ib-hero {
+  overflow: hidden;
+}
 .ib-open {
-  padding-top: calc(var(--header-h) + clamp(4rem, 10vw, 9rem));
-  padding-bottom: clamp(5rem, 10vw, 9rem);
-  display: flex;
-  flex-direction: column;
+  padding-top: calc(var(--header-h) + clamp(3rem, 8vw, 7rem));
+  padding-bottom: clamp(4rem, 9vw, 8rem);
+  display: grid;
+  gap: clamp(3.5rem, 7vw, 5rem);
   align-items: center;
-  text-align: center;
 }
 .ib-h1 {
-  margin-top: 1.75rem;
-  max-width: 18ch;
+  margin-top: 1.5rem;
+  max-width: 16ch;
 }
 .ib-lede {
-  margin-top: 2rem;
-  max-width: 44ch;
+  margin-top: 1.75rem;
+  max-width: 42ch;
+  color: var(--mute);
+}
+.ib-stats {
+  margin-top: clamp(2.25rem, 4vw, 3rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+}
+.ib-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.35rem;
+}
+.ib-stats dd {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 1.4rem + 2.4vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.ib-stats dt {
+  font-size: 0.875rem;
   color: var(--mute);
 }
 
-/* The story pillar. */
-.ib-pillar-head {
-  display: flex;
-  flex-direction: column;
+/* The fan of field notes. */
+.ib-fan {
+  --open: 0;
+  position: relative;
+  height: clamp(20rem, 44vw, 36rem);
+}
+.ib-fan-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(9.5rem, 20vw, 18.5rem);
+  padding: 0.6rem 0.6rem 1rem;
+  border-radius: 1.1rem;
+  background: var(--paper);
+  box-shadow: 0 30px 60px -36px rgb(10 26 62 / 0.45), 0 2px 6px rgb(10 26 62 / 0.06);
+  translate: calc(-50% + var(--k) * (74% + var(--open) * 18%)) calc(-50% + (var(--k) * var(--k)) * 7% - var(--open) * 4%);
+  rotate: calc(var(--k) * (8deg + var(--open) * 4deg));
+  z-index: calc(2 - var(--k) * var(--k));
+  animation: ib-deal 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(0.5s + (var(--k) + 1) * 0.12s);
+  transition:
+    translate 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    rotate 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s var(--ease-out);
+}
+.ib-fan-card:hover {
+  z-index: 5;
+  rotate: calc(var(--k) * 2deg);
+  translate: calc(-50% + var(--k) * (74% + var(--open) * 18%)) calc(-58% - var(--open) * 4%);
+  box-shadow: 0 40px 70px -34px rgb(10 26 62 / 0.55), 0 2px 6px rgb(10 26 62 / 0.06);
+}
+@keyframes ib-deal {
+  from {
+    opacity: 0;
+    translate: -50% -30%;
+    rotate: 0deg;
+  }
+}
+.ib-fan-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 0.7rem;
+}
+.ib-fan-photo img {
+  object-fit: cover;
+}
+.ib-fan-kind {
+  margin-top: 0.85rem;
+  padding-inline: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--sky-deep);
+}
+.ib-fan-title {
+  margin-top: 0.3rem;
+  padding-inline: 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 0.85rem + 0.35vw, 1.15rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+/* The story pillar: words beside the rings. */
+.ib-pillar {
+  display: grid;
+  gap: clamp(3rem, 6vw, 4.5rem);
   align-items: center;
-  text-align: center;
 }
 .ib-pillar-title {
   margin-top: 1.5rem;
-  max-width: 18ch;
+  max-width: 14ch;
 }
 .ib-pillar-text {
   margin-top: 1.75rem;
-  max-width: 52ch;
+  max-width: 44ch;
   color: var(--mute);
 }
-.ib-strands {
-  margin: clamp(3rem, 6vw, 5rem) auto 0;
-  max-width: 72rem;
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: clamp(0.75rem, 1.5vw, 1.25rem);
-}
-.ib-strands li {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: clamp(9rem, 14vw, 12rem);
-  padding: clamp(1.25rem, 2vw, 1.75rem);
-  border-radius: 1.25rem;
-  background: var(--paper);
-  box-shadow: inset 0 0 0 1px var(--rule);
-  transition:
-    box-shadow 0.4s var(--ease-out),
-    translate 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.ib-strands li:hover {
-  translate: 0 -3px;
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--sky-deep) 40%, transparent),
-    0 22px 40px -30px rgb(10 26 62 / 0.4);
-}
-.ib-strand-n {
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--sky-deep);
-}
-.ib-strand-t {
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.5rem);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
 .ib-action {
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
   gap: 1rem;
   font-weight: 600;
+}
+.ib-rings {
+  display: grid;
+  gap: 2rem;
+  justify-items: center;
+}
+.ib-rings-art {
+  width: min(100%, 36rem);
+  height: auto;
+  overflow: visible;
+}
+.ib-ring {
+  fill: none;
+  stroke: var(--sky-deep);
+  stroke-opacity: var(--o);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition:
+    stroke-width 0.35s var(--ease-out),
+    stroke-opacity 0.35s var(--ease-out);
+}
+.ib-ring[data-hot] {
+  stroke-width: 3;
+  stroke-opacity: 1;
+}
+.ib-rings-core {
+  transform-origin: 220px 220px;
+}
+.ib-ring-dot circle {
+  fill: var(--sky-deep);
+}
+.ib-rings-c {
+  font-family: var(--font-display);
+  font-size: 13px;
+  fill: var(--night);
+}
+.ib-rings[data-rings="armed"] .ib-ring {
+  stroke-dashoffset: 1;
+}
+.ib-rings[data-rings="armed"] .ib-ring-dot,
+.ib-rings[data-rings="armed"] .ib-rings-c {
+  opacity: 0;
+}
+.ib-rings[data-rings="armed"] .ib-rings-core {
+  scale: 0.4;
+  opacity: 0;
+}
+.ib-rings[data-rings="in"] .ib-ring {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.4s var(--ease-io) calc(0.2s + var(--i) * 0.22s);
+}
+.ib-rings[data-rings="in"] .ib-rings-core {
+  transition:
+    scale 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.8s var(--ease-out);
+}
+.ib-rings[data-rings="in"] .ib-ring-dot,
+.ib-rings[data-rings="in"] .ib-rings-c {
+  transition: opacity 0.6s var(--ease-out) calc(1.2s + var(--i, 0) * 0.22s);
+}
+.ib-rings-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: min(100%, 30rem);
+  border-top: 1px solid var(--rule);
+}
+.ib-rings-list li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);
+  cursor: default;
+  transition: color 0.3s var(--ease-out), translate 0.4s var(--ease-out);
+}
+.ib-rings-list li[data-hot] {
+  color: var(--sky-deep);
+  translate: 0.3rem 0;
+}
+.ib-rings-n {
+  font-family: var(--font-text);
+  font-size: 0.8125rem;
+  color: var(--sky-deep);
+  font-variant-numeric: tabular-nums;
+}
+.ib-rings-where {
+  font-family: var(--font-text);
+  font-size: 0.8125rem;
+  color: var(--mute);
+}
+
+@media (min-width: 1024px) {
+  .ib-open {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  }
+  .ib-pillar {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+  .ib-rings {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+  }
 }
 
 /* A pen loop round a link. */
@@ -297,4 +451,14 @@
   .ib-entry {
     min-height: 15rem;
   }
+}
+
+.ib-pillar-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.ib-pillar-head .ib-pillar-title {
+  max-width: 18ch;
 }
