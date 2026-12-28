@@ -261,18 +261,20 @@ img {
     position: absolute;
     inset: 0;
     z-index: -1;
-    padding: 1.5px;
+    padding: 2px;
     border-radius: inherit;
     background: conic-gradient(
       from var(--wrap-a),
       var(--sky-deep) 0%,
-      var(--sky) 18%,
-      #d8effb 26%,
+      var(--sky) 16%,
+      #ffffff 25%,
       var(--sky) 34%,
-      color-mix(in srgb, var(--sky-deep) 35%, transparent) 55%,
-      color-mix(in srgb, var(--sky-deep) 35%, transparent) 80%,
+      #3d8fe0 52%,
+      var(--sky) 70%,
+      #3d8fe0 86%,
       var(--sky-deep) 100%
     );
+    filter: drop-shadow(0 0 3px color-mix(in srgb, var(--sky) 70%, transparent));
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
       linear-gradient(#000 0 0);
