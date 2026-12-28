@@ -43,10 +43,6 @@ export const photos = {
   sidamaFarmers: drive("sidama-farmers", 2400, 1600, "Women and men from Sidama farming cooperatives at a community session"),
   /* From the client's Drive, for the solution pages. */
   seedlingBags: drive("seedling-bags", 2400, 1600, "A man in a striped hooded top filling black seedling bags with red soil", "60% 45%"),
-  producerMeeting: drive("producer-meeting", 2172, 1468, "A man talks with hands raised to a group of farmers in blue African Bamboo caps at an outdoor meeting in the hills", "0% 50%"),
-  nurseryRows: drive("nursery-rows", 2400, 1600, "Rows of filled black seedling bags with young seedlings in red soil, a wooden stake in front"),
-  plantationGroup: drive("plantation-group", 1600, 2400, "Farmers in white African Bamboo caps standing on a hillside below a young bamboo plantation", "50% 72%"),
-  valleyPlots: drive("valley-plots", 2400, 1600, "A highland valley of farms and forest under a band of cloud, bamboo in the foreground"),
   highlandForest: drive("highland-forest", 2400, 1600, "A forested highland hillside above green pasture and a woven fence"),
   culmNode: drive("culm-node", 1600, 2400, "Close-up of a green bamboo culm at a node, with a vine climbing it"),
   biocharCloseup: drive("biochar-closeup", 1800, 2400, "Close-up of black pieces of bamboo biochar"),
@@ -56,7 +52,14 @@ export const photos = {
   biocharWorkshop: drive("biochar-workshop-banner", 2400, 1600, "Presenters at a workshop under a banner on biochar and biofertilizer for soils in the Sidama region"),
   workshopForms: drive("biochar-workshop-forms", 2400, 1600, "Men at a workshop table working through papers together"),
   culmsTruck: drive("culms-truck", 2400, 1800, "Long bamboo culms loaded onto a truck on a forest road, men standing on the load"),
-  factoryFeeding: drive("factory-feeding", 1186, 509, "Two workers in tan coats feeding bamboo strips into a machine, bundled strips on shelves behind them"),
+  /* Delivery mechanisms (Solution 1), from the client's Drive. */
+  fpicVote: drive("fpic-vote", 2000, 1140, "Women and men seated on plastic chairs outside a community hall raise their hands to vote at a consent meeting", "30% 50%"),
+  seedlingSacks: drive("seedling-sacks", 1418, 2000, "A woman in a blue polka-dot headscarf bends over young bamboo seedlings, packing them into sacks for planting", "50% 30%"),
+  coopTraining: drive("coop-training", 2000, 1160, "Cooperative members on yellow chairs take notes at a training, flip-chart pages taped to the wall behind them", "55% 50%"),
+  geotaggingPhones: drive("geotagging-phones", 2000, 1333, "A group of field staff in a green plot each working on a phone to map and record farm plots", "45% 45%"),
+  /* Bio-composite hero (Solution 3), from the client's Drive. */
+  claddingSwatches: drive("cladding-swatches", 1593, 2000, "Two brushed bamboo-fibre cladding panels in different stains, laid on a dark table"),
+  boardEnds: drive("board-ends", 1560, 2000, "Two stacked bamboo composite boards seen end-on, showing the pressed fibre core under a grooved surface"),
 } satisfies Record<string, Img>;
 
 export const people = {

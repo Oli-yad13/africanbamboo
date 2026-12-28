@@ -26,12 +26,12 @@ export const gallery: Record<1 | 2 | 3, SolutionGallery> = {
     hero: [photos.culmNode, photos.seedlingBags, photos.farmerCap],
     challenge: photos.highlandForest,
     stack: [
-      { img: photos.producerMeeting, from: 0 },
-      { img: photos.nurseryRows, from: 1 },
-      { img: photos.plantationGroup, from: 2 },
-      /* DMRV's view of the farms also stands for market linkage: the Drive
-         has no photo of buyers or finance worth showing. */
-      { img: photos.valleyPlots, from: 3 },
+      { img: photos.fpicVote, from: 0 },
+      { img: photos.seedlingSacks, from: 1 },
+      { img: photos.coopTraining, from: 2 },
+      /* The mapping photo also stands for market linkage and finance: the
+         Drive has no sharp photo of buyers, contracts or finance. */
+      { img: photos.geotaggingPhones, from: 3 },
     ],
     card: photos.womanShawl,
   },
@@ -48,7 +48,7 @@ export const gallery: Record<1 | 2 | 3, SolutionGallery> = {
     card: photos.kilnCircle,
   },
   3: {
-    hero: [photos.boardWindow, photos.decking, { ...photos.factoryFeeding, pos: "34% 50%" }],
+    hero: [photos.claddingSwatches, photos.decking, photos.boardEnds],
     challenge: photos.splitting,
     stack: [
       { img: photos.boardsTable, from: 0 },
