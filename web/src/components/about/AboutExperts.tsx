@@ -57,7 +57,7 @@ export function AboutExperts() {
   // Cards rise in when the grid first arrives, and again after each filter.
   useEffect(() => {
     const el = grid.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
     if (run > 0) {
       el.dataset.tm = "in";
       return;

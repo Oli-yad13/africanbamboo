@@ -33,8 +33,3 @@
     opacity: 0.9;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .partner-logo {
-    transition: none;
-  }
-}

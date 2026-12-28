@@ -163,11 +163,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .about-tm-card,
-  .about-tm-bio p,
-  .about-tm-mono {
-    animation: none !important;
-    transition: none;
-  }
-}

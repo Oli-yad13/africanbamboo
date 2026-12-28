@@ -207,20 +207,3 @@
   cursor: default;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sol-open,
-  .sol-open img {
-    animation: none;
-  }
-  .sol-frame,
-  .sol-frame img,
-  .sol-step::before,
-  .sol-step-num,
-  [data-live] > .sol-step .sol-step-title {
-    transition: none;
-  }
-  .sol-frame img,
-  .sol-frame[data-state] img {
-    scale: none;
-  }
-}

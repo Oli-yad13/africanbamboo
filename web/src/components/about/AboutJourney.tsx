@@ -3,117 +3,218 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { journey } from "@/content/about";
 import { Kicker, Pic, ToConfirm } from "@/components/ui";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { ScrollTrigger } from "@/lib/gsap";
+import "./about-journey.css";
 
-/* The held viewer runs on wide screens with motion; elsewhere each name
-   carries its own small photograph. (The CSS uses the same query.) */
-const LIVE = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
+/* The stage runs on wide screens; phones get a column of cards. */
+const STAGE = "(min-width: 1024px) and (min-height: 560px)";
+
+type Layout = "right" | "left" | "full";
+type Wipe = "slats" | "blinds" | "iris" | "curtain" | "diagonal" | "slide";
+
+/** Each person's own layout and own way of arriving, after DtMF's stage. */
+const STAGING: { layout: Layout; wipe: Wipe }[] = [
+  { layout: "right", wipe: "slats" },
+  { layout: "full", wipe: "iris" },
+  { layout: "left", wipe: "blinds" },
+  { layout: "right", wipe: "diagonal" },
+  { layout: "full", wipe: "curtain" },
+  { layout: "left", wipe: "slats" },
+  { layout: "right", wipe: "slide" },
+];
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+/** The reveal of one layer, driven by --p (0 hidden, 1 fully shown). */
+function wipeStyle(wipe: Wipe): CSSProperties {
+  const mask = (image: string, size: string): CSSProperties => ({
+    maskImage: image,
+    WebkitMaskImage: image,
+    maskSize: size,
+    WebkitMaskSize: size,
+  });
+  switch (wipe) {
+    case "slats":
+      return mask("linear-gradient(90deg, #000 calc(var(--p) * 100%), transparent 0)", "calc(100% / 14) 100%");
+    case "blinds":
+      return mask("linear-gradient(180deg, #000 calc(var(--p) * 100%), transparent 0)", "100% calc(100% / 9)");
+    case "iris":
+      return { clipPath: "circle(calc(var(--p) * 90%) at 60% 50%)" };
+    case "curtain":
+      return { clipPath: "inset(0 calc((1 - var(--p)) * 50%))" };
+    case "diagonal":
+      return { clipPath: "polygon(0 0, calc(var(--p) * 200%) 0, calc(var(--p) * 200% - 100%) 100%, 0 100%)" };
+    case "slide":
+      return { transform: "translate3d(calc((1 - var(--p)) * 100%), 0, 0)" };
+  }
+}
+
+type Person = (typeof journey.people)[number];
+
+function Name({ p }: { p: Person }) {
+  return (
+    <>
+      {p.name}
+      {"surnameToConfirm" in p && p.surnameToConfirm ? (
+        <>
+          {" "}
+          <ToConfirm />
+        </>
+      ) : null}
+    </>
+  );
+}
+
+function Words({ p, i, n }: { p: Person; i: number; n: number }) {
+  return (
+    <div className="about-js-words">
+      <p className="about-js-count">
+        <span>{pad(i + 1)}</span> / {pad(n)}
+      </p>
+      <h3 className="about-js-name display">
+        <Name p={p} />
+      </h3>
+      <p className="about-js-note">{p.note ?? <ToConfirm />}</p>
+    </div>
+  );
+}
+
 /**
- * The team that shaped African Bamboo, as an index. The names lead, set as
- * type down a ruled list. Live, one modest photograph is held beside the
- * list: it belongs to the name passing the middle of the window, or the one
- * under the pointer, and each new face wipes down over the last. The scroll
- * alone walks it through everyone, so nothing depends on hovering. On
- * phones and with reduced motion each name keeps its own small photo.
+ * The team that shaped African Bamboo, on a pinned stage. The screen holds
+ * while the scroll moves from one person to the next; each arrives over the
+ * last with its own wipe (slats, an iris, blinds…) and its own layout, the
+ * photo eased in from a slight zoom. On phones, a column of cards, each
+ * photo opening as it comes up.
  */
 export function AboutJourney() {
-  const ref = useRef<HTMLElement>(null);
-  const [on, setOn] = useState(0);
+  const stage = useRef<HTMLDivElement>(null);
+  const cards = useRef<HTMLOListElement>(null);
+  const [active, setActive] = useState(0);
   const people = journey.people;
+  const count = people.length;
 
   useEffect(() => {
-    const el = ref.current;
+    const el = stage.current;
     if (!el) return;
-    const mm = gsap.matchMedia();
-    mm.add(LIVE, () => {
-      const list = el.querySelector<HTMLElement>(".about-jr-list");
-      const rows = gsap.utils.toArray<HTMLElement>(".about-jr-row", el);
-      if (!list) return;
-      // The face belongs to the last row whose top has passed the line a
-      // little below the middle of the window. Worked out from positions on
-      // every update, so a jump straight past some rows still lands right.
-      const pick = () => {
-        const line = window.innerHeight * 0.58;
-        let k = 0;
-        rows.forEach((r, i) => {
-          if (r.getBoundingClientRect().top < line) k = i;
-        });
-        setOn(k);
-      };
-      const st = ScrollTrigger.create({
-        trigger: list,
-        start: "top bottom",
-        end: "bottom top",
-        onUpdate: pick,
-        onRefresh: pick,
+    const mq = window.matchMedia(STAGE);
+    let trigger: ScrollTrigger | null = null;
+    const layers = Array.from(el.querySelectorAll<HTMLElement>("[data-layer]"));
+    let current = -1;
+    const apply = (progress: number) => {
+      const pos = progress * (count - 1);
+      layers.forEach((layer, i) => {
+        // Each person holds for the first third of their turn, then the
+        // next one arrives over the rest.
+        const raw = i === 0 ? 1 : (pos - (i - 1) - 0.3) / 0.7;
+        const p = Math.max(0, Math.min(1, raw));
+        layer.style.setProperty("--p", String(p * p * (3 - 2 * p)));
       });
-      return () => st.kill();
-    });
-    return () => mm.revert();
+      const next = Math.min(count - 1, Math.max(0, Math.floor(pos + 0.35)));
+      if (next !== current) {
+        current = next;
+        setActive(next);
+      }
+    };
+    const setup = () => {
+      trigger?.kill();
+      trigger = null;
+      if (!mq.matches) return;
+      apply(0);
+      trigger = ScrollTrigger.create({
+        trigger: el,
+        start: "top top",
+        end: "bottom bottom",
+        onUpdate: (self) => apply(self.progress),
+        onRefresh: (self) => apply(self.progress),
+      });
+    };
+    setup();
+    mq.addEventListener("change", setup);
+    return () => {
+      mq.removeEventListener("change", setup);
+      trigger?.kill();
+    };
+  }, [count]);
+
+  // Phones: each card's photo opens as it arrives.
+  useEffect(() => {
+    const list = cards.current;
+    if (!list) return;
+    const items = Array.from(list.querySelectorAll<HTMLElement>("[data-card]"));
+    items.forEach((c) => (c.dataset.card = "armed"));
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            (e.target as HTMLElement).dataset.card = "in";
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px -15% 0px" },
+    );
+    items.forEach((c) => io.observe(c));
+    return () => io.disconnect();
   }, []);
 
   return (
-    <section ref={ref} id="team" aria-labelledby="team-title" data-header-dark className="about-jr on-night">
-      <div className="wrap about-jr-wrap">
-        <header className="about-jr-head">
-          <Kicker>{journey.kicker}</Kicker>
-          <h2 id="team-title" className="about-jr-title display">
-            {journey.title}
-          </h2>
-        </header>
+    <section id="team" aria-labelledby="team-title" data-header-dark className="about-js on-night">
+      <header className="wrap about-js-head">
+        <Kicker>{journey.kicker}</Kicker>
+        <h2 id="team-title" className="about-js-title display">
+          {journey.title}
+        </h2>
+      </header>
 
-        <div className="about-jr-body">
-          <div className="about-jr-viewer">
-            <div className="about-jr-frames photo">
-              {people.map((p, i) => (
-                <div key={p.name} className="about-jr-frame" data-on={i === on ? "" : undefined}>
-                  <Pic img={p.photo} sizes="(min-width: 1472px) 34rem, 38vw" />
-                </div>
-              ))}
-            </div>
-            <p className="about-jr-at" aria-hidden="true">
-              <span>{pad(on + 1)}</span>
-              <span className="about-jr-at-of">/ {pad(people.length)}</span>
-            </p>
-          </div>
-
-          <ol className="about-jr-list" aria-label="People who have been part of the journey">
-            {people.map((p, i) => (
-              <li
+      {/* Wide screens: the stage. */}
+      <div ref={stage} className="about-js-stage" style={{ height: `${count * 85}svh` }}>
+        <div className="about-js-pin">
+          {people.map((p, i) => {
+            const s = STAGING[i % STAGING.length];
+            return (
+              <article
                 key={p.name}
-                className="about-jr-row"
-                data-on={i === on ? "" : undefined}
-                onPointerEnter={(e) => {
-                  if (e.pointerType === "mouse" && window.matchMedia(LIVE).matches) setOn(i);
-                }}
-                style={{ "--i": i } as CSSProperties}
+                data-layer
+                data-layout={s.layout}
+                aria-hidden={active !== i}
+                inert={active !== i}
+                className="about-js-layer"
+                style={{ zIndex: i, "--p": i === 0 ? 1 : 0, ...(i === 0 ? {} : wipeStyle(s.wipe)) } as CSSProperties}
               >
-                <span className="about-jr-n" aria-hidden="true">
-                  {pad(i + 1)}
-                </span>
-                <span className="about-jr-thumb photo">
-                  <Pic img={p.photo} sizes="7rem" />
-                </span>
-                <span className="about-jr-who">
-                  <span className="about-jr-name display">
-                    {p.name}
-                    {p.surnameToConfirm ? (
-                      <>
-                        {" "}
-                        <ToConfirm />
-                      </>
-                    ) : null}
-                  </span>
-                  <span className="about-jr-note">{p.note ?? <ToConfirm />}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
+                <div className="about-js-photo">
+                  <Pic img={p.photo} sizes={s.layout === "full" ? "100vw" : "(min-width: 1472px) 52rem, 55vw"} />
+                </div>
+                <div className="wrap about-js-frame">
+                  <Words p={p} i={i} n={count} />
+                </div>
+              </article>
+            );
+          })}
+
+          <div className="about-js-foot wrap" aria-hidden="true">
+            <span className="about-js-foot-n">
+              {pad(active + 1)} / {pad(count)}
+            </span>
+            <span className="about-js-dots">
+              {people.map((p, i) => (
+                <span key={p.name} data-on={i <= active ? "" : undefined} />
+              ))}
+            </span>
+          </div>
         </div>
       </div>
+
+      {/* Phones: a column of cards. */}
+      <ol ref={cards} className="wrap about-js-cards" aria-label="People who have been part of the journey">
+        {people.map((p, i) => (
+          <li key={p.name} data-card className="about-js-card">
+            <div className="about-js-card-photo">
+              <Pic img={p.photo} sizes="100vw" />
+            </div>
+            <Words p={p} i={i} n={count} />
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

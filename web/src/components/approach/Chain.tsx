@@ -11,7 +11,7 @@ export type Pathway = { n: number; title: string; problem: Side; solution: Side 
 
 /* The chain runs on a wide, tall screen with motion; everywhere else the
    pathways stand one after another, each problem above its solution. */
-const LIVE = "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
+const LIVE = "(min-width: 1024px) and (min-height: 700px)";
 const STATIC = "(max-width: 1023.98px), (max-height: 699.98px)";
 
 /* Six states (three problems, three solutions). On the timeline each state

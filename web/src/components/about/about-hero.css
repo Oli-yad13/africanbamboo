@@ -160,7 +160,7 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media all {
   /* Wide with motion: the stage holds while the scroll gathers the cards. */
   @media (min-width: 1024px) and (min-height: 640px) {
     .about-hero {

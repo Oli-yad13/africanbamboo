@@ -16,7 +16,6 @@ export function Mist({ progress, className = "" }: { progress: React.RefObject<n
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const gl = canvas.getContext("webgl2", { premultipliedAlpha: true, alpha: true, antialias: false, powerPreference: "low-power" });
     if (!gl) return;
 

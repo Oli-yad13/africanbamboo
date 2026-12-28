@@ -32,7 +32,7 @@ export function Depth({
     // How far the layer may move, as a share of its own (taller) height.
     const travel = (amount / (100 + 2 * amount)) * 100 * 0.92;
     const mm = gsap.matchMedia();
-    mm.add({ motion: "(prefers-reduced-motion: no-preference)", where: when ?? "all" }, (ctx) => {
+    mm.add({ motion: "all", where: when ?? "all" }, (ctx) => {
       const { motion, where } = ctx.conditions ?? {};
       if (!motion || !where) return;
       gsap.fromTo(

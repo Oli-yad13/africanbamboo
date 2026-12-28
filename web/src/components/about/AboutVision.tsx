@@ -22,7 +22,7 @@ export function AboutVision() {
     const el = ref.current;
     if (!el) return;
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    mm.add("all", () => {
       const quote = el.querySelector<HTMLElement>(".about-read");
       const ws = gsap.utils.toArray<HTMLElement>(".about-read-w", el);
       const win = el.querySelector<HTMLElement>(".about-land");

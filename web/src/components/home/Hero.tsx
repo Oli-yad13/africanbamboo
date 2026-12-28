@@ -26,14 +26,13 @@ export function Hero() {
   useEffect(() => {
     const el = section.current;
     if (!el) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
     const update = () => {
       raf = 0;
       const h = el.offsetHeight || 1;
       const p = Math.min(1, Math.max(0, window.scrollY / (h * 0.85)));
       progress.current = p;
-      if (photo.current && !still) photo.current.style.transform = `translate3d(0, ${p * 12}%, 0)`;
+      if (photo.current) photo.current.style.transform = `translate3d(0, ${p * 12}%, 0)`;
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);

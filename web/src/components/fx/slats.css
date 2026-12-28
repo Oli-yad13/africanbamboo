@@ -51,12 +51,3 @@
   scale: 1.1;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .slats-screen {
-    display: none;
-  }
-  [data-slats] img {
-    transition: none;
-    scale: none;
-  }
-}

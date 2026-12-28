@@ -14,7 +14,7 @@ export function useOnce<T extends HTMLElement>(opts: { margin?: string; immediat
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
     const r = el.getBoundingClientRect();
     const onScreen = r.top < window.innerHeight * 0.92 && r.bottom > 0;
     if (onScreen && !opts.immediate) return;

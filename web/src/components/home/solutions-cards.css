@@ -123,13 +123,9 @@
   color: var(--sky-deep);
 }
 
+
 @media (prefers-reduced-motion: reduce) {
   .sl-float {
     animation: none;
-  }
-  .sl-slot,
-  .sl-card,
-  .sl-photo img {
-    transition: none;
   }
 }

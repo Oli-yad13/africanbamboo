@@ -8,7 +8,7 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 /* The track runs sideways on a wide, tall screen with motion; everywhere
    else the chapters stand one under the other. */
-const LIVE = "(min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)";
+const LIVE = "(min-width: 1024px) and (min-height: 640px)";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 

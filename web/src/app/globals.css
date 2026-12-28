@@ -355,18 +355,6 @@ img {
   .group:focus-visible .nav-num {
     color: var(--sky-deep);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .nav-panel,
-    .nav-card,
-    .nav-glide {
-      translate: none;
-      scale: none;
-      transition-duration: 0.01s;
-    }
-    .nav-glide {
-      translate: calc(max(var(--hi), 0) * 100%) 0;
-    }
-  }
 
   /* An inline text link: a fine rule in the text's own colour, faint at
      rest; on hover a full-strength rule draws over it from the left (and
@@ -609,32 +597,6 @@ img {
   animation: page-in 0.6s var(--ease-out) both;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal="intro"] .reveal-line > span,
-  .intro-fade,
-  .intro-settle {
-    animation: none;
-  }
-  [data-draw] {
-    --wipe: 0% !important;
-    transition: none !important;
-  }
-  .page-in {
-    animation: none;
-  }
-  .btn:active {
-    scale: none;
-  }
-  [data-reveal] .reveal-line > span,
-  [data-uncover],
-  [data-uncover] img,
-  [data-rise] > * {
-    transition: none !important;
-    transform: none !important;
-    clip-path: none !important;
-    opacity: 1 !important;
-  }
-}
 
 /* The still mist on page intros (the home hero has the live one). */
 .mist-still {

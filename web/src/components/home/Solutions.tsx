@@ -26,7 +26,6 @@ export function Solutions() {
   useEffect(() => {
     const el = list.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const r = el.getBoundingClientRect();
     if (r.top < window.innerHeight * 0.9) {
       el.dataset.sl = "in";

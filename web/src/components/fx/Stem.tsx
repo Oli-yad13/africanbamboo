@@ -17,7 +17,7 @@ export function Stem({ className = "" }: { className?: string }) {
     const parent = el?.parentElement?.parentElement;
     if (!el || !parent) return;
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    mm.add("all", () => {
       el.style.display = "block";
       gsap.fromTo(
         el,

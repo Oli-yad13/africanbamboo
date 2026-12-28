@@ -15,7 +15,6 @@ export function Count({ value, className = "" }: { value: string; className?: st
   useEffect(() => {
     const el = ref.current;
     if (!el || !Number.isFinite(target) || target === 0) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const r = el.getBoundingClientRect();
     if (r.top < window.innerHeight && r.bottom > 0) return; // already visible: leave it
     const fmt = (n: number) => value.replace(/[\d,.]+/, Math.round(n).toLocaleString("en-US"));

@@ -25,7 +25,7 @@ export function SolProject({ project, aside }: { project: Project; aside?: Img }
     const el = apRef.current;
     if (!el) return;
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    mm.add("all", () => {
       const r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 24;
       const img = el.querySelector("img");
       const tl = gsap.timeline({

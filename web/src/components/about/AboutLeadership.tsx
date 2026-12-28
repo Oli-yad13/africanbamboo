@@ -20,7 +20,7 @@ export function AboutLeadership() {
     const el = ref.current;
     if (!el) return;
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    mm.add("all", () => {
       gsap.utils.toArray<HTMLElement>(".about-lead-row", el).forEach((row) => {
         const rule = row.querySelector<HTMLElement>(".about-lead-rule");
         const face = row.querySelector<HTMLElement>(".about-lead-face");

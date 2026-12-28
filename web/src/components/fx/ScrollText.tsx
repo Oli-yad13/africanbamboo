@@ -75,7 +75,7 @@ export function ScrollText({
     const el = ref.current;
     if (!el) return;
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    mm.add("all", () => {
       if (mode === "read") {
         gsap.fromTo(
           el.querySelectorAll(".st-w"),

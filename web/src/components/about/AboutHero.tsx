@@ -99,7 +99,7 @@ export function AboutHero() {
     if (!el) return;
     const mm = gsap.matchMedia();
 
-    mm.add({ wide: WIDE_MQ, live: "(prefers-reduced-motion: no-preference)" }, (ctx) => {
+    mm.add({ wide: WIDE_MQ, live: "all" }, (ctx) => {
       const { wide, live } = ctx.conditions as { wide: boolean; live: boolean };
       if (!live) return;
       const field = el.querySelector<HTMLElement>(".about-hero-field");

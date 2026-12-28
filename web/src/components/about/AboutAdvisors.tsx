@@ -17,7 +17,7 @@ export function AboutAdvisors() {
     const el = ref.current;
     if (!el) return;
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    mm.add("all", () => {
       gsap.utils.toArray<HTMLElement>(".about-adv-mark", el).forEach((m) => {
         gsap.fromTo(
           m,
