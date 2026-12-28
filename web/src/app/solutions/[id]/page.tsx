@@ -45,7 +45,7 @@ export default async function SolutionPage({ params }: Props) {
     <>
       <SolHero solution={solution} photos={g.hero} />
       <SolChallenge step={step} photo={g.challenge} />
-      <SolMechanisms mechanisms={solution.mechanisms} stack={g.stack} />
+      <SolMechanisms mechanisms={solution.mechanisms} />
       <SolProject project={solution.project} aside={g.aside} />
       <SolNext current={solution} all={solutions} />
       <CtaBand />

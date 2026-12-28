@@ -73,7 +73,7 @@ export default function InsightsPage() {
               <Kicker>{pillar.kicker}</Kicker>
               <ScrollText
                 id="pillar-title"
-                mode="render"
+                mode="read"
                 className="display t-h2 mt-6 max-w-[14ch]"
               >
                 {pillar.title}

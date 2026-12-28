@@ -88,7 +88,7 @@ export default function CopPage() {
       <section data-header-dark aria-labelledby="why-sponsor" className="on-night band">
         <div className="wrap">
           <Kicker>{sponsor.kicker}</Kicker>
-          <ScrollText id="why-sponsor" mode="render" className="display t-h2 mt-6 max-w-[16ch]">
+          <ScrollText id="why-sponsor" mode="read" className="display t-h2 mt-6 max-w-[16ch]">
             {sponsor.title}
           </ScrollText>
           <Uncover className="mt-(--lead) aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">

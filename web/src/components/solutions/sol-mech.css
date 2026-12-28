@@ -1,0 +1,161 @@
+/* Solutions: "Our delivery mechanisms", type only (SolMechanisms.tsx). */
+
+.sm {
+  background: var(--mist);
+}
+.sm-body {
+  margin-top: var(--lead);
+  display: grid;
+  gap: 0 clamp(1.5rem, 3vw, 3rem);
+}
+.sm-aside {
+  display: none;
+}
+
+.sm-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sm-step {
+  position: relative;
+  padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+  border-top: 1px solid color-mix(in srgb, var(--night) 14%, transparent);
+}
+.sm-step:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--night) 14%, transparent);
+}
+.sm-step::before {
+  /* The rule over the step in play inks in from the left. */
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--sky-deep);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.9s var(--ease-out);
+}
+.sm-step[data-on]::before {
+  transform: none;
+}
+.sm-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 12vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--sky-deep);
+}
+.sm-title {
+  margin-top: 1rem;
+  font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.sm-text {
+  margin-top: 1rem;
+  max-width: 46ch;
+  font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.3rem);
+  line-height: 1.5;
+  color: var(--night);
+}
+
+@media (min-width: 1024px) {
+  .sm-body {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .sm-aside {
+    display: block;
+    grid-column: 1 / span 5;
+  }
+  .sm-hold {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+  .sm-steps {
+    grid-column: 7 / -1;
+  }
+  .sm-step {
+    min-height: 46svh;
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+  .sm-step:last-child {
+    min-height: 0;
+  }
+  .sm-num {
+    display: none;
+  }
+  .sm-title {
+    margin-top: 0;
+  }
+}
+
+/* The big number: a column of numbers, moved so the one in play shows. */
+.sm-big {
+  height: 1em;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 15vw, 15rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: var(--night);
+}
+.sm-roll {
+  display: flex;
+  flex-direction: column;
+  translate: 0 calc(var(--k, 0) * -1em);
+  transition: translate 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.sm-roll > span {
+  height: 1em;
+}
+.sm-of {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--mute);
+}
+.sm-rail {
+  --fill: 0;
+  display: block;
+  position: relative;
+  margin-top: 1.75rem;
+  height: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--night) 12%, transparent);
+  overflow: hidden;
+}
+.sm-rail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--sky-deep), var(--sky));
+  transform-origin: 0 50%;
+  transform: scaleX(var(--fill));
+}
+.sm-index {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+.sm-index li {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--night) 32%, transparent);
+  transition:
+    color 0.4s var(--ease-out),
+    translate 0.5s var(--ease-out);
+}
+.sm-index li[data-past] {
+  color: color-mix(in srgb, var(--night) 55%, transparent);
+}
+.sm-index li[data-on] {
+  color: var(--night);
+  translate: 0.4rem 0;
+}

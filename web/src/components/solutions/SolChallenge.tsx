@@ -18,7 +18,7 @@ export function SolChallenge({ step, photo }: { step: Step; photo: Img }) {
       <div className="wrap grid gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-12 lg:grid-cols-12">
         <div className="flex flex-col lg:col-span-5 lg:py-[clamp(0rem,3vw,3rem)]">
           <Kicker>The challenge</Kicker>
-          <ScrollText id="challenge-title" mode="render" className="display sol-h2 mt-5 max-w-[17ch]">
+          <ScrollText id="challenge-title" mode="read" className="display sol-h2 mt-5 max-w-[17ch]">
             {step.problem.title}
           </ScrollText>
           <p className="prose-line mt-7 text-mute">{step.problem.text}</p>

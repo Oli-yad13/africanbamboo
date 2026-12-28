@@ -49,7 +49,7 @@ export function Solutions() {
     <section aria-labelledby="solutions" className="band overflow-x-clip">
       <div className="wrap">
         <Kicker>Our solutions</Kicker>
-        <ScrollText id="solutions" mode="render" className="display t-h2 mt-5 max-w-[16ch]">
+        <ScrollText id="solutions" mode="read" className="display t-h2 mt-5 max-w-[16ch]">
           Three solutions, one nature-based economy.
         </ScrollText>
 
