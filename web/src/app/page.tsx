@@ -21,7 +21,7 @@ export default function Home() {
       <Solutions />
       <Projects />
       <Partners />
-      <CtaBand home />
+      <CtaBand home read />
     </>
   );
 }

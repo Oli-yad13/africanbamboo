@@ -3,6 +3,7 @@ import Image from "next/image";
 import { CtaBand } from "@/components/CtaBand";
 import { Kicker, Pic, ToConfirm } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
+import { ScrollText } from "@/components/fx/ScrollText";
 import { Uncover } from "@/components/fx/Uncover";
 import { Rise } from "@/components/fx/Rise";
 import { Depth } from "@/components/fx/Depth";
@@ -56,9 +57,9 @@ export default function CopPage() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Kicker>{pav.kicker}</Kicker>
-            <Reveal id="pavilion" className="display t-h2 mt-6 max-w-[18ch]">
+            <ScrollText id="pavilion" mode="read" className="display t-h2 mt-6 max-w-[18ch]">
               {pav.title}
-            </Reveal>
+            </ScrollText>
           </div>
           <p className="prose-line text-mute lg:col-span-5 lg:pb-1">{pav.text}</p>
         </div>
@@ -87,9 +88,9 @@ export default function CopPage() {
       <section data-header-dark aria-labelledby="why-sponsor" className="on-night band">
         <div className="wrap">
           <Kicker>{sponsor.kicker}</Kicker>
-          <Reveal id="why-sponsor" className="display t-h2 mt-6 max-w-[16ch]">
+          <ScrollText id="why-sponsor" mode="render" className="display t-h2 mt-6 max-w-[16ch]">
             {sponsor.title}
-          </Reveal>
+          </ScrollText>
           <Uncover className="mt-(--lead) aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]">
             <Pic img={photos.farmersGrove} sizes="(min-width: 1472px) 88rem, 100vw" className="object-[50%_40%]" />
           </Uncover>
@@ -131,7 +132,7 @@ export default function CopPage() {
       </section>
 
       <div className="pt-[clamp(1.25rem,2.5vw,2rem)]">
-        <CtaBand />
+        <CtaBand read />
       </div>
     </>
   );

@@ -4,6 +4,7 @@ import { approach } from "@/content/site";
 import { photos } from "@/content/media";
 import { CtaBand } from "@/components/CtaBand";
 import { Reveal } from "@/components/fx/Reveal";
+import { ScrollText } from "@/components/fx/ScrollText";
 import { Rise } from "@/components/fx/Rise";
 import { Slats } from "@/components/fx/Slats";
 import { Chain, type Pathway } from "@/components/approach/Chain";
@@ -106,9 +107,9 @@ export default function OurApproachPage() {
                 <h2 id="chain-title" className="ap-tag">
                   One value chain
                 </h2>
-                <Reveal as="p" className="display t-statement mt-[clamp(1.5rem,3vw,2.5rem)]">
+                <ScrollText as="p" mode="read" className="display t-statement mt-[clamp(1.5rem,3vw,2.5rem)]">
                   {approach.closing}
-                </Reveal>
+                </ScrollText>
               </div>
               <Slats className="aspect-[4/3] lg:col-span-4 lg:col-start-9" count={9}>
                 <Pic img={photos.highlandDusk} sizes="(min-width: 1472px) 28rem, (min-width: 1024px) 30vw, 100vw" />
@@ -137,7 +138,7 @@ export default function OurApproachPage() {
 
         <Projects />
       </div>
-      <CtaBand />
+      <CtaBand read />
     </>
   );
 }

@@ -1,0 +1,29 @@
+/* <ScrollText>: text the scroll reads in (see ScrollText.tsx). Nothing here
+   applies until script marks a letter, so without script the text is whole. */
+
+.st-c {
+  position: relative;
+  --st-front: var(--sky-deep);
+}
+.on-night .st-c {
+  --st-front: var(--sky);
+}
+
+/* Waiting: the letter is there, faintly. */
+.st-c[data-s="a"] {
+  opacity: 0.16;
+}
+
+/* On the front: the letter's own room, with a shifting letter drawn over it. */
+.st-c[data-s="g"] {
+  color: transparent;
+}
+.st-c[data-s="g"]::after {
+  content: attr(data-g);
+  position: absolute;
+  top: 0;
+  left: 0;
+  line-height: normal;
+  color: var(--st-front);
+  pointer-events: none;
+}

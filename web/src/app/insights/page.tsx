@@ -12,6 +12,7 @@ import {
 import { CtaBand } from "@/components/CtaBand";
 import { Kicker, Pic, ToConfirm } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
+import { ScrollText } from "@/components/fx/ScrollText";
 import { Uncover } from "@/components/fx/Uncover";
 import { Rise } from "@/components/fx/Rise";
 import { ItemMeta } from "@/components/insights/ItemMeta";
@@ -70,12 +71,13 @@ export default function InsightsPage() {
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <Kicker>{pillar.kicker}</Kicker>
-              <Reveal
+              <ScrollText
                 id="pillar-title"
+                mode="render"
                 className="display t-h2 mt-6 max-w-[14ch]"
               >
                 {pillar.title}
-              </Reveal>
+              </ScrollText>
             </div>
             <p className="t-lede text-night-mute lg:col-span-5">
               {pillar.text}
@@ -169,7 +171,7 @@ export default function InsightsPage() {
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand read />
     </>
   );
 }

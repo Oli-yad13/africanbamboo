@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { solutions } from "@/content/site";
 import { Kicker, Pic } from "@/components/ui";
-import { Reveal } from "@/components/fx/Reveal";
+import { ScrollText } from "@/components/fx/ScrollText";
 import { Uncover } from "@/components/fx/Uncover";
 import { Rise } from "@/components/fx/Rise";
 
@@ -26,9 +26,9 @@ export function Solutions() {
     <section aria-labelledby="solutions" className="band bg-mist">
       <div className="wrap">
         <Kicker>Our solutions</Kicker>
-        <Reveal id="solutions" className="display t-h2 mt-5 max-w-[16ch]">
+        <ScrollText id="solutions" mode="render" className="display t-h2 mt-5 max-w-[16ch]">
           Three solutions, one nature-based economy.
-        </Reveal>
+        </ScrollText>
 
         <div className="mt-(--lead) grid gap-[clamp(2rem,5vw,5rem)] lg:grid-cols-12">
           <Rise as="ul" className="border-t border-rule lg:col-span-6">
