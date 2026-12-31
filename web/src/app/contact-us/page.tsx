@@ -1,5 +1,6 @@
+import Image from "next/image";
 import type { Metadata } from "next";
-import { Kicker, Pic, ToConfirm } from "@/components/ui";
+import { Kicker, ToConfirm } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Rise } from "@/components/fx/Rise";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -39,9 +40,18 @@ export default function ContactPage() {
               <span />
               <span />
             </div>
-            {/* The wide original is cropped into a tall frame, so the picture drawn is ~2.3x the frame width. */}
+            {/* A portrait cut from the full-size original at its own resolution and
+                lightly sharpened; served as is, so it is not compressed a second time. */}
             <div className="photo ct-photo">
-              <Pic img={photos.womanShawl} priority sizes="(min-width: 1024px) 1320px, 250vw" />
+              <Image
+                src="/photos/woman-shawl-tall.webp"
+                alt={photos.womanShawl.alt}
+                fill
+                unoptimized
+                preload
+                fetchPriority="high"
+                className="object-cover object-[50%_30%]"
+              />
             </div>
           </div>
         </div>
