@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Kicker, ToConfirm } from "@/components/ui";
+import { Kicker, Pic, ToConfirm } from "@/components/ui";
 import { Reveal } from "@/components/fx/Reveal";
 import { Rise } from "@/components/fx/Rise";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Placeholders } from "@/components/contact/Placeholders";
-import { StepArt } from "@/components/home/StepArt";
 import { contact } from "@/content/contact";
+import { photos } from "@/content/media";
 import { site } from "@/content/site";
 import "@/components/contact/contact.css";
 
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 };
 
 /**
- * Contact: the invitation and a pen drawing of two people meeting over a
- * bamboo seedling, drawn in on a splash of sky. Then what happens after a
- * message, as three nodes on one culm, and the form beside where we are.
+ * Contact: the invitation and a photograph of a woman in a white shawl among
+ * highland bamboo, opening up on a soft halo of sky. Then what happens after
+ * a message, as three nodes on one culm, and the form beside where we are.
  */
 export default function ContactPage() {
   return (
@@ -39,7 +39,10 @@ export default function ContactPage() {
               <span />
               <span />
             </div>
-            <StepArt kind="meet" label="Working together" ring={false} />
+            {/* The wide original is cropped into a tall frame, so the picture drawn is ~2.3x the frame width. */}
+            <div className="photo ct-photo">
+              <Pic img={photos.womanShawl} priority sizes="(min-width: 1024px) 1320px, 250vw" />
+            </div>
           </div>
         </div>
 

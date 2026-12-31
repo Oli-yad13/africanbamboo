@@ -15,48 +15,73 @@
 }
 .ct-art {
   position: relative;
-  width: min(100%, 36rem);
+  isolation: isolate;
+  width: min(100%, 30rem);
   justify-self: center;
 }
-.ct-art .sa {
-  width: 100%;
+
+/* The photograph: a tall rounded frame that opens upward from its foot
+   while the picture settles from a slight zoom. One-shot, so it runs even
+   under reduced motion (only endless loops stop on this site). */
+.ct-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 1.5rem 3rem -1.5rem color-mix(in srgb, var(--night) 35%, transparent);
+  animation: ct-open 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+.ct-photo img {
+  animation: ct-settle 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+@keyframes ct-open {
+  from {
+    clip-path: inset(100% 0 0 0 round var(--radius-photo));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--radius-photo));
+  }
+}
+@keyframes ct-settle {
+  from {
+    scale: 1.14;
+  }
 }
 
-/* A splash of sky behind the drawing: three soft washes that bloom in. */
+/* A soft halo of sky behind the photograph: three washes that bloom in. */
 .ct-splash {
   position: absolute;
-  inset: -12% -14%;
+  inset: -10% -16%;
+  z-index: -1;
   pointer-events: none;
 }
 .ct-splash span {
   position: absolute;
   border-radius: 50%;
-  filter: blur(2px);
+  filter: blur(6px);
   animation: ct-bloom 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .ct-splash span:nth-child(1) {
-  left: 10%;
-  top: 6%;
-  width: 82%;
-  aspect-ratio: 1.05;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--sky) 52%, transparent), color-mix(in srgb, var(--sky) 26%, transparent) 55%, transparent);
-  animation-delay: 0.2s;
+  left: 8%;
+  top: 4%;
+  width: 84%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--sky) 34%, transparent), color-mix(in srgb, var(--sky) 14%, transparent) 60%, transparent);
+  animation-delay: 0.1s;
 }
 .ct-splash span:nth-child(2) {
-  right: 4%;
-  top: 14%;
-  width: 42%;
+  right: 0;
+  top: 10%;
+  width: 46%;
   aspect-ratio: 1;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--sky-deep) 26%, transparent), transparent);
-  animation-delay: 0.45s;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--sky-deep) 18%, transparent), transparent);
+  animation-delay: 0.3s;
 }
 .ct-splash span:nth-child(3) {
-  left: 6%;
-  bottom: 8%;
-  width: 38%;
+  left: 0;
+  bottom: 2%;
+  width: 44%;
   aspect-ratio: 1;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--sky) 34%, transparent), transparent);
-  animation-delay: 0.65s;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--sky) 26%, transparent), transparent);
+  animation-delay: 0.5s;
 }
 @keyframes ct-bloom {
   from {
@@ -133,7 +158,7 @@
     grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
   }
   .ct-art {
-    width: min(100%, 40rem);
+    width: min(100%, 32rem);
   }
   .ct-steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
